@@ -10,8 +10,6 @@ import '../../../../../core/network/dio/dio_factory.dart';
 import '../../../../../core/network/dio/network_service.dart';
 import '../../../../../core/network/interceptors/authorization_interceptor.dart';
 import '../../../../../generated/l10n.dart';
-import '../../../attendance/data/apis/barber_attendance_api.dart';
-import '../../../attendance/data/repos/barber_attendance_repo.dart';
 import '../../../attendance/domain/use_cases/check_in_attendance_use_case.dart';
 import '../../../attendance/domain/use_cases/check_out_attendance_use_case.dart';
 import '../../../attendance/domain/use_cases/get_current_attendance_use_case.dart';
@@ -19,6 +17,7 @@ import '../../domain/entities/auto_attendance_outcome.dart';
 import '../../domain/entities/geofence_transition.dart';
 import '../../domain/use_cases/handle_geofence_transition_use_case.dart';
 import '../services/auto_attendance_prefs_store.dart';
+import '../services/auto_attendance_repo_selector.dart';
 import '../services/local_auto_attendance_notifier.dart';
 import '../services/native_geofence_registrar.dart';
 import 'auto_attendance_reporter.dart';
@@ -98,7 +97,7 @@ class AutoAttendanceBackground {
         timeout: const Duration(seconds: 20),
       ),
     );
-    final repo = BarberAttendanceRepo(BarberAttendanceApi(network));
+    final repo = AutoAttendanceRepoSelector.forNetwork(network, preferences);
     final handler = HandleGeofenceTransitionUseCase(
       GetCurrentAttendanceUseCase(repo),
       CheckInAttendanceUseCase(repo),

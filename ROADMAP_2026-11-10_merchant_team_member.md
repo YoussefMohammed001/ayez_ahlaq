@@ -157,8 +157,8 @@
 - [x] `isMerchantActive` / `canEditMerchantIdentity` مش بتتسأل في شيل الـ sub
 
 ### المرحلة 5ب — الحضور التلقائي (متفق عليه)
-- [ ] **الحضور التلقائي (geofence):** نعيد استخدام `features/barber/auto_attendance` (الـ domain/services مش معتمدة على الحلاق: zone/policy/registrar/tracker) عبر `lib/shared/`، وتغذيته من `attendanceConfig` (`merchantLat/Lng`, `rangeMeters`) في `member/me/attendance/current`، وإرسال check in/out التلقائي على `merchant/member/me/checkIn|checkOut` بـ `method` اللي Omar هيحدده. نكرر إعداد iOS/Android الـ native اللي في memory (`ayez-ahlaq-auto-attendance`) ومفيش تغيير في الـ manifest/plist غالبًا
-- [ ] إعادة تسجيل الـ geofence عند تغيير نطاق التاجر/موقعه أو الدخول/الخروج من الحساب
+- [x] (اتبنى 2026-11-11 بدون نسخ: `AutoAttendanceRepoSelector` بيختار repo العضو أو الحلاق حسب نوع الحساب في الخلفية والـ DI، وكارت "التسجيل التلقائي" في تاب حضور العضو، ومزامنة عند فتح الشيل، وإيقافه عند خروج التاجر/العضو. **لسه ما اتجرّبش على جهاز حقيقي**: السيرفر قبل `AUTO` بالـ API بس) **الحضور التلقائي (geofence):** نعيد استخدام `features/barber/auto_attendance` (الـ domain/services مش معتمدة على الحلاق: zone/policy/registrar/tracker) عبر `lib/shared/`، وتغذيته من `attendanceConfig` (`merchantLat/Lng`, `rangeMeters`) في `member/me/attendance/current`، وإرسال check in/out التلقائي على `merchant/member/me/checkIn|checkOut` بـ `method` اللي Omar هيحدده. نكرر إعداد iOS/Android الـ native اللي في memory (`ayez-ahlaq-auto-attendance`) ومفيش تغيير في الـ manifest/plist غالبًا
+- [x] إعادة تسجيل الـ geofence عند فتح الشيل (مزامنة المنطقة) وإيقافه عند الخروج. تغيير النطاق من التاجر بيتلقطه العضو عند فتح التطبيق التالي
 
 ### المرحلة 6 — الصلاحيات (التاجر بيتحكم)
 - [x] `canManageProducts` (الإخفاء): `MerchantPermissionGate` بيخفي الإضافة والحذف والتعديل بدون الصلاحية في القايمة والتفاصيل (المخزون `PUT product/{id}/stock` ماله واجهة أصلًا). **الإضافة والمخزون بالصلاحية لسه ماجرّبتهمش كـ sub على dev**؛ القديم: الـ sub يقرأ المنتجات دايمًا؛ الإضافة/التعديل/المخزون (`PUT product/{id}/stock`) مخفية بدون الصلاحية (403 احتياطي برسالة الباك اند)

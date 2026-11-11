@@ -1,5 +1,5 @@
 import '../../../../../core/helpers/safe_print.dart';
-import '../../../attendance/data/repos/barber_attendance_repo.dart';
+import '../../../attendance/domain/repos/i_barber_attendance_repo.dart';
 import '../../../attendance/domain/use_cases/check_in_attendance_use_case.dart';
 import '../../../attendance/domain/use_cases/check_out_attendance_use_case.dart';
 import '../../../attendance/domain/use_cases/get_current_attendance_use_case.dart';
@@ -12,7 +12,7 @@ class ShopPresenceBackground {
   const ShopPresenceBackground._();
 
   static Future<void> run({
-    required BarberAttendanceRepo repo,
+    required IBarberAttendanceRepo repo,
     required AutoAttendancePrefsStore store,
     required Future<void> Function(AutoAttendanceOutcome) onOutcome,
   }) async {

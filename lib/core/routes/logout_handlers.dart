@@ -18,6 +18,7 @@ Future<void> _stopAutoAttendance() async {
 
 Future<void> handleMerchantLogout() async {
   sl<AppAnalytics>().loggedOut(UserType.merchant.apiSegment);
+  await _stopAutoAttendance();
   await merchantAuthCubit.logout();
   SessionScope.reset();
   rootNavigatorKey.currentContext?.go(Routes.loginScreen);

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/di/sl.dart';
 import '../../../../../generated/l10n.dart';
+import '../../../../barber/auto_attendance/domain/use_cases/sync_auto_attendance_zone_use_case.dart';
 import '../../../../../shared/widgets/blocking_gate.dart';
 import '../../../team/presentation/manager/my_merchant_member_cubit.dart';
 import '../../../team/presentation/manager/my_merchant_member_state.dart';
@@ -29,6 +31,7 @@ class _SubMerchantShellState extends State<SubMerchantShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<MyMerchantMemberCubit>().load();
+      sl<SyncAutoAttendanceZoneUseCase>()().catchError((_) {});
     });
   }
 

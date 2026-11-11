@@ -231,6 +231,7 @@ void main() {
         'the attendance tab with its check in button',
       );
       expect(find.text(S().memberAttendanceDisabledTitle), findsNothing);
+      expect(find.text(S().autoAttendanceTitle), findsOneWidget);
       await binding.takeScreenshot('sub-02_attendance_ready');
       await _wait(tester, 4);
       expect(find.text(S().tabOrders), findsWidgets);

@@ -180,6 +180,18 @@ void main() {
       expect(store.enabled, isFalse);
     });
 
+    test('turns itself off when the plan disabled attendance', () async {
+      store.enabled = true;
+      repo.current = const Right(
+        CurrentAttendance(shift: null, config: shopConfig, enabled: false),
+      );
+
+      await syncCase()();
+
+      expect(store.enabled, isFalse);
+      expect(registrar.clears, 1);
+    });
+
     test('keeps going when the network is down', () async {
       store.enabled = true;
       repo.current = Left(Failure('offline', null, const {}));

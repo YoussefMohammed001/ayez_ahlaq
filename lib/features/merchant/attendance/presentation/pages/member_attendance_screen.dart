@@ -13,6 +13,7 @@ import '../../../../../generated/l10n.dart';
 import '../../../../../shared/widgets/busy_error_listener.dart';
 import '../../../../barber/attendance/presentation/widgets/attendance_range_note.dart';
 import '../../../../barber/attendance/presentation/widgets/attendance_status_card.dart';
+import '../../../../barber/auto_attendance/presentation/widgets/auto_attendance_card.dart';
 import '../manager/member_attendance_cubit.dart';
 import '../manager/member_attendance_state.dart';
 
@@ -91,6 +92,8 @@ class MemberAttendanceScreen extends StatelessWidget {
               isLoading: state.isSubmitting,
               onPressed: () => _toggle(context),
             ),
+            SizedBox(height: 16.h),
+            const AutoAttendanceCard(),
           ],
         ),
       ),

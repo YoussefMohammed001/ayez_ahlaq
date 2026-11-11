@@ -32,9 +32,12 @@ class SyncAutoAttendanceZoneUseCase {
       if (failure.isAttendanceFeatureRequired) await _disable();
       return;
     }
-    final config = current
-        .getOrElse(() => const CurrentAttendance.none())
-        .config;
+    final attendance = current.getOrElse(() => const CurrentAttendance.none());
+    if (!attendance.enabled) {
+      await _disable();
+      return;
+    }
+    final config = attendance.config;
 
     final zone = AutoAttendancePolicy.zoneOf(config);
     final permission = await _permission.status();
