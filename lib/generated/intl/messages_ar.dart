@@ -1855,6 +1855,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حضورك وخصوماتك وصافي مرتبك هذا الشهر",
     ),
     "mySalaryScheduleTitle": MessageLookupByLibrary.simpleMessage("مواعيدي"),
+    "mySalarySection": MessageLookupByLibrary.simpleMessage("مرتبي"),
     "mySalaryTitle": MessageLookupByLibrary.simpleMessage("مرتبي"),
     "nameLabel": MessageLookupByLibrary.simpleMessage("الاسم"),
     "name_invalid_characters": MessageLookupByLibrary.simpleMessage(

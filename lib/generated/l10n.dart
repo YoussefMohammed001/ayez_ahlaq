@@ -12194,6 +12194,16 @@ class S {
     );
   }
 
+  /// `My salary`
+  String get mySalarySection {
+    return Intl.message(
+      'My salary',
+      name: 'mySalarySection',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Set salary`
   String get salaryAmountRow {
     return Intl.message(

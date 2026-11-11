@@ -76,11 +76,33 @@ class _OwnerApi {
     await setPermissions(canSell: false);
     await cancelMemberSales();
     await resetMemberPassword();
+    await closeOpenShift();
+  }
+
+  Future<void> closeOpenShift() async {
+    for (final password in [_newPassword, _defaultPassword]) {
+      final login = await _dio.post(
+        'merchant/login',
+        data: {'phoneNumber': _memberPhone, 'password': password},
+      );
+      final token = login.data['data']?['token'] as String?;
+      if (token == null) continue;
+
+      await Dio(
+        BaseOptions(
+          baseUrl: AppStrings.devBaseUrl,
+          validateStatus: (_) => true,
+          headers: {'Authorization': 'Bearer $token'},
+        ),
+      ).post('merchant/member/me/checkOut', data: {'method': 'MANUAL'});
+      return;
+    }
   }
 
   Future<void> leaveSubReadyToUse() async {
     await setPermissions(canSell: false);
     await cancelMemberSales();
+    await closeOpenShift();
 
     for (final password in [_newPassword, _defaultPassword]) {
       final login = await _dio.post(
@@ -193,9 +215,10 @@ void main() {
       );
       await _waitFor(
         tester,
-        find.text(S().subHomeAttendanceDisabled),
-        'the home attendance card saying attendance is not enabled',
+        find.text(S().subHomeAttendanceNotStarted),
+        'the home attendance card saying no shift was started',
       );
+      expect(find.text(S().subHomeAttendanceDisabled), findsNothing);
       await _wait(tester, 4);
       await binding.takeScreenshot('sub-02a_home');
       expect(find.text(S().subHomePendingLabel), findsOneWidget);
@@ -204,10 +227,11 @@ void main() {
       await tester.tap(_navTab(S().attendanceTitle));
       await _waitFor(
         tester,
-        find.text(S().memberAttendanceDisabledTitle),
-        'the attendance tab saying attendance is not enabled',
+        find.text(S().attendanceCheckIn),
+        'the attendance tab with its check in button',
       );
-      await binding.takeScreenshot('sub-02_attendance_disabled');
+      expect(find.text(S().memberAttendanceDisabledTitle), findsNothing);
+      await binding.takeScreenshot('sub-02_attendance_ready');
       await _wait(tester, 4);
       expect(find.text(S().tabOrders), findsWidgets);
       expect(find.text(S().tabProducts), findsWidgets);
@@ -230,6 +254,8 @@ void main() {
       await binding.takeScreenshot('sub-05_account');
       expect(find.text(S().changePassword), findsWidgets);
       expect(find.text(S().shopSection), findsWidgets);
+      expect(find.text(S().mySalarySection), findsWidgets);
+      expect(find.text('4000'), findsWidgets);
 
       await owner.setPermissions(canSell: true);
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);

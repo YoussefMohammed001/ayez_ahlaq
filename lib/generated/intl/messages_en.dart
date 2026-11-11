@@ -1906,6 +1906,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mySalaryScheduleTitle": MessageLookupByLibrary.simpleMessage(
       "My schedule",
     ),
+    "mySalarySection": MessageLookupByLibrary.simpleMessage("My salary"),
     "mySalaryTitle": MessageLookupByLibrary.simpleMessage("My salary"),
     "nameLabel": MessageLookupByLibrary.simpleMessage("Name"),
     "name_invalid_characters": MessageLookupByLibrary.simpleMessage(

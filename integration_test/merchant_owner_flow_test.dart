@@ -183,7 +183,9 @@ void main() {
         find.text('Sub Test'),
         'the existing sub-merchant in the team list',
       );
-      expect(find.text(S().ownerAttendanceLocked), findsOneWidget);
+      expect(find.text(S().ownerAttendanceLocked), findsNothing);
+      expect(find.text(S().attendanceTeamNowTitle), findsOneWidget);
+      expect(find.text(S().attendanceSettingsTitle), findsOneWidget);
       await _wait(tester, 7);
       await binding.takeScreenshot('owner-03_team');
 
