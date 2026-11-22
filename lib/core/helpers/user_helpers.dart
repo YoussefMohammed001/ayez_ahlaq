@@ -13,10 +13,19 @@ class UserHelpers {
     return token != null && token.isNotEmpty;
   }
 
-  static Future<bool> isGuest() async {
-    final token = await sl<SecureStorage>().read(SecureStorageKeys.userToken);
+  static const int _guestCheckAttempts = 4;
+  static const Duration _guestCheckDelay = Duration(milliseconds: 200);
 
-    return token == null || token.isEmpty;
+  static bool get hasSavedSession => userId > 0;
+
+  static Future<bool> isGuest() async {
+    for (var attempt = 1; attempt <= _guestCheckAttempts; attempt++) {
+      final token = await sl<SecureStorage>().read(SecureStorageKeys.userToken);
+      if (token != null && token.isNotEmpty) return false;
+      if (!hasSavedSession) return true;
+      if (attempt < _guestCheckAttempts) await Future.delayed(_guestCheckDelay);
+    }
+    return true;
   }
 
   static bool isFirstTime() {

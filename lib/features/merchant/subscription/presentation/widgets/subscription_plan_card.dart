@@ -5,6 +5,7 @@ import '../../../../../core/widgets/primary_cta_button.dart';
 import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../generated/l10n.dart';
 import '../../domain/entities/subscription_plan.dart';
+import 'subscription_attendance_row.dart';
 
 class SubscriptionPlanCard extends StatelessWidget {
   final SubscriptionPlan plan;
@@ -86,6 +87,7 @@ class SubscriptionPlanCard extends StatelessWidget {
                 ],
               ),
             ),
+          SubscriptionAttendanceRow(enabled: plan.attendanceEnabled),
           if (!isCurrentPlan) ...[
             SizedBox(height: 14.h),
             PrimaryCtaButton(

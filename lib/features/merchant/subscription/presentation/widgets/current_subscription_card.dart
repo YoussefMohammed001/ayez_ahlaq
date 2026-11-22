@@ -5,6 +5,7 @@ import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../generated/l10n.dart';
 import '../../domain/entities/subscription.dart';
 import '../../domain/entities/subscription_status.dart';
+import 'subscription_attendance_row.dart';
 import 'subscription_quota_row.dart';
 import 'subscription_status_label.dart';
 
@@ -103,6 +104,10 @@ class CurrentSubscriptionCard extends StatelessWidget {
             for (final entry in quotas)
               SubscriptionQuotaRow(label: entry.key, quota: entry.value),
           ],
+          SubscriptionAttendanceRow(
+            enabled: subscription.attendanceEnabled,
+            verticalPadding: 6,
+          ),
         ],
       ),
     );

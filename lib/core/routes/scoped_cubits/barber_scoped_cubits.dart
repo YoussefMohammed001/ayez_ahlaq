@@ -1,5 +1,6 @@
 import '../../../features/barber/auth/presentation/manager/barber_auth_cubit.dart';
 import '../../../features/barber/bookings/presentation/manager/bookings_cubit.dart';
+import '../../../features/barber/bookings/presentation/manager/unresolved_nudge_cubit.dart';
 import '../../../features/barber/profile/presentation/manager/barber_profile_cubit.dart';
 import '../../../features/barber/hours/presentation/manager/barber_hours_cubit.dart';
 import '../../../features/barber/home_service/presentation/manager/home_service_settings_cubit.dart';
@@ -119,3 +120,5 @@ TeamMemberDetailCubit get teamMemberDetailCubit =>
     SessionScope.cubit<TeamMemberDetailCubit>();
 
 BarberTourCubit get barberTourCubit => SessionScope.cubit<BarberTourCubit>();
+UnresolvedNudgeCubit get unresolvedNudgeCubit =>
+    SessionScope.cubit<UnresolvedNudgeCubit>();

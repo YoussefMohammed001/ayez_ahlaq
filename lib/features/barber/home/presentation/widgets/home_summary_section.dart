@@ -1,3 +1,4 @@
+import 'home_stats_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -42,6 +43,11 @@ class HomeSummarySection extends StatelessWidget {
                   HomeServiceRequestsState
                 >(
                   builder: (context, homeServiceState) {
+                    if (bookingsState.isPendingFirstLoad ||
+                        bookingsState.isQueueFirstLoad ||
+                        homeServiceState.isFirstLoad) {
+                      return const HomeStatsShimmer();
+                    }
                     return MoneyLockedGrid(
                       pendingBookingsCount: bookingsState.pending.length,
                       homeServiceRequestsCount:
@@ -65,6 +71,10 @@ class HomeSummarySection extends StatelessWidget {
                   onRetry: context.read<EarningsCubit>().loadEarnings,
                   compact: true,
                 );
+              }
+              if (state.status == EarningsStatus.initial ||
+                  state.status == EarningsStatus.loading) {
+                return const HomeStatsShimmer();
               }
               return HomeEarningsGrid(
                 earnings: state.earnings,

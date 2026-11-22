@@ -4,6 +4,7 @@ import '../../../../../core/widgets/app_card.dart';
 import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../generated/l10n.dart';
 import '../../domain/entities/shop.dart';
+import '../../../loyalty/presentation/widgets/loyalty_shop_badge.dart';
 import 'shop_avatar.dart';
 
 class ShopRow extends StatelessWidget {
@@ -98,6 +99,12 @@ class ShopRow extends StatelessWidget {
                     ],
                   ],
                 ),
+                if (shop.loyaltyEnabled) ...[
+                  SizedBox(height: 4.h),
+                  LoyaltyShopBadge(
+                    visitsRequired: shop.loyaltyVisitsRequired ?? 0,
+                  ),
+                ],
                 if (shop.address != null && shop.address!.isNotEmpty) ...[
                   SizedBox(height: 4.h),
                   Text(

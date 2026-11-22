@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../bookings/presentation/widgets/unresolved_bookings_nudge.dart';
 import '../../ratings/presentation/widgets/merchant_rating_prompt.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../profile/presentation/manager/barber_profile_state.dart';
@@ -27,7 +28,7 @@ class BarberShell extends StatefulWidget {
 
 class _BarberShellState extends State<BarberShell> {
   late int _index = widget.initialIndex;
-  bool _ratingPromptScheduled = false;
+  bool _startupPromptsScheduled = false;
   bool _ownerDataLoaded = false;
   final Set<int> _visitedTabs = {0};
   final _tour = BarberTourTargets();
@@ -67,11 +68,22 @@ class _BarberShellState extends State<BarberShell> {
     }
   }
 
-  void _scheduleRatingPrompt(bool canShow) {
-    if (!canShow || _ratingPromptScheduled) return;
-    _ratingPromptScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) MerchantRatingPrompt.checkAndShow(context);
+  void _scheduleStartupPrompts(BarberProfile? profile) {
+    if (_startupPromptsScheduled ||
+        profile == null ||
+        profile.mustChangePassword ||
+        profile.needsLocation) {
+      return;
+    }
+    _startupPromptsScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      if (profile.canCloseBookings) {
+        await UnresolvedBookingsNudge.checkAndShow(context);
+      }
+      if (mounted && profile.owner) {
+        await MerchantRatingPrompt.checkAndShow(context);
+      }
     });
   }
 
@@ -84,12 +96,7 @@ class _BarberShellState extends State<BarberShell> {
         if (profile != null) _syncAccountKind(profile);
         final isTeamMember =
             profile?.isTeamMember ?? UserHelpers.barberAccountKind.isTeamMember;
-        _scheduleRatingPrompt(
-          profile != null &&
-              !isTeamMember &&
-              !profile.mustChangePassword &&
-              !profile.needsLocation,
-        );
+        _scheduleStartupPrompts(profile);
         return BlockingGate(
           isBlocked: profile != null && profile.mustChangePassword,
           title: S().forceChangePasswordTitle,

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../features/barber/attendance/presentation/manager/attendance_history_cubit.dart';
 import '../../../features/barber/attendance/presentation/pages/attendance_history_screen.dart';
+import '../../../features/merchant/attendance/presentation/pages/member_attendance_screen.dart';
 import '../../../features/merchant/sub_merchant/presentation/pages/sub_merchant_shell.dart';
 import '../../../features/merchant/team/presentation/manager/my_schedule_cubit.dart';
 import '../../../features/merchant/team/presentation/pages/member_change_password_screen.dart';
@@ -20,6 +21,7 @@ final List<RouteBase> subMerchantShellRoutes = [
         BlocProvider.value(value: memberAttendanceCubit),
         BlocProvider.value(value: merchantOrdersCubit),
         BlocProvider.value(value: merchantProductsCubit),
+        BlocProvider.value(value: merchantCategoriesCubit),
         BlocProvider.value(value: merchantProfileCubit),
         BlocProvider.value(value: salesCubit),
         BlocProvider.value(value: merchantNotificationsCubit),
@@ -29,6 +31,13 @@ final List<RouteBase> subMerchantShellRoutes = [
         onLogout: handleMerchantLogout,
         initialIndex: state.extra as int? ?? 0,
       ),
+    ),
+  ),
+  GoRoute(
+    path: Routes.memberAttendanceScreen,
+    builder: (_, _) => BlocProvider.value(
+      value: memberAttendanceCubit,
+      child: const MemberAttendanceScreen(),
     ),
   ),
   GoRoute(

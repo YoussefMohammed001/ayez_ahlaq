@@ -9,12 +9,14 @@ class ServiceSelectionRow extends StatelessWidget {
   final ShopBarberService service;
   final bool selected;
   final VoidCallback onTap;
+  final Widget? footer;
 
   const ServiceSelectionRow({
     super.key,
     required this.service,
     required this.selected,
     required this.onTap,
+    this.footer,
   });
 
   @override
@@ -73,6 +75,7 @@ class ServiceSelectionRow extends StatelessWidget {
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
+                      ?footer,
                     ],
                   ),
                 ),

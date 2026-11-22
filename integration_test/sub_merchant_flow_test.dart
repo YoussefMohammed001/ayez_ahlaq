@@ -224,16 +224,29 @@ void main() {
       expect(find.text(S().subHomePendingLabel), findsOneWidget);
       expect(find.text(S().subHomeSalesTitle), findsNothing);
 
-      await tester.tap(_navTab(S().attendanceTitle));
+      expect(
+        find.descendant(
+          of: find.byType(AppBottomNavBar),
+          matching: find.text(S().attendanceTitle),
+        ),
+        findsNothing,
+      );
+      await tester.tap(find.text(S().subHomeAttendanceTitle));
       await _waitFor(
         tester,
         find.text(S().attendanceCheckIn),
-        'the attendance tab with its check in button',
+        'the attendance screen with its check in button',
       );
       expect(find.text(S().memberAttendanceDisabledTitle), findsNothing);
       expect(find.text(S().autoAttendanceTitle), findsOneWidget);
       await binding.takeScreenshot('sub-02_attendance_ready');
       await _wait(tester, 4);
+      await tester.tap(find.byIcon(Icons.arrow_back_ios).last);
+      await _waitFor(
+        tester,
+        find.text(S().subHomeAttendanceTitle),
+        'the home after leaving the attendance screen',
+      );
       expect(find.text(S().tabOrders), findsWidgets);
       expect(find.text(S().tabProducts), findsWidgets);
       expect(find.text(S().tabAccount), findsWidgets);

@@ -30,7 +30,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(viewLeading: false, title: S().favoritesTitle),
+      appBar: AppTopBar(
+        viewLeading: false,
+        title: S().favoritesTitle,
+        trailing: TextButton.icon(
+          onPressed: () => context.push(Routes.customerEnterInviteCodeScreen),
+          icon: Icon(Icons.vpn_key_rounded, size: 18.r),
+          label: Text(S().addByCodeAction),
+        ),
+      ),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) {
           final cubit = context.read<FavoritesCubit>();
@@ -57,6 +65,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               child: AppEmptyState(
                 icon: Icons.favorite_border_rounded,
                 title: S().noFavoritesYet,
+                message: S().haveInviteCodeHint,
+                actionLabel: S().addByCodeAction,
+                onAction: () =>
+                    context.push(Routes.customerEnterInviteCodeScreen),
               ),
             );
           }

@@ -9,8 +9,16 @@ import 'summary_row.dart';
 
 class BookingSummaryCard extends StatelessWidget {
   final BookingFlowState state;
+  final bool serviceFree;
 
-  const BookingSummaryCard({super.key, required this.state});
+  const BookingSummaryCard({
+    super.key,
+    required this.state,
+    this.serviceFree = false,
+  });
+
+  int get _total =>
+      serviceFree ? state.addonsTotal + state.drinksTotal : state.totalPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +57,9 @@ class BookingSummaryCard extends StatelessWidget {
           ),
           SummaryRow(
             label: S().orderTotal,
-            value: S().currencyEgp(state.totalPrice),
+            value: serviceFree && _total == 0
+                ? S().loyaltyFreeTotal
+                : S().currencyEgp(_total),
             emphasize: true,
           ),
         ],

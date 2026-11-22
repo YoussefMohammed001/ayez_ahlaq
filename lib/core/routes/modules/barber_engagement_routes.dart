@@ -7,6 +7,9 @@ import '../../../features/barber/subscription/presentation/pages/barber_subscrip
 import '../../../features/barber/subscription/presentation/pages/barber_subscription_requests_screen.dart';
 import '../../../features/barber/broadcast/presentation/pages/barber_broadcast_screen.dart';
 import '../../../features/barber/broadcast/presentation/pages/broadcast_list_screen.dart';
+import '../../../features/barber/loyalty/presentation/manager/barber_loyalty_cubit.dart';
+import '../../../features/barber/loyalty/presentation/pages/barber_loyalty_screen.dart';
+import '../../di/services_locator.dart';
 import '../route_paths.dart';
 import '../scoped_cubits/barber_scoped_cubits.dart';
 
@@ -58,6 +61,13 @@ final List<RouteBase> barberEngagementRoutes = [
     builder: (_, __) => BlocProvider.value(
       value: barberBroadcastListCubit,
       child: const BroadcastListScreen(),
+    ),
+  ),
+  GoRoute(
+    path: Routes.barberLoyaltyScreen,
+    builder: (_, __) => BlocProvider(
+      create: (_) => sl<BarberLoyaltyCubit>()..load(),
+      child: const BarberLoyaltyScreen(),
     ),
   ),
 ];

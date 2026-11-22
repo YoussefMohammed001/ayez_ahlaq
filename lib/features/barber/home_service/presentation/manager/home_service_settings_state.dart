@@ -20,6 +20,9 @@ class HomeServiceSettingsState extends Equatable {
     this.isSubmitting = false,
   });
 
+  bool get isFirstLoad =>
+      (status == HomeServiceSettingsStatus.initial || status == HomeServiceSettingsStatus.loading);
+
   HomeServiceSettingsState copyWith({
     HomeServiceSettingsStatus? status,
     HomeServiceSettings? settings,

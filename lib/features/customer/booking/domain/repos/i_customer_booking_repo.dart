@@ -25,6 +25,7 @@ abstract class ICustomerBookingRepo {
     String? note,
     List<BookingAddon> addons = const [],
     List<BookingDrink> drinks = const [],
+    bool useLoyaltyReward = false,
   });
 
   Future<Either<Failure, List<CustomerBooking>>> getBookings();

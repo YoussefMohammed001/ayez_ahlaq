@@ -11,8 +11,10 @@ import '../../../../core/app_startup/version_checker.dart';
 import '../../../../core/di/services_locator.dart';
 import '../../../../env/env.dart';
 import '../../../../shared/analytics/user_analytics_sync.dart';
+import '../../../barber/presentation/helpers/barber_startup_prefetch.dart';
 import '../../../barber/profile_setup/presentation/helpers/profile_setup_prefetch.dart';
 import '../../../../shared/user_type.dart';
+import '../helpers/splash_tagline.dart';
 import '../widgets/splash_body.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -26,13 +28,22 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _intro = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 500),
+    duration: const Duration(milliseconds: 1100),
   );
+
+  bool _loggedIn = false;
 
   @override
   void initState() {
     super.initState();
+    _showTaglineForSession();
     _resolveDestination();
+  }
+
+  Future<void> _showTaglineForSession() async {
+    final loggedIn = await UserHelpers.isLoggedIn();
+    if (!mounted || loggedIn == _loggedIn) return;
+    setState(() => _loggedIn = loggedIn);
   }
 
   @override
@@ -54,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen>
           .orCancel
           .then<bool>((_) => true)
           .catchError((_) => false),
-      Future.delayed(const Duration(milliseconds: 1200), () => true),
+      Future.delayed(const Duration(milliseconds: 1500), () => true),
     ]);
 
     if (!mounted) return;
@@ -87,7 +98,12 @@ class _SplashScreenState extends State<SplashScreen>
 
     sl<UserAnalyticsSync>().identify(UserHelpers.userType);
 
-    if (_isBarberOwner) await ProfileSetupPrefetch.beforeHome();
+    if (UserHelpers.userType == UserType.barber) {
+      await Future.wait<void>([
+        if (_isBarberOwner) ProfileSetupPrefetch.beforeHome(),
+        BarberStartupPrefetch.beforeHome(),
+      ]);
+    }
     if (!mounted) return;
 
     context.go(switch (UserHelpers.userType) {
@@ -110,7 +126,10 @@ class _SplashScreenState extends State<SplashScreen>
       body: SplashBody(
         intro: _intro,
         title: S().appName,
-        tagline: S().appTagline,
+        tagline: SplashTagline.forSession(
+          type: UserHelpers.hasSelectedUserType ? UserHelpers.userType : null,
+          loggedIn: _loggedIn,
+        ),
       ),
     );
   }

@@ -13,10 +13,12 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? trailing;
   final bool viewLeading;
   final PreferredSizeWidget? bottom;
+  final VoidCallback? onBack;
 
   const AppTopBar({super.key, required this.title, this.trailing,
   this.viewLeading = true,
   this.bottom,
+  this.onBack,
   });
 
   @override
@@ -38,7 +40,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
           Icons.arrow_back_ios,
           color: context.colorScheme.onSurface,
         ),
-        onPressed: () {
+        onPressed: onBack ?? () {
           if (context.canPop()) {
             context.pop();
           } else {

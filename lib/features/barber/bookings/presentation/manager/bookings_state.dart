@@ -26,6 +26,16 @@ class BookingsState extends Equatable {
     this.isSubmittingWalkIn = false,
   });
 
+  bool get isPendingFirstLoad =>
+      pending.isEmpty &&
+      (pendingStatus == BookingsStatus.initial ||
+          pendingStatus == BookingsStatus.loading);
+
+  bool get isQueueFirstLoad =>
+      queue.isEmpty &&
+      (queueStatus == BookingsStatus.initial ||
+          queueStatus == BookingsStatus.loading);
+
   BookingsState copyWith({
     BookingsStatus? pendingStatus,
     BookingsStatus? queueStatus,

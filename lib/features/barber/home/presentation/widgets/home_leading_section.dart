@@ -1,3 +1,4 @@
+import 'home_card_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,6 +35,11 @@ class HomeLeadingSection extends StatelessWidget {
         BlocBuilder<BarberSubscriptionCubit, BarberSubscriptionState>(
           builder: (context, state) {
             final subscription = state.subscription;
+            if (subscription == null &&
+                (state.status == BarberSubscriptionStatus.initial ||
+                    state.status == BarberSubscriptionStatus.loading)) {
+              return const HomeCardShimmer();
+            }
             if (subscription == null) return const SizedBox.shrink();
             return SubscriptionHomeCard(
               subscription: subscription,

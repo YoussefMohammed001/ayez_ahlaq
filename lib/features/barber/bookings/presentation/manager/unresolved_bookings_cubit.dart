@@ -37,6 +37,31 @@ class UnresolvedBookingsCubit extends Cubit<UnresolvedBookingsState> {
     );
   }
 
+  Future<void> refresh() async {
+    final result = await _getUnresolved(page: 0, size: pageSize);
+    if (isClosed) return;
+
+    result.fold((_) {}, (unresolvedPage) {
+      final ids = unresolvedPage.content.map((booking) => booking.id).toSet();
+      emit(
+        state.copyWith(
+          status: UnresolvedBookingsStatus.success,
+          bookings: unresolvedPage.content,
+          page: unresolvedPage.page,
+          hasMore: unresolvedPage.hasMore,
+          decisions: {
+            for (final entry in state.decisions.entries)
+              if (ids.contains(entry.key)) entry.key: entry.value,
+          },
+          reasons: {
+            for (final entry in state.reasons.entries)
+              if (ids.contains(entry.key)) entry.key: entry.value,
+          },
+        ),
+      );
+    });
+  }
+
   Future<void> loadMore() async {
     if (!state.hasMore || state.status == UnresolvedBookingsStatus.loadingMore) {
       return;

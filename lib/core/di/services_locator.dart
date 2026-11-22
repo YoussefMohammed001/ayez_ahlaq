@@ -63,6 +63,7 @@ class ServicesLocator {
     registerCustomerWallet();
     registerCustomerWalletRequests();
     registerCustomerRatings();
+    registerCustomerLoyalty();
 
     registerMerchantAuth();
     registerMerchantDashboard();
@@ -110,6 +111,7 @@ class ServicesLocator {
     registerBarberRatings();
     registerBarberInvite();
     registerBarberSubscription();
+    registerBarberLoyalty();
     registerBarberTeam();
     registerBarberAttendance();
     registerBarberSalary();

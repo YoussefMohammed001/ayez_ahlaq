@@ -4,7 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/routes/route_paths.dart';
 import '../../../../core/widgets/refreshable_state_view.dart';
+import '../../../../core/routes/scoped_cubits/customer_scoped_cubits.dart';
 import '../../booking/presentation/manager/my_bookings_cubit.dart';
+import '../../loyalty/presentation/widgets/loyalty_home_section.dart';
 import '../../profile/presentation/manager/customer_profile_cubit.dart';
 import '../../profile/presentation/manager/customer_profile_state.dart';
 import '../../shops/presentation/manager/customer_shops_cubit.dart';
@@ -34,6 +36,7 @@ class CustomerDashboardScreen extends StatelessWidget {
         context.read<CustomerProfileCubit>().loadProfile(),
         context.read<MyBookingsCubit>().loadBookings(),
         context.read<StoreOrdersCubit>().loadOrders(),
+        customerLoyaltyCardsCubit.load(),
       ],
     ]);
   }
@@ -60,6 +63,7 @@ class CustomerDashboardScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 18.h),
+              if (!isGuest) const LoyaltyHomeSection(),
               const QuickActionsSection(),
               if (!isGuest) const UpcomingBookingsSection(),
               const NearestShopsSection(),

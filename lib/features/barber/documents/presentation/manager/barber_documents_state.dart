@@ -29,6 +29,9 @@ class BarberDocumentsState extends Equatable {
 
   bool isBusy(int id) => busyIds.contains(id);
 
+  bool get isFirstLoad =>
+      (status == DocumentsStatus.initial || status == DocumentsStatus.loading);
+
   BarberDocumentsState copyWith({
     DocumentsStatus? status,
     List<BarberDocument>? documents,

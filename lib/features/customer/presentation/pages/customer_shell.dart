@@ -32,7 +32,7 @@ class CustomerShell extends StatefulWidget {
 class _CustomerShellState extends State<CustomerShell> {
   int _index = 0;
   final Set<int> _visitedTabs = {0};
-  bool _isGuest = true;
+  bool _isGuest = !UserHelpers.hasSavedSession;
 
   List<NavTabItem> get _tabs => [
     NavTabItem(Icons.home_rounded, S().tabHome),

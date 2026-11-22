@@ -1,3 +1,4 @@
+import 'home_card_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,6 +28,7 @@ class HomeAlertCards extends StatelessWidget {
       children: [
         BlocBuilder<BarberStorefrontOrdersCubit, BarberStorefrontOrdersState>(
           builder: (context, state) {
+            if (state.isFirstLoad) return const HomeCardShimmer();
             final pendingCount = state.orders
                 .where((o) => o.status.needsDecision)
                 .length;
@@ -43,6 +45,7 @@ class HomeAlertCards extends StatelessWidget {
         ),
         BlocBuilder<BarberDocumentsCubit, BarberDocumentsState>(
           builder: (context, state) {
+            if (state.isFirstLoad) return const HomeCardShimmer();
             if (state.missingRequiredCount == 0) return const SizedBox.shrink();
             return Padding(
               padding: EdgeInsets.only(bottom: 14.h),
@@ -55,6 +58,7 @@ class HomeAlertCards extends StatelessWidget {
         ),
         BlocBuilder<HomeServiceBroadcastCubit, HomeServiceBroadcastState>(
           builder: (context, state) {
+            if (state.isFirstLoad) return const HomeCardShimmer();
             final pendingCount = state.broadcasts.length;
             if (pendingCount == 0) return const SizedBox.shrink();
             return Padding(
@@ -71,6 +75,9 @@ class HomeAlertCards extends StatelessWidget {
           builder: (context, settingsState) =>
               BlocBuilder<HomeServiceRequestsCubit, HomeServiceRequestsState>(
                 builder: (context, requestsState) {
+                  if (settingsState.isFirstLoad || requestsState.isFirstLoad) {
+                    return const HomeCardShimmer();
+                  }
                   final pendingCount = requestsState.requests.length;
                   return Padding(
                     padding: EdgeInsets.only(bottom: 14.h),

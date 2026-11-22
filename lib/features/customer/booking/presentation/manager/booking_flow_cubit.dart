@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shops/domain/entities/shop_addon.dart';
 import '../../../shops/domain/entities/shop_drink.dart';
 import '../../../shops/domain/entities/shop_detail.dart';
+import '../../domain/entities/customer_booking.dart';
 import '../../domain/use_cases/create_booking_use_case.dart';
 import '../../domain/use_cases/get_booking_slots_use_case.dart';
 import '../../domain/use_cases/get_bookings_use_case.dart';
@@ -52,9 +53,10 @@ class BookingFlowCubit extends Cubit<BookingFlowState>
     );
   }
 
-  Future<bool> hasSameDayBooking() async {
+  Future<bool> hasSameDayBooking({List<CustomerBooking>? loaded}) async {
     final date = state.date;
     if (date == null) return false;
+    if (loaded != null) return SameDayBookingChecker.hasConflict(loaded, date);
 
     final result = await _getBookings();
     return result.fold(
@@ -63,7 +65,7 @@ class BookingFlowCubit extends Cubit<BookingFlowState>
     );
   }
 
-  Future<void> submit() async {
+  Future<void> submit({bool useLoyaltyReward = false}) async {
     final serviceTypeId = state.serviceTypeId;
     final date = state.date;
     final slotTime = state.slotTime;
@@ -83,6 +85,7 @@ class BookingFlowCubit extends Cubit<BookingFlowState>
       note: state.note,
       addons: state.addons,
       drinks: state.drinks,
+      useLoyaltyReward: useLoyaltyReward && state.barberId != null,
     );
 
     result.fold(

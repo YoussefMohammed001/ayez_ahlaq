@@ -13,6 +13,8 @@ class Shop extends Equatable {
   final double rating;
   final int ratingCount;
   final bool hasProfileImage;
+  final bool loyaltyEnabled;
+  final int? loyaltyVisitsRequired;
 
   const Shop({
     required this.id,
@@ -26,6 +28,8 @@ class Shop extends Equatable {
     required this.rating,
     required this.ratingCount,
     this.hasProfileImage = false,
+    this.loyaltyEnabled = false,
+    this.loyaltyVisitsRequired,
   });
 
   GeoPoint? get location {
@@ -51,6 +55,8 @@ class Shop extends Equatable {
       rating: rating,
       ratingCount: ratingCount,
       hasProfileImage: hasProfileImage,
+      loyaltyEnabled: loyaltyEnabled,
+      loyaltyVisitsRequired: loyaltyVisitsRequired,
     );
   }
 
@@ -67,5 +73,7 @@ class Shop extends Equatable {
     rating,
     ratingCount,
     hasProfileImage,
+    loyaltyEnabled,
+    loyaltyVisitsRequired,
   ];
 }

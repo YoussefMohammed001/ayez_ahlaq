@@ -6,6 +6,8 @@ import '../../../../../core/routes/route_paths.dart';
 import '../../../../../core/widgets/app_top_bar.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../shops/domain/entities/shop_barber.dart';
+import '../../../loyalty/presentation/widgets/loyalty_load_gate.dart';
+import '../../../loyalty/presentation/widgets/service_loyalty_badge.dart';
 import '../manager/booking_flow_cubit.dart';
 import '../widgets/booking_context_pill.dart';
 import '../widgets/service_selection_row.dart';
@@ -34,34 +36,40 @@ class ChooseServiceScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppTopBar(title: S().chooseServiceTitle),
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
-        children: [
-          BookingContextPill(
-            label: S().bookingWithShopLabel(state.shopDetail!.shop.name),
-          ),
-          SizedBox(height: 14.h),
-          for (final service in services)
-            ServiceSelectionRow(
-              service: service,
-              selected: state.serviceTypeId == service.serviceTypeId,
-              onTap: () {
-                cubit.selectService(
-                  serviceTypeId: service.serviceTypeId,
-                  serviceName: service.name,
-                  price: service.price,
-                );
-                final hasStyles = state.shopDetail!.haircutStyles.any(
-                  (style) => style.appliesTo(service.serviceTypeId),
-                );
-                context.push(
-                  hasStyles
-                      ? Routes.customerChooseStyleScreen
-                      : Routes.customerChooseBarberScreen,
-                );
-              },
+      body: LoyaltyLoadGate(
+        enabled: state.shopDetail!.shop.loyaltyEnabled,
+        builder: (_) => ListView(
+          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
+          children: [
+            BookingContextPill(
+              label: S().bookingWithShopLabel(state.shopDetail!.shop.name),
             ),
-        ],
+            SizedBox(height: 14.h),
+            for (final service in services)
+              ServiceSelectionRow(
+                service: service,
+                selected: state.serviceTypeId == service.serviceTypeId,
+                footer: ServiceLoyaltyBadge(
+                  serviceTypeId: service.serviceTypeId,
+                ),
+                onTap: () {
+                  cubit.selectService(
+                    serviceTypeId: service.serviceTypeId,
+                    serviceName: service.name,
+                    price: service.price,
+                  );
+                  final hasStyles = state.shopDetail!.haircutStyles.any(
+                    (style) => style.appliesTo(service.serviceTypeId),
+                  );
+                  context.push(
+                    hasStyles
+                        ? Routes.customerChooseStyleScreen
+                        : Routes.customerChooseBarberScreen,
+                  );
+                },
+              ),
+          ],
+        ),
       ),
     );
   }

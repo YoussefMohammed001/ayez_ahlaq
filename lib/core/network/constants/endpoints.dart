@@ -31,6 +31,10 @@ class EndPoints {
   static String customerHomeServiceRetry(int id) =>
       'customer/homeService/$id/retry';
 
+  static const String customerLoyalty = 'customer/loyalty';
+  static String customerLoyaltyShop(int shopId) =>
+      'customer/loyalty/shop/$shopId';
+
   static const String customerRating = 'customer/rating';
   static const String customerRatingPending = 'customer/rating/pending';
   static const String customerRatingVisit = 'customer/rating/visit';
@@ -86,6 +90,7 @@ class EndPoints {
   static const String merchantRegister = 'merchant/register';
   static const String merchantRegisterVerifyOtp = 'merchant/register/verifyOtp';
   static const String merchantRegisterResendOtp = 'merchant/register/resendOtp';
+  static const String authRefresh = 'auth/refresh';
   static const String merchantLogin = 'merchant/login';
   static const String merchantPasswordForgot = 'merchant/password/forgot';
   static const String merchantPasswordVerifyOtp = 'merchant/password/verifyOtp';
@@ -223,6 +228,7 @@ class EndPoints {
   static String barberMoneyOccurrenceDismiss(int id) =>
       'barber/money/occurrence/$id/dismiss';
 
+  static const String barberLoyalty = 'barber/loyalty';
   static const String barberMoneyPin = 'barber/moneyPin';
   static const String barberMoneyPinVerify = 'barber/moneyPin/verify';
   static const String barberMoneyPinResetRequest =

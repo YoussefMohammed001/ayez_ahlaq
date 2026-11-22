@@ -1,3 +1,5 @@
+import '../../network/auth/i_token_refresher.dart';
+import '../../network/auth/token_refresher.dart';
 import '../../analytics/api_analytics_tracker.dart';
 import '../../analytics/app_analytics.dart';
 import '../../analytics/pending_analytics_queue.dart';
@@ -112,12 +114,17 @@ void registerSessionManager() {
 }
 
 void registerDioService() {
+  sl.registerLazySingleton<ITokenRefresher>(
+    () => TokenRefresher(sl<SecureStorage>()),
+  );
+
   sl.registerLazySingleton(
     () => AuthorizationInterceptor(
       sl<SecureStorage>(),
       sl<PreferencesStorage>(),
       sl<SessionManager>().emitUnauthorized,
       sl<SessionManager>().emitForbidden,
+      sl<ITokenRefresher>(),
     ),
   );
 

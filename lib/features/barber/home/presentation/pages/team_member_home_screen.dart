@@ -76,6 +76,7 @@ class TeamMemberHomeScreen extends StatelessWidget {
                               description: S().tourPendingBody,
                               child: HomePendingSection(
                                 pending: state.pending,
+                                isLoading: state.isPendingFirstLoad,
                                 onSeeAll: () => onGoToTab(1),
                               ),
                             ),
@@ -85,6 +86,7 @@ class TeamMemberHomeScreen extends StatelessWidget {
                               description: S().tourQueueBody,
                               child: HomeQueueSection(
                                 queue: state.queue,
+                                isLoading: state.isQueueFirstLoad,
                                 onSeeAll: () => onGoToTab(1),
                               ),
                             ),

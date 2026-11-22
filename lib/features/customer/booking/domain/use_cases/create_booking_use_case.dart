@@ -22,6 +22,7 @@ class CreateBookingUseCase {
     String? note,
     List<BookingAddon> addons = const [],
     List<BookingDrink> drinks = const [],
+    bool useLoyaltyReward = false,
   }) => _repo.createBooking(
     shopId: shopId,
     autoSelect: autoSelect,
@@ -34,5 +35,6 @@ class CreateBookingUseCase {
     note: note,
     addons: addons,
     drinks: drinks,
+    useLoyaltyReward: useLoyaltyReward,
   );
 }

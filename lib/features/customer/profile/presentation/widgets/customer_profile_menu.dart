@@ -46,6 +46,11 @@ class CustomerProfileMenu extends StatelessWidget {
           onTap: () => context.push(Routes.customerRatingsScreen),
         ),
         MenuRow(
+          icon: Icons.card_giftcard_rounded,
+          label: S().loyaltyCardsTitle,
+          onTap: () => context.push(Routes.customerLoyaltyScreen),
+        ),
+        MenuRow(
           icon: Icons.notifications_none_rounded,
           label: S().notifications,
           trailing: const CustomerUnseenNotificationsBadge(),

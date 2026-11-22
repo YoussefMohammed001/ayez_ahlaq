@@ -23,6 +23,9 @@ class BarberStorefrontOrdersState extends Equatable {
       ? orders
       : orders.where((o) => o.status == filter).toList();
 
+  bool get isFirstLoad =>
+      orders.isEmpty && (status == StorefrontOrdersStatus.initial || status == StorefrontOrdersStatus.loading);
+
   BarberStorefrontOrdersState copyWith({
     StorefrontOrdersStatus? status,
     List<StorefrontOrder>? orders,

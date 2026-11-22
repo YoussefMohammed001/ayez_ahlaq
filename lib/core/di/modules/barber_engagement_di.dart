@@ -1,3 +1,8 @@
+import '../../../features/barber/loyalty/data/apis/barber_loyalty_api.dart';
+import '../../../features/barber/loyalty/data/repos/barber_loyalty_repo.dart';
+import '../../../features/barber/loyalty/domain/repos/i_barber_loyalty_repo.dart';
+import '../../../features/barber/loyalty/domain/use_cases/get_barber_loyalty_use_case.dart';
+import '../../../features/barber/loyalty/presentation/manager/barber_loyalty_cubit.dart';
 import '../../../features/barber/sponsorship/data/apis/barber_sponsorship_api.dart';
 import '../../../features/barber/sponsorship/data/repos/barber_sponsorship_repo.dart';
 import '../../../features/barber/sponsorship/domain/repos/i_barber_sponsorship_repo.dart';
@@ -94,4 +99,11 @@ void registerBarberBroadcast() {
   sl.registerLazySingleton(() => GetBroadcastsUseCase(sl()));
   sl.registerFactory(() => BarberBroadcastCubit(sl()));
   sl.registerFactory(() => BroadcastListCubit(sl()));
+}
+
+void registerBarberLoyalty() {
+  sl.registerLazySingleton(() => BarberLoyaltyApi(sl()));
+  sl.registerLazySingleton<IBarberLoyaltyRepo>(() => BarberLoyaltyRepo(sl()));
+  sl.registerLazySingleton(() => GetBarberLoyaltyUseCase(sl()));
+  sl.registerFactory(() => BarberLoyaltyCubit(sl()));
 }

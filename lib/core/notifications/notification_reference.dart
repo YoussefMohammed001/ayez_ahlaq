@@ -7,6 +7,8 @@ class NotificationReference {
     'attendance': 'attendance',
     'salary': 'salary',
     'booking': 'booking',
+    'loyalty_free_applied': 'booking',
+    'loyalty': 'loyalty',
     'store_order': 'productOrder',
     'order': 'productOrder',
     'subscription_request': 'subscriptionRequest',

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import '../../../../../core/error/failure.dart';
+import '../../../../../core/network/response_guard.dart';
 import '../../domain/entities/barber_invite_preview.dart';
 import '../../domain/entities/favorite_barber.dart';
 import '../../domain/repos/i_customer_favorites_repo.dart';
@@ -36,9 +37,13 @@ class CustomerFavoritesRepo implements ICustomerFavoritesRepo {
   }
 
   @override
-  Future<Either<Failure, Unit>> addFavoriteViaInvite(String inviteCode) async {
+  Future<Either<Failure, FavoriteBarber>> addFavoriteViaInvite(
+    String inviteCode,
+  ) async {
     final result = await _api.addFavoriteViaInvite(inviteCode);
-    return result.map((_) => unit);
+    return result.flatMap(
+      (response) => requireDataMap(response).map(FavoriteBarberModel.fromJson),
+    );
   }
 
   @override

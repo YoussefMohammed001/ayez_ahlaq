@@ -11,11 +11,13 @@ import 'barber_status_badge.dart';
 class BarberSelectionRow extends StatelessWidget {
   final ShopBarber barber;
   final VoidCallback onTap;
+  final Widget? footer;
 
   const BarberSelectionRow({
     super.key,
     required this.barber,
     required this.onTap,
+    this.footer,
   });
 
   @override
@@ -80,6 +82,7 @@ class BarberSelectionRow extends StatelessWidget {
                 ),
                 SizedBox(height: 10.h),
                 BarberStatusBadge(available: barber.available),
+                if (footer != null) footer!,
               ],
             ),
           ),

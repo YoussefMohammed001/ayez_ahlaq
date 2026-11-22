@@ -41,4 +41,26 @@ void main() {
     expect([day('10:00', '10:00', isOpen: false)].isValid, true);
     expect([day('12:00', '01:00')].isValid, true);
   });
+
+  test('applying one range opens every day with the same hours', () {
+    final week = [
+      day('09:00', '17:00', dow: 0),
+      day('10:00', '22:00', isOpen: false, dow: 5),
+      day('12:00', '01:00', dow: 6),
+    ];
+
+    final applied = week.withSameHours('11:00', '23:30');
+
+    expect(applied.map((d) => d.dayOfWeek), [0, 5, 6]);
+    expect(applied.every((d) => d.isOpen), true);
+    expect(applied.every((d) => d.openTime == '11:00'), true);
+    expect(applied.every((d) => d.closeTime == '23:30'), true);
+  });
+
+  test('applying an overnight range to all days stays valid', () {
+    final applied = [day('10:00', '22:00')].withSameHours('12:00', '01:00');
+
+    expect(applied.isValid, true);
+    expect(applied.first.closesNextDay, true);
+  });
 }

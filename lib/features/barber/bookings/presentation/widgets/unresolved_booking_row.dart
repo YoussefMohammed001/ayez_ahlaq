@@ -13,6 +13,7 @@ class UnresolvedBookingRow extends StatefulWidget {
   final BookingSettleDecision? decision;
   final ValueChanged<BookingSettleDecision?> onDecisionChanged;
   final ValueChanged<String> onReasonChanged;
+  final VoidCallback onOpenDetails;
 
   const UnresolvedBookingRow({
     super.key,
@@ -20,6 +21,7 @@ class UnresolvedBookingRow extends StatefulWidget {
     required this.decision,
     required this.onDecisionChanged,
     required this.onReasonChanged,
+    required this.onOpenDetails,
   });
 
   @override
@@ -79,7 +81,15 @@ class _UnresolvedBookingRowState extends State<UnresolvedBookingRow> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 4.h),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: widget.onOpenDetails,
+              icon: Icon(Icons.receipt_long_outlined, size: 16.r),
+              label: Text(S().unresolvedEditBill),
+            ),
+          ),
           Row(
             children: [
               Expanded(

@@ -57,159 +57,223 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m17(duration) => "Today: ${duration}";
 
-  static String m18(shopName) => "Booking at ${shopName}";
+  static String m18(count) =>
+      "${Intl.plural(count, one: '1 day', other: '${count} days')}";
 
-  static String m19(count) => "${count} recipients";
+  static String m19(state) => "Program status: ${state}";
 
-  static String m20(limit) =>
+  static String m20(from, to) => "From ${from} to ${to}";
+
+  static String m21(count) =>
+      "${Intl.plural(count, one: 'Every haircut with the same barber, the next one is completely free', other: 'Every ${count} haircuts with the same barber, the next one is completely free')}";
+
+  static String m22(shopName) => "Booking at ${shopName}";
+
+  static String m23(count) =>
+      "${Intl.plural(count, one: '1 recipient', other: '${count} recipients')}";
+
+  static String m24(limit) =>
       "Global categories are set by the admin, and you can add up to ${limit} of your own.";
 
-  static String m21(percent) => "${percent}% of the completed bookings value";
+  static String m25(percent) => "${percent}% of the completed bookings value";
 
-  static String m22(percent) => "${percent}%";
+  static String m26(percent) => "${percent}%";
 
-  static String m23(planName, price) =>
+  static String m27(planName, price) =>
       "You\'re subscribing to the \"${planName}\" plan for ${price} EGP. Are you sure?";
 
-  static String m24(amount) =>
+  static String m28(amount) =>
       "You\'re about to submit a request for ${amount} EGP. Are you sure?";
 
-  static String m25(amount) => "${amount} EGP";
+  static String m29(amount) => "${amount} EGP";
 
-  static String m26(date) => "Last order: ${date}";
+  static String m30(date) => "Last order: ${date}";
 
-  static String m27(count) => "${count} orders";
+  static String m31(count) =>
+      "${Intl.plural(count, one: '1 order', other: '${count} orders')}";
 
-  static String m28(days) => "${days} days ago";
+  static String m32(days) => "${days} days ago";
 
-  static String m29(note) => "Note: ${note}";
+  static String m33(note) => "Note: ${note}";
 
-  static String m30(count) => "${count} need your decision";
+  static String m34(count) => "${count} need your decision";
 
-  static String m31(size) => "The file is too large — maximum ${size} MB";
+  static String m35(size) => "The file is too large — maximum ${size} MB";
 
-  static String m32(count) => "${count} required documents are still missing";
+  static String m36(count) =>
+      "${Intl.plural(count, one: '1 required document is still missing', other: '${count} required documents are still missing')}";
 
-  static String m33(size) =>
+  static String m37(size) =>
       "The admin sets which documents are needed. Upload an image or a PDF for each one, up to ${size} MB.";
 
-  static String m34(uploaded, total) => "${uploaded} of ${total} uploaded";
+  static String m38(uploaded, total) => "${uploaded} of ${total} uploaded";
 
-  static String m35(clients) => "${clients} clients";
+  static String m39(clients) => "${clients} clients";
 
-  static String m36(delta) => "Price delta: ${delta} EGP";
+  static String m40(delta) => "Price delta: ${delta} EGP";
 
-  static String m37(count) =>
-      "You have ${count} home service invitations awaiting a reply";
+  static String m41(count) =>
+      "${Intl.plural(count, one: 'You have 1 home service invitation awaiting a reply', other: 'You have ${count} home service invitations awaiting a reply')}";
 
-  static String m38(count) =>
-      "You have ${count} home service requests awaiting a reply";
+  static String m42(count) =>
+      "${Intl.plural(count, one: 'You have 1 home service request awaiting a reply', other: 'You have ${count} home service requests awaiting a reply')}";
 
-  static String m39(newPrice, oldPrice) =>
+  static String m43(newPrice, oldPrice) =>
       "The shop wants ${newPrice} instead of ${oldPrice}. Confirm or cancel the request.";
 
-  static String m40(price) => "Starting from ${price} EGP";
+  static String m44(price) => "Starting from ${price} EGP";
 
-  static String m41(hours) => "${hours} h";
+  static String m45(hours) => "${hours} h";
 
-  static String m42(hours, minutes) => "${hours} h ${minutes} min";
+  static String m46(hours, minutes) => "${hours} h ${minutes} min";
 
-  static String m43(open, close) => "Opens ${open}, closes ${close}";
+  static String m47(open, close) => "Opens ${open}, closes ${close}";
 
-  static String m44(open, close) => "Opens ${open}, closes ${close} (next day)";
+  static String m48(open, close) => "Opens ${open}, closes ${close} (next day)";
 
-  static String m45(count) => "${count} required documents are missing";
+  static String m49(barber) => "${barber} was added to your favorites";
 
-  static String m46(status) => "Move status to \"${status}\"";
+  static String m50(count) =>
+      "${Intl.plural(count, zero: 'No one added you with the code yet', one: '1 customer added you with the code', other: '${count} customers added you with the code')}";
 
-  static String m47(count, limit) => "My categories (${count}/${limit})";
+  static String m51(app, code) =>
+      "Add me to your favorites on ${app}! Open Favorites and type the invite code: ${code}";
 
-  static String m48(percent, price) =>
+  static String m52(service) => "Free haircut: ${service}";
+
+  static String m53(done, total) => "${done} of ${total} toward a free haircut";
+
+  static String m54(barber) => "Barber: ${barber}";
+
+  static String m55(done, total) => "${done} of ${total} haircuts";
+
+  static String m56(count) =>
+      "${Intl.plural(count, one: '1 more haircut to earn a free one', other: '${count} more haircuts to earn a free one')}";
+
+  static String m57(service) => "Free for: ${service} only";
+
+  static String m58(count) => "Free haircuts used: ${count}";
+
+  static String m59(barber, done, total) => "${barber}: ${done} of ${total}";
+
+  static String m60(barber, service) =>
+      "Your free haircut with ${barber} is only for ${service}";
+
+  static String m61(barbers) => "Free with ${barbers}";
+
+  static String m62(count) =>
+      "${Intl.plural(count, one: 'Every haircut = a free haircut', other: 'Every ${count} haircuts = a free haircut')}";
+
+  static String m63(count) =>
+      "${Intl.plural(count, one: 'Every haircut with the same barber, the next one is free', other: 'Every ${count} haircuts with the same barber, the next one is free')}";
+
+  static String m64(service, barber) =>
+      "${service} with ${barber} at no charge";
+
+  static String m65(count) =>
+      "${Intl.plural(count, one: '1 required document is missing', other: '${count} required documents are missing')}";
+
+  static String m66(status) => "Move status to \"${status}\"";
+
+  static String m67(count, limit) => "My categories (${count}/${limit})";
+
+  static String m68(percent, price) =>
       "This product now has a ${percent}% discount, priced at ${price}";
 
-  static String m49(count) => "You have ${count} new orders on your store";
+  static String m69(count) =>
+      "${Intl.plural(count, one: 'You have 1 new order on your store', other: 'You have ${count} new orders on your store')}";
 
-  static String m50(percent) => "Order discount (${percent}%)";
+  static String m70(percent) => "Order discount (${percent}%)";
 
-  static String m51(price) => "Product price changed, now ${price}";
+  static String m71(price) => "Product price changed, now ${price}";
 
-  static String m52(price, stock, min) =>
+  static String m72(price, stock, min) =>
       "${price} EGP · stock ${stock} · min ${min}";
 
-  static String m53(amount) => "Products: ${amount} EGP";
+  static String m73(amount) => "Products: ${amount} EGP";
 
-  static String m54(used, cap) => "${used} of ${cap}";
+  static String m74(used, cap) => "${used} of ${cap}";
 
-  static String m55(rank) => "Rank #${rank}";
+  static String m75(rank) => "Rank #${rank}";
 
-  static String m56(barberName) =>
+  static String m76(barberName) =>
       "How was your experience with ${barberName}?";
 
-  static String m57(shopName) => "How was your experience with ${shopName}?";
+  static String m77(shopName) => "How was your experience with ${shopName}?";
 
-  static String m58(name) => "Responsible barber: ${name}";
+  static String m78(name) => "Responsible barber: ${name}";
 
-  static String m59(count) => "${count} reviews";
+  static String m79(count) =>
+      "${Intl.plural(count, one: '1 review', other: '${count} reviews')}";
 
-  static String m60(worked, total) => "${worked} of ${total}";
+  static String m80(worked, total) => "${worked} of ${total}";
 
-  static String m61(hours) => "${hours} h";
+  static String m81(hours) => "${hours} h";
 
-  static String m62(minutes) => "${minutes} min";
+  static String m82(minutes) => "${minutes} min";
 
-  static String m63(month, year) => "${month} / ${year}";
+  static String m83(month, year) => "${month} / ${year}";
 
-  static String m64(name, count) => "${name} × ${count}";
+  static String m84(name, count) => "${name} × ${count}";
 
-  static String m65(name) => "By ${name}";
+  static String m85(name) => "By ${name}";
 
-  static String m66(count) => "Available ${count}";
+  static String m86(count) => "Available ${count}";
 
-  static String m67(date) =>
+  static String m87(date) =>
       "You already have another booking on ${date}. It may be for you or a friend. Do you want to book again?";
 
-  static String m68(open, close) => "${open} – ${close}";
+  static String m88(open, close) => "${open} – ${close}";
 
-  static String m69(price, duration) => "${price} EGP · ${duration} min";
+  static String m89(price, duration) => "${price} EGP · ${duration} min";
 
-  static String m70(count) => "${count} selected";
+  static String m90(done, notDone) =>
+      "The selected bookings will be settled: done ${done} · not done ${notDone}. This cannot be undone after you confirm.";
 
-  static String m71(done, total) => "${done} of ${total} steps done";
+  static String m91(count) => "${count} selected";
 
-  static String m72(place) => "Closest to: ${place}";
+  static String m92(done, total) => "${done} of ${total} steps done";
 
-  static String m73(count) => "The offer applies to ${count} salons";
+  static String m93(place) => "Closest to: ${place}";
 
-  static String m74(minutes) =>
+  static String m94(count) =>
+      "${Intl.plural(count, one: 'The offer applies to 1 salon', other: 'The offer applies to ${count} salons')}";
+
+  static String m95(minutes) =>
       "The service takes ${minutes} min, these are the available times for it.";
 
-  static String m75(amount) =>
+  static String m96(amount) =>
       "${amount} will be charged from your wallet and you stay promoted for 30 days.";
 
-  static String m76(days) => "${days} days left";
+  static String m97(days) => "${days} days left";
 
-  static String m77(amount) =>
+  static String m98(amount) =>
       "Your wallet is short by ${amount}, top up first";
 
-  static String m78(count) => "${count} units";
+  static String m99(count) =>
+      "${Intl.plural(count, one: '1 unit', other: '${count} units')}";
 
-  static String m79(name, count) => "${name} · ${count} left";
+  static String m100(name, count) => "${name} · ${count} left";
 
-  static String m80(name) => "${name} · out of stock";
+  static String m101(name) => "${name} · out of stock";
 
-  static String m81(count, total) => "${count} sales · ${total}";
+  static String m102(count, total) =>
+      "${Intl.plural(count, one: '1 sale · ${total}', other: '${count} sales · ${total}')}";
 
-  static String m82(percent) => "${percent}% off";
+  static String m103(percent) => "${percent}% off";
 
-  static String m83(merchantName) => "View ${merchantName}\'s store";
+  static String m104(count) =>
+      "${Intl.plural(count, one: 'You have 1 past booking you have not settled yet. Mark it as done or no-show to keep your numbers accurate.', other: 'You have ${count} past bookings you have not settled yet. Mark each one as done or no-show to keep your numbers accurate.')}";
 
-  static String m84(shopName) => "View ${shopName}\'s page";
+  static String m105(merchantName) => "View ${merchantName}\'s store";
 
-  static String m85(amount) => "Available: ${amount} EGP";
+  static String m106(shopName) => "View ${shopName}\'s page";
 
-  static String m86(amount) => "Your available balance: ${amount} EGP";
+  static String m107(amount) => "Available: ${amount} EGP";
 
-  static String m87(amount) => "Remaining after withdrawal: ${amount} EGP";
+  static String m108(amount) => "Your available balance: ${amount} EGP";
+
+  static String m109(amount) => "Remaining after withdrawal: ${amount} EGP";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -245,6 +309,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "addAtLeastOneAdjustment": MessageLookupByLibrary.simpleMessage(
       "Add at least one charge or discount",
     ),
+    "addByCodeAction": MessageLookupByLibrary.simpleMessage("Add by code"),
     "addDrink": MessageLookupByLibrary.simpleMessage("Add a drink"),
     "addMemberTitle": MessageLookupByLibrary.simpleMessage("Add team member"),
     "addOwnServiceTitle": MessageLookupByLibrary.simpleMessage(
@@ -309,6 +374,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "appName": MessageLookupByLibrary.simpleMessage("Ayez Ahlaq"),
     "appSettings": MessageLookupByLibrary.simpleMessage("App settings"),
     "appTagline": MessageLookupByLibrary.simpleMessage("Your cut, your way"),
+    "appTaglineBarber": MessageLookupByLibrary.simpleMessage(
+      "Run your shop, win more clients",
+    ),
+    "appTaglineMerchant": MessageLookupByLibrary.simpleMessage(
+      "Your products, in every barber\'s hands",
+    ),
+    "applyHoursToAllAction": MessageLookupByLibrary.simpleMessage(
+      "Apply to all days",
+    ),
+    "applyHoursToAllHint": MessageLookupByLibrary.simpleMessage(
+      "Pick the opening and closing time, apply them to all days, then switch off your day off.",
+    ),
+    "applyHoursToAllTitle": MessageLookupByLibrary.simpleMessage(
+      "Set the hours for every day",
+    ),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "arabic_full_name_required": MessageLookupByLibrary.simpleMessage(
       "Please enter your full name in Arabic",
@@ -600,6 +680,37 @@ class MessageLookup extends MessageLookupByLibrary {
       "Manage your queue, schedule and earnings",
     ),
     "barberLabel": MessageLookupByLibrary.simpleMessage("Barber"),
+    "barberLoyaltyAutoRenewRow": MessageLookupByLibrary.simpleMessage(
+      "Auto renewal",
+    ),
+    "barberLoyaltyCustomersRow": MessageLookupByLibrary.simpleMessage(
+      "Customers following the program",
+    ),
+    "barberLoyaltyDaysLeftRow": MessageLookupByLibrary.simpleMessage(
+      "Remaining",
+    ),
+    "barberLoyaltyDaysLeftValue": m18,
+    "barberLoyaltyOff": MessageLookupByLibrary.simpleMessage("Not active"),
+    "barberLoyaltyOffHint": MessageLookupByLibrary.simpleMessage(
+      "The loyalty program is not active for your shop. Contact the administration to turn it on.",
+    ),
+    "barberLoyaltyOn": MessageLookupByLibrary.simpleMessage("On"),
+    "barberLoyaltyOtherState": m19,
+    "barberLoyaltyPeriodRow": MessageLookupByLibrary.simpleMessage(
+      "Program period",
+    ),
+    "barberLoyaltyPeriodValue": m20,
+    "barberLoyaltyRule": m21,
+    "barberLoyaltyRunning": MessageLookupByLibrary.simpleMessage(
+      "Program is running",
+    ),
+    "barberLoyaltyStopped": MessageLookupByLibrary.simpleMessage("Stopped"),
+    "barberLoyaltyTitle": MessageLookupByLibrary.simpleMessage(
+      "Loyalty program",
+    ),
+    "barberLoyaltyVisitsRow": MessageLookupByLibrary.simpleMessage(
+      "Haircuts before the free one",
+    ),
     "barberName": MessageLookupByLibrary.simpleMessage("Barber name"),
     "barberNameRequired": MessageLookupByLibrary.simpleMessage(
       "Enter the barber name",
@@ -661,7 +772,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bookingSummaryTitle": MessageLookupByLibrary.simpleMessage(
       "Booking summary",
     ),
-    "bookingWithShopLabel": m18,
+    "bookingWithShopLabel": m22,
     "bookingsAndServicesSection": MessageLookupByLibrary.simpleMessage(
       "Bookings & Services",
     ),
@@ -691,7 +802,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "broadcastNote": MessageLookupByLibrary.simpleMessage(
       "Send a push notification to your customers.",
     ),
-    "broadcastRecipientCount": m19,
+    "broadcastRecipientCount": m23,
     "broadcastRejectionReasonLabel": MessageLookupByLibrary.simpleMessage(
       "Rejection reason",
     ),
@@ -760,7 +871,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add products from the store and they will show up here.",
     ),
     "cartTitle": MessageLookupByLibrary.simpleMessage("Cart"),
-    "categoriesNote": m20,
+    "categoriesNote": m24,
     "category": MessageLookupByLibrary.simpleMessage("Category"),
     "categoryGlobal": MessageLookupByLibrary.simpleMessage("Global"),
     "categoryImage": MessageLookupByLibrary.simpleMessage("Category image"),
@@ -837,7 +948,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Edit percent",
     ),
     "commissionOffHint": MessageLookupByLibrary.simpleMessage("Off"),
-    "commissionOnHint": m21,
+    "commissionOnHint": m25,
     "commissionPercentInvalid": MessageLookupByLibrary.simpleMessage(
       "Enter a percent from 1 to 100",
     ),
@@ -847,7 +958,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "commissionPercentRow": MessageLookupByLibrary.simpleMessage(
       "Commission rate",
     ),
-    "commissionPercentValue": m22,
+    "commissionPercentValue": m26,
     "commissionSaved": MessageLookupByLibrary.simpleMessage("Commission saved"),
     "commissionSetTitle": MessageLookupByLibrary.simpleMessage(
       "Commission percent",
@@ -885,14 +996,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Confirm password",
     ),
     "confirmReject": MessageLookupByLibrary.simpleMessage("Confirm rejection"),
-    "confirmSubscribeMessage": m23,
+    "confirmSubscribeMessage": m27,
     "confirmSubscribeTitle": MessageLookupByLibrary.simpleMessage(
       "Confirm subscription",
     ),
     "confirmWalletRequestDepositTitle": MessageLookupByLibrary.simpleMessage(
       "Confirm deposit",
     ),
-    "confirmWalletRequestMessage": m24,
+    "confirmWalletRequestMessage": m28,
     "confirmWalletRequestWithdrawTitle": MessageLookupByLibrary.simpleMessage(
       "Confirm withdrawal",
     ),
@@ -907,6 +1018,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Contains an uppercase letter",
     ),
     "continueLabel": MessageLookupByLibrary.simpleMessage("Continue"),
+    "copyInviteCode": MessageLookupByLibrary.simpleMessage("Copy code"),
     "could_not_launch": MessageLookupByLibrary.simpleMessage(
       "Could not open the link",
     ),
@@ -924,7 +1036,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "createWalletRequestTitle": MessageLookupByLibrary.simpleMessage(
       "New wallet request",
     ),
-    "currencyEgp": m25,
+    "currencyEgp": m29,
     "currentMoneyPinLabel": MessageLookupByLibrary.simpleMessage("Current PIN"),
     "currentPassword": MessageLookupByLibrary.simpleMessage("Current password"),
     "currentPasswordRequired": MessageLookupByLibrary.simpleMessage(
@@ -944,8 +1056,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "customerLabelOptional": MessageLookupByLibrary.simpleMessage(
       "Customer (optional)",
     ),
-    "customerLastOrderAt": m26,
-    "customerOrderCount": m27,
+    "customerLastOrderAt": m30,
+    "customerOrderCount": m31,
     "customerOrdersTitle": MessageLookupByLibrary.simpleMessage("My Orders"),
     "customerPhoneLabel": MessageLookupByLibrary.simpleMessage(
       "Customer phone",
@@ -969,7 +1081,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dayThursday": MessageLookupByLibrary.simpleMessage("Thursday"),
     "dayTuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
     "dayWednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
-    "daysAgo": m28,
+    "daysAgo": m32,
     "decisionDeadlineLabel": MessageLookupByLibrary.simpleMessage("Respond by"),
     "deductionConfirmAction": MessageLookupByLibrary.simpleMessage(
       "Confirm deduction",
@@ -992,7 +1104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "deductionNoteLabel": MessageLookupByLibrary.simpleMessage(
       "Note (optional)",
     ),
-    "deductionNoteValue": m29,
+    "deductionNoteValue": m33,
     "deductionStatusDeducted": MessageLookupByLibrary.simpleMessage("Deducted"),
     "deductionStatusPending": MessageLookupByLibrary.simpleMessage(
       "Awaiting decision",
@@ -1013,7 +1125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "deductionsEntryNone": MessageLookupByLibrary.simpleMessage(
       "Nothing waiting for your decision",
     ),
-    "deductionsEntryPending": m30,
+    "deductionsEntryPending": m34,
     "deductionsEntryTitle": MessageLookupByLibrary.simpleMessage(
       "Salary deductions",
     ),
@@ -1113,6 +1225,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Delivery settings saved",
     ),
     "deliveryTitle": MessageLookupByLibrary.simpleMessage("Delivery"),
+    "discardChanges": MessageLookupByLibrary.simpleMessage(
+      "Leave without saving",
+    ),
     "discountClosed": MessageLookupByLibrary.simpleMessage("Closed"),
     "discountLive": MessageLookupByLibrary.simpleMessage("Live"),
     "discountName": MessageLookupByLibrary.simpleMessage("Offer name"),
@@ -1145,7 +1260,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "documentOptional": MessageLookupByLibrary.simpleMessage("Optional"),
     "documentRequired": MessageLookupByLibrary.simpleMessage("Required"),
-    "documentTooLarge": m31,
+    "documentTooLarge": m35,
     "documentUnsupportedType": MessageLookupByLibrary.simpleMessage(
       "Only images or PDF files are allowed",
     ),
@@ -1165,8 +1280,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "documentsBlockedTitle": MessageLookupByLibrary.simpleMessage(
       "Required documents",
     ),
-    "documentsMissingRequired": m32,
-    "documentsNote": m33,
+    "documentsMissingRequired": m36,
+    "documentsNote": m37,
     "documentsOptionalMessage": MessageLookupByLibrary.simpleMessage(
       "Optional — upload them whenever you like",
     ),
@@ -1176,7 +1291,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "documentsPendingReview": MessageLookupByLibrary.simpleMessage(
       "Your account is under review until the admin approves your documents.",
     ),
-    "documentsProgress": m34,
+    "documentsProgress": m38,
     "documentsRequestedMessage": MessageLookupByLibrary.simpleMessage(
       "The admin is waiting for files from you",
     ),
@@ -1207,7 +1322,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your shop\'s drink menu, added to the customer\'s bill",
     ),
     "drinksTitle": MessageLookupByLibrary.simpleMessage("Drinks"),
-    "earningsClientsLine": m35,
+    "earningsClientsLine": m39,
     "earningsLast7Days": MessageLookupByLibrary.simpleMessage("Last 7 days"),
     "earningsThisMonth": MessageLookupByLibrary.simpleMessage("This month"),
     "earningsTitle": MessageLookupByLibrary.simpleMessage("Earnings"),
@@ -1243,7 +1358,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "enterInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
-      "Enter invite code",
+      "Add a barber with a code",
     ),
     "enterOtpCode": MessageLookupByLibrary.simpleMessage(
       "Enter the verification code",
@@ -1317,6 +1432,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Total incl. delivery",
     ),
     "greeting": MessageLookupByLibrary.simpleMessage("Good morning,"),
+    "greetingAfternoon": MessageLookupByLibrary.simpleMessage(
+      "Good afternoon,",
+    ),
+    "greetingEvening": MessageLookupByLibrary.simpleMessage("Good evening,"),
     "guestLoginMessage": MessageLookupByLibrary.simpleMessage(
       "You need an account to use this feature. Sign in or create one in a few seconds",
     ),
@@ -1343,7 +1462,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "haircutStylePriceDeltaLabel": MessageLookupByLibrary.simpleMessage(
       "Price delta (EGP)",
     ),
-    "haircutStylePriceDeltaLine": m36,
+    "haircutStylePriceDeltaLine": m40,
     "haircutStylePriceUpdated": MessageLookupByLibrary.simpleMessage(
       "Style price updated",
     ),
@@ -1352,6 +1471,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "haircutStylesTitle": MessageLookupByLibrary.simpleMessage(
       "Haircut styles",
+    ),
+    "haveInviteCodeHint": MessageLookupByLibrary.simpleMessage(
+      "Have a code from your barber? Add it here and they show up right away.",
     ),
     "helpContactHint": MessageLookupByLibrary.simpleMessage(
       "Didn\'t find your answer? Contact us here.",
@@ -1435,7 +1557,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeServiceBroadcastInboxTitle": MessageLookupByLibrary.simpleMessage(
       "Home service invitations",
     ),
-    "homeServiceBroadcastPendingCount": m37,
+    "homeServiceBroadcastPendingCount": m41,
     "homeServiceBroadcastReject": MessageLookupByLibrary.simpleMessage(
       "Reject",
     ),
@@ -1502,8 +1624,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "homeServiceOffLabel": MessageLookupByLibrary.simpleMessage("Not enabled"),
     "homeServiceOffered": MessageLookupByLibrary.simpleMessage("Home service"),
-    "homeServicePendingCount": m38,
-    "homeServicePriceChangedMessage": m39,
+    "homeServicePendingCount": m42,
+    "homeServicePriceChangedMessage": m43,
     "homeServicePriceChangedTitle": MessageLookupByLibrary.simpleMessage(
       "Price changed",
     ),
@@ -1552,7 +1674,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Home service",
     ),
     "homeServiceShopNoteLabel": MessageLookupByLibrary.simpleMessage("Note"),
-    "homeServiceStartingPrice": m40,
+    "homeServiceStartingPrice": m44,
     "homeServiceStatusAccepted": MessageLookupByLibrary.simpleMessage(
       "Accepted",
     ),
@@ -1582,15 +1704,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "hourPeriodMorning": MessageLookupByLibrary.simpleMessage("in the morning"),
     "hourPeriodNight": MessageLookupByLibrary.simpleMessage("at night"),
     "hourPeriodNoon": MessageLookupByLibrary.simpleMessage("at noon"),
-    "hoursDuration": m41,
-    "hoursDurationWithMinutes": m42,
+    "hoursDuration": m45,
+    "hoursDurationWithMinutes": m46,
     "hoursNextDay": MessageLookupByLibrary.simpleMessage("next day"),
     "hoursSameTimeError": MessageLookupByLibrary.simpleMessage(
       "Opening and closing time are the same, change one of them",
     ),
     "hoursSaved": MessageLookupByLibrary.simpleMessage("Working hours saved"),
-    "hoursSummary": m43,
-    "hoursSummaryNextDay": m44,
+    "hoursSummary": m47,
+    "hoursSummaryNextDay": m48,
     "identityLockedAction": MessageLookupByLibrary.simpleMessage(
       "Your name and business name can\'t be changed after activation",
     ),
@@ -1611,24 +1733,51 @@ class MessageLookup extends MessageLookupByLibrary {
       "Invalid national ID",
     ),
     "inventoryTitle": MessageLookupByLibrary.simpleMessage("Inventory"),
-    "inviteCodeHint": MessageLookupByLibrary.simpleMessage("e.g. ABC123"),
+    "inviteAddedBody": MessageLookupByLibrary.simpleMessage(
+      "You will always find them in Favorites.",
+    ),
+    "inviteAddedTitle": m49,
+    "inviteCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Type or paste the code and the barber is added to your favorites right away.",
+    ),
+    "inviteCodeCopied": MessageLookupByLibrary.simpleMessage("Code copied"),
+    "inviteCodeHeadline": MessageLookupByLibrary.simpleMessage(
+      "Got a code from your barber?",
+    ),
+    "inviteCodeHint": MessageLookupByLibrary.simpleMessage("Example: UXEBKV4"),
+    "inviteCodeInvalid": MessageLookupByLibrary.simpleMessage(
+      "This code is wrong or no longer valid. Ask your barber for a new one.",
+    ),
+    "inviteCodeLabel": MessageLookupByLibrary.simpleMessage("Your code"),
     "inviteCodeRequired": MessageLookupByLibrary.simpleMessage(
-      "Enter the invite code",
+      "Type the code your barber gave you",
     ),
-    "inviteFavoritesLabel": MessageLookupByLibrary.simpleMessage(
-      "Customers via this link",
+    "inviteCodeTooShort": MessageLookupByLibrary.simpleMessage(
+      "The code is incomplete",
     ),
-    "inviteLinkCopied": MessageLookupByLibrary.simpleMessage("Link copied"),
+    "inviteCustomersCount": m50,
     "inviteNote": MessageLookupByLibrary.simpleMessage(
-      "Share this link with customers — anyone who joins through it becomes your favorite automatically.",
+      "Share the code with your customers. Anyone who types it in Favorites adds you right away.",
     ),
     "inviteRegenerated": MessageLookupByLibrary.simpleMessage(
-      "Link regenerated",
+      "A new code was created",
     ),
-    "inviteTitle": MessageLookupByLibrary.simpleMessage("Invite link"),
+    "inviteShareMessage": m51,
+    "inviteStepDone": MessageLookupByLibrary.simpleMessage(
+      "You appear in their favorites right away and they can book easily",
+    ),
+    "inviteStepEnter": MessageLookupByLibrary.simpleMessage(
+      "They open Favorites and type the code",
+    ),
+    "inviteStepShare": MessageLookupByLibrary.simpleMessage(
+      "Share the code with your customer",
+    ),
+    "inviteStepsTitle": MessageLookupByLibrary.simpleMessage("How it works"),
+    "inviteTitle": MessageLookupByLibrary.simpleMessage("Invite code"),
     "inviteePreviewTitle": MessageLookupByLibrary.simpleMessage(
       "Barber invite",
     ),
+    "keepEditing": MessageLookupByLibrary.simpleMessage("Keep editing"),
     "kmUnit": MessageLookupByLibrary.simpleMessage("km"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "latestOrders": MessageLookupByLibrary.simpleMessage("Latest orders"),
@@ -1687,6 +1836,54 @@ class MessageLookup extends MessageLookupByLibrary {
       "Are you sure you want to log out?",
     ),
     "logoutTitle": MessageLookupByLibrary.simpleMessage("Log out"),
+    "loyaltyBarberFree": MessageLookupByLibrary.simpleMessage(
+      "Your haircut with him is free",
+    ),
+    "loyaltyBarberFreeFor": m52,
+    "loyaltyBarberProgress": m53,
+    "loyaltyBarberReserved": MessageLookupByLibrary.simpleMessage(
+      "Your free booking with him is in progress",
+    ),
+    "loyaltyCardBarberLine": m54,
+    "loyaltyCardEnded": MessageLookupByLibrary.simpleMessage(
+      "The loyalty program has ended",
+    ),
+    "loyaltyCardProgress": m55,
+    "loyaltyCardRemaining": m56,
+    "loyaltyCardRewardForService": m57,
+    "loyaltyCardRewardReady": MessageLookupByLibrary.simpleMessage(
+      "Your next haircut is free",
+    ),
+    "loyaltyCardRewardReserved": MessageLookupByLibrary.simpleMessage(
+      "Your free booking is pending",
+    ),
+    "loyaltyCardRewardsUsed": m58,
+    "loyaltyCardsEmptyHint": MessageLookupByLibrary.simpleMessage(
+      "Book with a barber at a salon that has a loyalty program and your card will appear here",
+    ),
+    "loyaltyCardsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "No loyalty cards yet",
+    ),
+    "loyaltyCardsTitle": MessageLookupByLibrary.simpleMessage("Loyalty cards"),
+    "loyaltyFreePaymentNote": MessageLookupByLibrary.simpleMessage(
+      "Your haircut is free, nothing to pay",
+    ),
+    "loyaltyFreeTotal": MessageLookupByLibrary.simpleMessage("Free"),
+    "loyaltyProgramTitle": MessageLookupByLibrary.simpleMessage(
+      "Loyalty program",
+    ),
+    "loyaltyProgressRowLabel": m59,
+    "loyaltyRewardOtherService": m60,
+    "loyaltyServiceFreeWith": m61,
+    "loyaltyShopBadge": m62,
+    "loyaltyShopRule": m63,
+    "loyaltyUseRewardOff": MessageLookupByLibrary.simpleMessage(
+      "It stays saved for another booking",
+    ),
+    "loyaltyUseRewardOn": m64,
+    "loyaltyUseRewardTitle": MessageLookupByLibrary.simpleMessage(
+      "Use your free haircut",
+    ),
     "management": MessageLookupByLibrary.simpleMessage("Management"),
     "mapPickerTitle": MessageLookupByLibrary.simpleMessage(
       "Select location on map",
@@ -1800,7 +1997,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "missingDocsTitle": MessageLookupByLibrary.simpleMessage(
       "Missing documents",
     ),
-    "missingDocumentsHomeCount": m45,
+    "missingDocumentsHomeCount": m65,
     "moneyAmountHint": MessageLookupByLibrary.simpleMessage("Enter the amount"),
     "moneyAmountLabel": MessageLookupByLibrary.simpleMessage("Amount"),
     "moneyDayOfMonthLabel": MessageLookupByLibrary.simpleMessage(
@@ -1892,9 +2089,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "moveMapToChooseLocation": MessageLookupByLibrary.simpleMessage(
       "Move the map to choose a spot",
     ),
-    "moveStatusTo": m46,
+    "moveStatusTo": m66,
     "myCategories": MessageLookupByLibrary.simpleMessage("My categories"),
-    "myCategoriesCount": m47,
+    "myCategoriesCount": m67,
     "myCustomers": MessageLookupByLibrary.simpleMessage("My customers"),
     "myCustomersSubtitle": MessageLookupByLibrary.simpleMessage(
       "Barbers and salons who ordered from your store",
@@ -1942,11 +2139,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "e.g. Premium offers",
     ),
     "newDiscount": MessageLookupByLibrary.simpleMessage("New offer"),
-    "newDiscountSinceOrderLabel": m48,
+    "newDiscountSinceOrderLabel": m68,
     "newMoneyPinLabel": MessageLookupByLibrary.simpleMessage("New PIN"),
     "newPassword": MessageLookupByLibrary.simpleMessage("New password"),
     "newSaleTitle": MessageLookupByLibrary.simpleMessage("New sale"),
-    "newStorefrontOrdersCount": m49,
+    "newStorefrontOrdersCount": m69,
     "nextRenewalLabel": MessageLookupByLibrary.simpleMessage("Next renewal"),
     "noAccountRegister": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account? Register as a merchant",
@@ -2126,7 +2323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderDiscountLabel": MessageLookupByLibrary.simpleMessage(
       "Order discount",
     ),
-    "orderDiscountWithPercentLabel": m50,
+    "orderDiscountWithPercentLabel": m70,
     "orderFulfilmentTypeLabel": MessageLookupByLibrary.simpleMessage(
       "Fulfilment type",
     ),
@@ -2169,7 +2366,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your custom services",
     ),
     "ownerAttendanceLocked": MessageLookupByLibrary.simpleMessage(
-      "Attendance is not enabled in your plan. Contact support to turn it on.",
+      "Attendance is not enabled in your plan. Tap here and pick a plan that includes it.",
     ),
     "ownerLabel": MessageLookupByLibrary.simpleMessage("Owner"),
     "ownerName": MessageLookupByLibrary.simpleMessage("Owner name"),
@@ -2204,6 +2401,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordTooShort": MessageLookupByLibrary.simpleMessage(
       "Password is too short",
     ),
+    "pasteInviteCode": MessageLookupByLibrary.simpleMessage("Paste"),
     "paymentMethodCard": MessageLookupByLibrary.simpleMessage("Card"),
     "paymentMethodCash": MessageLookupByLibrary.simpleMessage(
       "Cash on delivery",
@@ -2287,7 +2485,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_a_valid_phone_number": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid phone number",
     ),
-    "priceChangedSinceOrderLabel": m51,
+    "priceChangedSinceOrderLabel": m71,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
     "product": MessageLookupByLibrary.simpleMessage("Product"),
     "productDescription": MessageLookupByLibrary.simpleMessage(
@@ -2301,7 +2499,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "This product appears only in the supplies store inside the barbers\' app, not to regular customers.",
     ),
     "productImages": MessageLookupByLibrary.simpleMessage("Product images"),
-    "productMetaLine": m52,
+    "productMetaLine": m72,
     "productName": MessageLookupByLibrary.simpleMessage("Product name"),
     "productNameHint": MessageLookupByLibrary.simpleMessage(
       "e.g. Strong hold wax - salon pack",
@@ -2313,7 +2511,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Product orders this month",
     ),
     "productRequired": MessageLookupByLibrary.simpleMessage("Choose a product"),
-    "productsAmountLine": m53,
+    "productsAmountLine": m73,
     "productsCount": MessageLookupByLibrary.simpleMessage("Products"),
     "productsNote": MessageLookupByLibrary.simpleMessage(
       "What you list here is only visible to barbers in their supplies store",
@@ -2348,7 +2546,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quotaOwnServices": MessageLookupByLibrary.simpleMessage("Own services"),
     "quotaProducts": MessageLookupByLibrary.simpleMessage("Products"),
     "quotaUnlimited": MessageLookupByLibrary.simpleMessage("Unlimited"),
-    "quotaUsedOfCap": m54,
+    "quotaUsedOfCap": m74,
     "quoteAllShops": MessageLookupByLibrary.simpleMessage("All shops"),
     "quoteAppliedTitle": MessageLookupByLibrary.simpleMessage(
       "Discounts that fired",
@@ -2385,8 +2583,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteUnitAfterDiscount": MessageLookupByLibrary.simpleMessage(
       "Unit price after discount",
     ),
-    "rankLabel": m55,
-    "rateBarberSubtitle": m56,
+    "rankLabel": m75,
+    "rateBarberSubtitle": m76,
     "rateBarberTitle": MessageLookupByLibrary.simpleMessage("Rate the barber"),
     "rateBooking": MessageLookupByLibrary.simpleMessage("Rate booking"),
     "rateHomeService": MessageLookupByLibrary.simpleMessage(
@@ -2395,7 +2593,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rateNoteHint": MessageLookupByLibrary.simpleMessage(
       "Write your feedback (optional)",
     ),
-    "rateShopSubtitle": m57,
+    "rateShopSubtitle": m77,
     "rateShopTitle": MessageLookupByLibrary.simpleMessage("Rate the shop"),
     "rateShopToo": MessageLookupByLibrary.simpleMessage("Rate the shop too"),
     "ratingLabel": MessageLookupByLibrary.simpleMessage("Rating"),
@@ -2406,10 +2604,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Receipt photo attached",
     ),
     "regenerateInviteConfirm": MessageLookupByLibrary.simpleMessage(
-      "The old link will stop working. Are you sure?",
+      "The old code stops working and customers can no longer use it. Are you sure?",
     ),
     "regenerateInviteTitle": MessageLookupByLibrary.simpleMessage(
-      "Regenerate link",
+      "Create a new code",
     ),
     "register": MessageLookupByLibrary.simpleMessage("Register"),
     "registerBarber": MessageLookupByLibrary.simpleMessage(
@@ -2473,9 +2671,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "resetPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "Reset password",
     ),
-    "responsibleBarber": m58,
+    "responsibleBarber": m78,
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
-    "reviewsCount": m59,
+    "reviewsCount": m79,
     "reviewsTitle": MessageLookupByLibrary.simpleMessage("Reviews"),
     "rewardAmount": MessageLookupByLibrary.simpleMessage("Fixed amount"),
     "rewardFree": MessageLookupByLibrary.simpleMessage("Free"),
@@ -2506,19 +2704,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "salaryDaysWorkedRow": MessageLookupByLibrary.simpleMessage(
       "Days attended",
     ),
-    "salaryDaysWorkedValue": m60,
+    "salaryDaysWorkedValue": m80,
     "salaryDeductionsRow": MessageLookupByLibrary.simpleMessage("Deductions"),
     "salaryEarlyLeaveRow": MessageLookupByLibrary.simpleMessage("Early leave"),
     "salaryEditAction": MessageLookupByLibrary.simpleMessage("Edit salary"),
     "salaryGrossRow": MessageLookupByLibrary.simpleMessage("Before deductions"),
     "salaryHourlyRateRow": MessageLookupByLibrary.simpleMessage("Hourly rate"),
-    "salaryHoursValue": m61,
+    "salaryHoursValue": m81,
     "salaryHoursWorkedRow": MessageLookupByLibrary.simpleMessage(
       "Hours attended",
     ),
     "salaryLateMinutesRow": MessageLookupByLibrary.simpleMessage("Late time"),
-    "salaryMinutesValue": m62,
-    "salaryMonthLabel": m63,
+    "salaryMinutesValue": m82,
+    "salaryMonthLabel": m83,
     "salaryMonthlyHint": MessageLookupByLibrary.simpleMessage(
       "The amount is divided over the working days and hours of the month.",
     ),
@@ -2560,7 +2758,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saleDiscountTooHigh": MessageLookupByLibrary.simpleMessage(
       "The discount is higher than the total",
     ),
-    "saleItemLine": m64,
+    "saleItemLine": m84,
     "saleItemsTitle": MessageLookupByLibrary.simpleMessage("Items"),
     "saleNoProductsToSell": MessageLookupByLibrary.simpleMessage(
       "No products available to sell",
@@ -2571,10 +2769,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "saleSelectItems": MessageLookupByLibrary.simpleMessage(
       "Pick at least one product",
     ),
-    "saleSoldBy": m65,
+    "saleSoldBy": m85,
     "saleStatusCancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "saleStatusDone": MessageLookupByLibrary.simpleMessage("Completed"),
-    "saleStockAvailable": m66,
+    "saleStockAvailable": m86,
     "saleSubmit": MessageLookupByLibrary.simpleMessage("Record sale"),
     "saleSubtotalRow": MessageLookupByLibrary.simpleMessage("Subtotal"),
     "saleTotalRow": MessageLookupByLibrary.simpleMessage("Total"),
@@ -2585,12 +2783,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "sameDayBookingConfirmLabel": MessageLookupByLibrary.simpleMessage(
       "Yes, book again",
     ),
-    "sameDayBookingWarningMessage": m67,
+    "sameDayBookingWarningMessage": m87,
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save changes"),
     "saveNewPassword": MessageLookupByLibrary.simpleMessage("Save password"),
     "scheduleDayOff": MessageLookupByLibrary.simpleMessage("Day off"),
-    "scheduleTimeRange": m68,
+    "scheduleTimeRange": m88,
     "scopeBuyXGetY": MessageLookupByLibrary.simpleMessage("Buy X get Y"),
     "scopeBuyXGetYHint": MessageLookupByLibrary.simpleMessage(
       "Buy a quantity and get items free or discounted",
@@ -2644,7 +2842,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Duration (minutes)",
     ),
     "serviceLabel": MessageLookupByLibrary.simpleMessage("Service"),
-    "serviceMetaLine": m69,
+    "serviceMetaLine": m89,
     "servicePopularLabel": MessageLookupByLibrary.simpleMessage(
       "Most requested",
     ),
@@ -2655,17 +2853,27 @@ class MessageLookup extends MessageLookupByLibrary {
       "Choose a new password for your account",
     ),
     "setNewPasswordTitle": MessageLookupByLibrary.simpleMessage("New password"),
-    "settleApprove": MessageLookupByLibrary.simpleMessage("Approve"),
-    "settleCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "settleApprove": MessageLookupByLibrary.simpleMessage("Done"),
+    "settleCancel": MessageLookupByLibrary.simpleMessage("Not done (cancel)"),
     "settleCancelReasonHint": MessageLookupByLibrary.simpleMessage(
       "Reason for cancelling",
     ),
-    "settleSelectedCount": m70,
+    "settleConfirmBatchMessage": m90,
+    "settleConfirmDoneMessage": MessageLookupByLibrary.simpleMessage(
+      "This booking will be marked as done. This cannot be undone after you confirm.",
+    ),
+    "settleConfirmNotDoneMessage": MessageLookupByLibrary.simpleMessage(
+      "This booking will be cancelled because it did not happen. This cannot be undone after you confirm.",
+    ),
+    "settleConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Confirm settling",
+    ),
+    "settleSelectedCount": m91,
     "settleSubmitAction": MessageLookupByLibrary.simpleMessage(
       "Apply decisions",
     ),
     "settleSuccess": MessageLookupByLibrary.simpleMessage("Bookings settled"),
-    "setupChecklistProgress": m71,
+    "setupChecklistProgress": m92,
     "setupChecklistTitle": MessageLookupByLibrary.simpleMessage(
       "Finish setting up your shop",
     ),
@@ -2713,6 +2921,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add a team member",
     ),
     "shareDocument": MessageLookupByLibrary.simpleMessage("Share"),
+    "shareInviteCode": MessageLookupByLibrary.simpleMessage("Share code"),
     "shopDetailTitle": MessageLookupByLibrary.simpleMessage("Salon details"),
     "shopLabel": MessageLookupByLibrary.simpleMessage("Barbershop"),
     "shopName": MessageLookupByLibrary.simpleMessage("Shop name"),
@@ -2750,19 +2959,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "shopsAreaMyLocation": MessageLookupByLibrary.simpleMessage("My location"),
     "shopsAreaOther": MessageLookupByLibrary.simpleMessage("Another place"),
-    "shopsHintCustom": m72,
+    "shopsHintCustom": m93,
     "shopsHintDevice": MessageLookupByLibrary.simpleMessage(
       "Closest to your current location",
     ),
     "shopsSearchHint": MessageLookupByLibrary.simpleMessage(
       "Search by shop name or area",
     ),
-    "shopsSelectedHint": m73,
+    "shopsSelectedHint": m94,
     "shopsTitle": MessageLookupByLibrary.simpleMessage("Salons"),
     "signIn": MessageLookupByLibrary.simpleMessage("Sign in"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "skipForNow": MessageLookupByLibrary.simpleMessage("Not now"),
-    "slotsServiceDurationNote": m74,
+    "slotsServiceDurationNote": m95,
     "snapchat_error": MessageLookupByLibrary.simpleMessage(
       "Could not open Snapchat",
     ),
@@ -2782,16 +2991,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "sponsorshipBuy": MessageLookupByLibrary.simpleMessage(
       "Promote for a month",
     ),
-    "sponsorshipConfirmMessage": m75,
+    "sponsorshipConfirmMessage": m96,
     "sponsorshipConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "Activate promotion",
     ),
-    "sponsorshipDaysLeft": m76,
+    "sponsorshipDaysLeft": m97,
     "sponsorshipEndsAt": MessageLookupByLibrary.simpleMessage("Ends on"),
     "sponsorshipInactive": MessageLookupByLibrary.simpleMessage(
       "Promotion is off",
     ),
-    "sponsorshipInsufficient": m77,
+    "sponsorshipInsufficient": m98,
     "sponsorshipMerchantSubtitle": MessageLookupByLibrary.simpleMessage(
       "Put your products at the top of the barbers\' store",
     ),
@@ -2823,7 +3032,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "stockQuantity": MessageLookupByLibrary.simpleMessage("Available stock"),
     "stockQuantityHint": MessageLookupByLibrary.simpleMessage("e.g. 20"),
-    "stockUnits": m78,
+    "stockUnits": m99,
     "stockUpdated": MessageLookupByLibrary.simpleMessage("Stock updated"),
     "storeAndSalesSection": MessageLookupByLibrary.simpleMessage("Your Store"),
     "storeBrowseMerchantsCta": MessageLookupByLibrary.simpleMessage(
@@ -2880,8 +3089,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "subHomeLatestOrders": MessageLookupByLibrary.simpleMessage(
       "Latest orders",
     ),
-    "subHomeLowStockLine": m79,
-    "subHomeLowStockOut": m80,
+    "subHomeLowStockLine": m100,
+    "subHomeLowStockOut": m101,
     "subHomeLowStockTitle": MessageLookupByLibrary.simpleMessage(
       "Products running out",
     ),
@@ -2892,7 +3101,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "subHomeSalesNone": MessageLookupByLibrary.simpleMessage(
       "You have not recorded a sale today",
     ),
-    "subHomeSalesSummary": m81,
+    "subHomeSalesSummary": m102,
     "subHomeSalesTitle": MessageLookupByLibrary.simpleMessage("Today\'s sales"),
     "subHomeScheduleTitle": MessageLookupByLibrary.simpleMessage(
       "Your hours today",
@@ -2910,6 +3119,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscribeAction": MessageLookupByLibrary.simpleMessage("Subscribe"),
     "subscriptionActivated": MessageLookupByLibrary.simpleMessage(
       "Subscription activated successfully",
+    ),
+    "subscriptionAttendanceLabel": MessageLookupByLibrary.simpleMessage(
+      "Check in / out",
+    ),
+    "subscriptionAttendanceOff": MessageLookupByLibrary.simpleMessage(
+      "Not included",
+    ),
+    "subscriptionAttendanceOn": MessageLookupByLibrary.simpleMessage(
+      "Included",
     ),
     "subscriptionRequestSentPending": MessageLookupByLibrary.simpleMessage(
       "Wallet balance is insufficient — a request was sent to the admin for approval",
@@ -3031,10 +3249,27 @@ class MessageLookup extends MessageLookupByLibrary {
       "This app is still under development",
     ),
     "underReview": MessageLookupByLibrary.simpleMessage("Under review"),
-    "unitDiscountPercentLabel": m82,
+    "unitDiscountPercentLabel": m103,
     "unitPrice": MessageLookupByLibrary.simpleMessage("Unit price (EGP)"),
     "unnamedLocation": MessageLookupByLibrary.simpleMessage(
       "Location selected on map",
+    ),
+    "unresolvedEditBill": MessageLookupByLibrary.simpleMessage(
+      "View booking and edit the bill",
+    ),
+    "unresolvedNudgeConfirm": MessageLookupByLibrary.simpleMessage(
+      "Settle now",
+    ),
+    "unresolvedNudgeLater": MessageLookupByLibrary.simpleMessage("Later"),
+    "unresolvedNudgeMessage": m104,
+    "unresolvedNudgeTitle": MessageLookupByLibrary.simpleMessage(
+      "Bookings to settle",
+    ),
+    "unsavedChangesMessage": MessageLookupByLibrary.simpleMessage(
+      "You have changes that were not saved. Leave and discard them?",
+    ),
+    "unsavedChangesTitle": MessageLookupByLibrary.simpleMessage(
+      "Unsaved changes",
     ),
     "upcomingBookingsTitle": MessageLookupByLibrary.simpleMessage(
       "Your upcoming bookings",
@@ -3067,9 +3302,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "view": MessageLookupByLibrary.simpleMessage("View"),
     "viewCart": MessageLookupByLibrary.simpleMessage("View cart"),
     "viewDocument": MessageLookupByLibrary.simpleMessage("View"),
-    "viewMerchantStore": m83,
+    "viewMerchantStore": m105,
     "viewOnMap": MessageLookupByLibrary.simpleMessage("View on map"),
-    "viewShopProfile": m84,
+    "viewShopAction": MessageLookupByLibrary.simpleMessage("View the salon"),
+    "viewShopProfile": m106,
     "visitRatingTitle": MessageLookupByLibrary.simpleMessage(
       "How was your visit?",
     ),
@@ -3098,7 +3334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletAttachmentTapToView": MessageLookupByLibrary.simpleMessage(
       "Tap to view the full image",
     ),
-    "walletAvailableLabel": m85,
+    "walletAvailableLabel": m107,
     "walletBalanceLabel": MessageLookupByLibrary.simpleMessage(
       "Current balance",
     ),
@@ -3160,14 +3396,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Wallet requests",
     ),
     "walletTitle": MessageLookupByLibrary.simpleMessage("Wallet"),
-    "walletWithdrawAvailableNow": m86,
+    "walletWithdrawAvailableNow": m108,
     "walletWithdrawBalanceUnknown": MessageLookupByLibrary.simpleMessage(
       "Loading your balance...",
     ),
     "walletWithdrawExceedsAvailable": MessageLookupByLibrary.simpleMessage(
       "The amount is more than your available balance",
     ),
-    "walletWithdrawRemainingAfter": m87,
+    "walletWithdrawRemainingAfter": m109,
     "weak_password": MessageLookupByLibrary.simpleMessage(
       "Password is too weak",
     ),

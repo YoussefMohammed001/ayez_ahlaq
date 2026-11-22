@@ -724,6 +724,26 @@ class S {
     );
   }
 
+  /// `Run your shop, win more clients`
+  String get appTaglineBarber {
+    return Intl.message(
+      'Run your shop, win more clients',
+      name: 'appTaglineBarber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your products, in every barber's hands`
+  String get appTaglineMerchant {
+    return Intl.message(
+      'Your products, in every barber\'s hands',
+      name: 'appTaglineMerchant',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Choose your account type`
   String get chooseAccountType {
     return Intl.message(
@@ -1114,30 +1134,30 @@ class S {
     );
   }
 
-  /// `Enter invite code`
+  /// `Add a barber with a code`
   String get enterInviteCodeTitle {
     return Intl.message(
-      'Enter invite code',
+      'Add a barber with a code',
       name: 'enterInviteCodeTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `e.g. ABC123`
+  /// `Example: UXEBKV4`
   String get inviteCodeHint {
     return Intl.message(
-      'e.g. ABC123',
+      'Example: UXEBKV4',
       name: 'inviteCodeHint',
       desc: '',
       args: [],
     );
   }
 
-  /// `Enter the invite code`
+  /// `Type the code your barber gave you`
   String get inviteCodeRequired {
     return Intl.message(
-      'Enter the invite code',
+      'Type the code your barber gave you',
       name: 'inviteCodeRequired',
       desc: '',
       args: [],
@@ -3429,6 +3449,438 @@ class S {
     return Intl.message('Good morning,', name: 'greeting', desc: '', args: []);
   }
 
+  /// `Your free booking is pending`
+  String get loyaltyCardRewardReserved {
+    return Intl.message(
+      'Your free booking is pending',
+      name: 'loyaltyCardRewardReserved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your free booking with him is in progress`
+  String get loyaltyBarberReserved {
+    return Intl.message(
+      'Your free booking with him is in progress',
+      name: 'loyaltyBarberReserved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free`
+  String get loyaltyFreeTotal {
+    return Intl.message('Free', name: 'loyaltyFreeTotal', desc: '', args: []);
+  }
+
+  /// `Your haircut with him is free`
+  String get loyaltyBarberFree {
+    return Intl.message(
+      'Your haircut with him is free',
+      name: 'loyaltyBarberFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{done} of {total} toward a free haircut`
+  String loyaltyBarberProgress(String done, String total) {
+    return Intl.message(
+      '$done of $total toward a free haircut',
+      name: 'loyaltyBarberProgress',
+      desc: '',
+      args: [done, total],
+    );
+  }
+
+  /// `Loyalty program`
+  String get loyaltyProgramTitle {
+    return Intl.message(
+      'Loyalty program',
+      name: 'loyaltyProgramTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{Every haircut with the same barber, the next one is free} other{Every {count} haircuts with the same barber, the next one is free}}`
+  String loyaltyShopRule(int count) {
+    return Intl.plural(
+      count,
+      one: 'Every haircut with the same barber, the next one is free',
+      other: 'Every $count haircuts with the same barber, the next one is free',
+      name: 'loyaltyShopRule',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1{Every haircut = a free haircut} other{Every {count} haircuts = a free haircut}}`
+  String loyaltyShopBadge(int count) {
+    return Intl.plural(
+      count,
+      one: 'Every haircut = a free haircut',
+      other: 'Every $count haircuts = a free haircut',
+      name: 'loyaltyShopBadge',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{barber}: {done} of {total}`
+  String loyaltyProgressRowLabel(String barber, String done, String total) {
+    return Intl.message(
+      '$barber: $done of $total',
+      name: 'loyaltyProgressRowLabel',
+      desc: '',
+      args: [barber, done, total],
+    );
+  }
+
+  /// `Loyalty program`
+  String get barberLoyaltyTitle {
+    return Intl.message(
+      'Loyalty program',
+      name: 'barberLoyaltyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Program is running`
+  String get barberLoyaltyRunning {
+    return Intl.message(
+      'Program is running',
+      name: 'barberLoyaltyRunning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not active`
+  String get barberLoyaltyOff {
+    return Intl.message(
+      'Not active',
+      name: 'barberLoyaltyOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The loyalty program is not active for your shop. Contact the administration to turn it on.`
+  String get barberLoyaltyOffHint {
+    return Intl.message(
+      'The loyalty program is not active for your shop. Contact the administration to turn it on.',
+      name: 'barberLoyaltyOffHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Program status: {state}`
+  String barberLoyaltyOtherState(String state) {
+    return Intl.message(
+      'Program status: $state',
+      name: 'barberLoyaltyOtherState',
+      desc: '',
+      args: [state],
+    );
+  }
+
+  /// `{count, plural, =1{Every haircut with the same barber, the next one is completely free} other{Every {count} haircuts with the same barber, the next one is completely free}}`
+  String barberLoyaltyRule(int count) {
+    return Intl.plural(
+      count,
+      one:
+          'Every haircut with the same barber, the next one is completely free',
+      other:
+          'Every $count haircuts with the same barber, the next one is completely free',
+      name: 'barberLoyaltyRule',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Haircuts before the free one`
+  String get barberLoyaltyVisitsRow {
+    return Intl.message(
+      'Haircuts before the free one',
+      name: 'barberLoyaltyVisitsRow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Program period`
+  String get barberLoyaltyPeriodRow {
+    return Intl.message(
+      'Program period',
+      name: 'barberLoyaltyPeriodRow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From {from} to {to}`
+  String barberLoyaltyPeriodValue(String from, String to) {
+    return Intl.message(
+      'From $from to $to',
+      name: 'barberLoyaltyPeriodValue',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `Remaining`
+  String get barberLoyaltyDaysLeftRow {
+    return Intl.message(
+      'Remaining',
+      name: 'barberLoyaltyDaysLeftRow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{1 day} other{{count} days}}`
+  String barberLoyaltyDaysLeftValue(int count) {
+    return Intl.plural(
+      count,
+      one: '1 day',
+      other: '$count days',
+      name: 'barberLoyaltyDaysLeftValue',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Auto renewal`
+  String get barberLoyaltyAutoRenewRow {
+    return Intl.message(
+      'Auto renewal',
+      name: 'barberLoyaltyAutoRenewRow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On`
+  String get barberLoyaltyOn {
+    return Intl.message('On', name: 'barberLoyaltyOn', desc: '', args: []);
+  }
+
+  /// `Stopped`
+  String get barberLoyaltyStopped {
+    return Intl.message(
+      'Stopped',
+      name: 'barberLoyaltyStopped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customers following the program`
+  String get barberLoyaltyCustomersRow {
+    return Intl.message(
+      'Customers following the program',
+      name: 'barberLoyaltyCustomersRow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loyalty cards`
+  String get loyaltyCardsTitle {
+    return Intl.message(
+      'Loyalty cards',
+      name: 'loyaltyCardsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No loyalty cards yet`
+  String get loyaltyCardsEmptyTitle {
+    return Intl.message(
+      'No loyalty cards yet',
+      name: 'loyaltyCardsEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Book with a barber at a salon that has a loyalty program and your card will appear here`
+  String get loyaltyCardsEmptyHint {
+    return Intl.message(
+      'Book with a barber at a salon that has a loyalty program and your card will appear here',
+      name: 'loyaltyCardsEmptyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Barber: {barber}`
+  String loyaltyCardBarberLine(String barber) {
+    return Intl.message(
+      'Barber: $barber',
+      name: 'loyaltyCardBarberLine',
+      desc: '',
+      args: [barber],
+    );
+  }
+
+  /// `{done} of {total} haircuts`
+  String loyaltyCardProgress(String done, String total) {
+    return Intl.message(
+      '$done of $total haircuts',
+      name: 'loyaltyCardProgress',
+      desc: '',
+      args: [done, total],
+    );
+  }
+
+  /// `{count, plural, =1{1 more haircut to earn a free one} other{{count} more haircuts to earn a free one}}`
+  String loyaltyCardRemaining(int count) {
+    return Intl.plural(
+      count,
+      one: '1 more haircut to earn a free one',
+      other: '$count more haircuts to earn a free one',
+      name: 'loyaltyCardRemaining',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Free for: {service} only`
+  String loyaltyCardRewardForService(String service) {
+    return Intl.message(
+      'Free for: $service only',
+      name: 'loyaltyCardRewardForService',
+      desc: '',
+      args: [service],
+    );
+  }
+
+  /// `Free haircut: {service}`
+  String loyaltyBarberFreeFor(String service) {
+    return Intl.message(
+      'Free haircut: $service',
+      name: 'loyaltyBarberFreeFor',
+      desc: '',
+      args: [service],
+    );
+  }
+
+  /// `Use your free haircut`
+  String get loyaltyUseRewardTitle {
+    return Intl.message(
+      'Use your free haircut',
+      name: 'loyaltyUseRewardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{service} with {barber} at no charge`
+  String loyaltyUseRewardOn(String service, String barber) {
+    return Intl.message(
+      '$service with $barber at no charge',
+      name: 'loyaltyUseRewardOn',
+      desc: '',
+      args: [service, barber],
+    );
+  }
+
+  /// `It stays saved for another booking`
+  String get loyaltyUseRewardOff {
+    return Intl.message(
+      'It stays saved for another booking',
+      name: 'loyaltyUseRewardOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your free haircut with {barber} is only for {service}`
+  String loyaltyRewardOtherService(String barber, String service) {
+    return Intl.message(
+      'Your free haircut with $barber is only for $service',
+      name: 'loyaltyRewardOtherService',
+      desc: '',
+      args: [barber, service],
+    );
+  }
+
+  /// `Free with {barbers}`
+  String loyaltyServiceFreeWith(String barbers) {
+    return Intl.message(
+      'Free with $barbers',
+      name: 'loyaltyServiceFreeWith',
+      desc: '',
+      args: [barbers],
+    );
+  }
+
+  /// `Your haircut is free, nothing to pay`
+  String get loyaltyFreePaymentNote {
+    return Intl.message(
+      'Your haircut is free, nothing to pay',
+      name: 'loyaltyFreePaymentNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your next haircut is free`
+  String get loyaltyCardRewardReady {
+    return Intl.message(
+      'Your next haircut is free',
+      name: 'loyaltyCardRewardReady',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free haircuts used: {count}`
+  String loyaltyCardRewardsUsed(String count) {
+    return Intl.message(
+      'Free haircuts used: $count',
+      name: 'loyaltyCardRewardsUsed',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `The loyalty program has ended`
+  String get loyaltyCardEnded {
+    return Intl.message(
+      'The loyalty program has ended',
+      name: 'loyaltyCardEnded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good afternoon,`
+  String get greetingAfternoon {
+    return Intl.message(
+      'Good afternoon,',
+      name: 'greetingAfternoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good evening,`
+  String get greetingEvening {
+    return Intl.message(
+      'Good evening,',
+      name: 'greetingEvening',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Needs your attention`
   String get homeNeedsAttentionTitle {
     return Intl.message(
@@ -3479,20 +3931,24 @@ class S {
     );
   }
 
-  /// `You have {count} new orders on your store`
-  String newStorefrontOrdersCount(Object count) {
-    return Intl.message(
-      'You have $count new orders on your store',
+  /// `{count, plural, =1{You have 1 new order on your store} other{You have {count} new orders on your store}}`
+  String newStorefrontOrdersCount(int count) {
+    return Intl.plural(
+      count,
+      one: 'You have 1 new order on your store',
+      other: 'You have $count new orders on your store',
       name: 'newStorefrontOrdersCount',
       desc: '',
       args: [count],
     );
   }
 
-  /// `{count} required documents are missing`
-  String missingDocumentsHomeCount(Object count) {
-    return Intl.message(
-      '$count required documents are missing',
+  /// `{count, plural, =1{1 required document is missing} other{{count} required documents are missing}}`
+  String missingDocumentsHomeCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 required document is missing',
+      other: '$count required documents are missing',
       name: 'missingDocumentsHomeCount',
       desc: '',
       args: [count],
@@ -3639,10 +4095,12 @@ class S {
     );
   }
 
-  /// `{count} units`
-  String stockUnits(Object count) {
-    return Intl.message(
-      '$count units',
+  /// `{count, plural, =1{1 unit} other{{count} units}}`
+  String stockUnits(int count) {
+    return Intl.plural(
+      count,
+      one: '1 unit',
+      other: '$count units',
       name: 'stockUnits',
       desc: '',
       args: [count],
@@ -4384,10 +4842,12 @@ class S {
     );
   }
 
-  /// `{count} orders`
-  String customerOrderCount(Object count) {
-    return Intl.message(
-      '$count orders',
+  /// `{count, plural, =1{1 order} other{{count} orders}}`
+  String customerOrderCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 order',
+      other: '$count orders',
       name: 'customerOrderCount',
       desc: '',
       args: [count],
@@ -4629,10 +5089,12 @@ class S {
     );
   }
 
-  /// `The offer applies to {count} salons`
-  String shopsSelectedHint(Object count) {
-    return Intl.message(
-      'The offer applies to $count salons',
+  /// `{count, plural, =1{The offer applies to 1 salon} other{The offer applies to {count} salons}}`
+  String shopsSelectedHint(int count) {
+    return Intl.plural(
+      count,
+      one: 'The offer applies to 1 salon',
+      other: 'The offer applies to $count salons',
       name: 'shopsSelectedHint',
       desc: '',
       args: [count],
@@ -6314,10 +6776,12 @@ class S {
     );
   }
 
-  /// `{count} required documents are still missing`
-  String documentsMissingRequired(Object count) {
-    return Intl.message(
-      '$count required documents are still missing',
+  /// `{count, plural, =1{1 required document is still missing} other{{count} required documents are still missing}}`
+  String documentsMissingRequired(int count) {
+    return Intl.plural(
+      count,
+      one: '1 required document is still missing',
+      other: '$count required documents are still missing',
       name: 'documentsMissingRequired',
       desc: '',
       args: [count],
@@ -6744,6 +7208,76 @@ class S {
     return Intl.message(
       'Working hours',
       name: 'workingHoursTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set the hours for every day`
+  String get applyHoursToAllTitle {
+    return Intl.message(
+      'Set the hours for every day',
+      name: 'applyHoursToAllTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick the opening and closing time, apply them to all days, then switch off your day off.`
+  String get applyHoursToAllHint {
+    return Intl.message(
+      'Pick the opening and closing time, apply them to all days, then switch off your day off.',
+      name: 'applyHoursToAllHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply to all days`
+  String get applyHoursToAllAction {
+    return Intl.message(
+      'Apply to all days',
+      name: 'applyHoursToAllAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unsaved changes`
+  String get unsavedChangesTitle {
+    return Intl.message(
+      'Unsaved changes',
+      name: 'unsavedChangesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have changes that were not saved. Leave and discard them?`
+  String get unsavedChangesMessage {
+    return Intl.message(
+      'You have changes that were not saved. Leave and discard them?',
+      name: 'unsavedChangesMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave without saving`
+  String get discardChanges {
+    return Intl.message(
+      'Leave without saving',
+      name: 'discardChanges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keep editing`
+  String get keepEditing {
+    return Intl.message(
+      'Keep editing',
+      name: 'keepEditing',
       desc: '',
       args: [],
     );
@@ -8359,10 +8893,12 @@ class S {
     return Intl.message('Reviews', name: 'reviewsTitle', desc: '', args: []);
   }
 
-  /// `{count} reviews`
-  String reviewsCount(Object count) {
-    return Intl.message(
-      '$count reviews',
+  /// `{count, plural, =1{1 review} other{{count} reviews}}`
+  String reviewsCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 review',
+      other: '$count reviews',
       name: 'reviewsCount',
       desc: '',
       args: [count],
@@ -8399,65 +8935,243 @@ class S {
     );
   }
 
-  /// `Invite link`
-  String get inviteTitle {
-    return Intl.message('Invite link', name: 'inviteTitle', desc: '', args: []);
+  /// `Got a code from your barber?`
+  String get inviteCodeHeadline {
+    return Intl.message(
+      'Got a code from your barber?',
+      name: 'inviteCodeHeadline',
+      desc: '',
+      args: [],
+    );
   }
 
-  /// `Share this link with customers — anyone who joins through it becomes your favorite automatically.`
+  /// `Type or paste the code and the barber is added to your favorites right away.`
+  String get inviteCodeBody {
+    return Intl.message(
+      'Type or paste the code and the barber is added to your favorites right away.',
+      name: 'inviteCodeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The code is incomplete`
+  String get inviteCodeTooShort {
+    return Intl.message(
+      'The code is incomplete',
+      name: 'inviteCodeTooShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This code is wrong or no longer valid. Ask your barber for a new one.`
+  String get inviteCodeInvalid {
+    return Intl.message(
+      'This code is wrong or no longer valid. Ask your barber for a new one.',
+      name: 'inviteCodeInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste`
+  String get pasteInviteCode {
+    return Intl.message('Paste', name: 'pasteInviteCode', desc: '', args: []);
+  }
+
+  /// `{barber} was added to your favorites`
+  String inviteAddedTitle(String barber) {
+    return Intl.message(
+      '$barber was added to your favorites',
+      name: 'inviteAddedTitle',
+      desc: '',
+      args: [barber],
+    );
+  }
+
+  /// `You will always find them in Favorites.`
+  String get inviteAddedBody {
+    return Intl.message(
+      'You will always find them in Favorites.',
+      name: 'inviteAddedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View the salon`
+  String get viewShopAction {
+    return Intl.message(
+      'View the salon',
+      name: 'viewShopAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add by code`
+  String get addByCodeAction {
+    return Intl.message(
+      'Add by code',
+      name: 'addByCodeAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Have a code from your barber? Add it here and they show up right away.`
+  String get haveInviteCodeHint {
+    return Intl.message(
+      'Have a code from your barber? Add it here and they show up right away.',
+      name: 'haveInviteCodeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your code`
+  String get inviteCodeLabel {
+    return Intl.message(
+      'Your code',
+      name: 'inviteCodeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Code copied`
+  String get inviteCodeCopied {
+    return Intl.message(
+      'Code copied',
+      name: 'inviteCodeCopied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy code`
+  String get copyInviteCode {
+    return Intl.message(
+      'Copy code',
+      name: 'copyInviteCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share code`
+  String get shareInviteCode {
+    return Intl.message(
+      'Share code',
+      name: 'shareInviteCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add me to your favorites on {app}! Open Favorites and type the invite code: {code}`
+  String inviteShareMessage(String app, String code) {
+    return Intl.message(
+      'Add me to your favorites on $app! Open Favorites and type the invite code: $code',
+      name: 'inviteShareMessage',
+      desc: '',
+      args: [app, code],
+    );
+  }
+
+  /// `How it works`
+  String get inviteStepsTitle {
+    return Intl.message(
+      'How it works',
+      name: 'inviteStepsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share the code with your customer`
+  String get inviteStepShare {
+    return Intl.message(
+      'Share the code with your customer',
+      name: 'inviteStepShare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `They open Favorites and type the code`
+  String get inviteStepEnter {
+    return Intl.message(
+      'They open Favorites and type the code',
+      name: 'inviteStepEnter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You appear in their favorites right away and they can book easily`
+  String get inviteStepDone {
+    return Intl.message(
+      'You appear in their favorites right away and they can book easily',
+      name: 'inviteStepDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{No one added you with the code yet} =1{1 customer added you with the code} other{{count} customers added you with the code}}`
+  String inviteCustomersCount(int count) {
+    return Intl.plural(
+      count,
+      zero: 'No one added you with the code yet',
+      one: '1 customer added you with the code',
+      other: '$count customers added you with the code',
+      name: 'inviteCustomersCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Invite code`
+  String get inviteTitle {
+    return Intl.message('Invite code', name: 'inviteTitle', desc: '', args: []);
+  }
+
+  /// `Share the code with your customers. Anyone who types it in Favorites adds you right away.`
   String get inviteNote {
     return Intl.message(
-      'Share this link with customers — anyone who joins through it becomes your favorite automatically.',
+      'Share the code with your customers. Anyone who types it in Favorites adds you right away.',
       name: 'inviteNote',
       desc: '',
       args: [],
     );
   }
 
-  /// `Link copied`
-  String get inviteLinkCopied {
-    return Intl.message(
-      'Link copied',
-      name: 'inviteLinkCopied',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Customers via this link`
-  String get inviteFavoritesLabel {
-    return Intl.message(
-      'Customers via this link',
-      name: 'inviteFavoritesLabel',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Regenerate link`
+  /// `Create a new code`
   String get regenerateInviteTitle {
     return Intl.message(
-      'Regenerate link',
+      'Create a new code',
       name: 'regenerateInviteTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `The old link will stop working. Are you sure?`
+  /// `The old code stops working and customers can no longer use it. Are you sure?`
   String get regenerateInviteConfirm {
     return Intl.message(
-      'The old link will stop working. Are you sure?',
+      'The old code stops working and customers can no longer use it. Are you sure?',
       name: 'regenerateInviteConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `Link regenerated`
+  /// `A new code was created`
   String get inviteRegenerated {
     return Intl.message(
-      'Link regenerated',
+      'A new code was created',
       name: 'inviteRegenerated',
       desc: '',
       args: [],
@@ -8954,10 +9668,12 @@ class S {
     );
   }
 
-  /// `{count} recipients`
-  String broadcastRecipientCount(Object count) {
-    return Intl.message(
-      '$count recipients',
+  /// `{count, plural, =1{1 recipient} other{{count} recipients}}`
+  String broadcastRecipientCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 recipient',
+      other: '$count recipients',
       name: 'broadcastRecipientCount',
       desc: '',
       args: [count],
@@ -9144,6 +9860,60 @@ class S {
     );
   }
 
+  /// `Bookings to settle`
+  String get unresolvedNudgeTitle {
+    return Intl.message(
+      'Bookings to settle',
+      name: 'unresolvedNudgeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{You have 1 past booking you have not settled yet. Mark it as done or no-show to keep your numbers accurate.} other{You have {count} past bookings you have not settled yet. Mark each one as done or no-show to keep your numbers accurate.}}`
+  String unresolvedNudgeMessage(int count) {
+    return Intl.plural(
+      count,
+      one:
+          'You have 1 past booking you have not settled yet. Mark it as done or no-show to keep your numbers accurate.',
+      other:
+          'You have $count past bookings you have not settled yet. Mark each one as done or no-show to keep your numbers accurate.',
+      name: 'unresolvedNudgeMessage',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Settle now`
+  String get unresolvedNudgeConfirm {
+    return Intl.message(
+      'Settle now',
+      name: 'unresolvedNudgeConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Later`
+  String get unresolvedNudgeLater {
+    return Intl.message(
+      'Later',
+      name: 'unresolvedNudgeLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View booking and edit the bill`
+  String get unresolvedEditBill {
+    return Intl.message(
+      'View booking and edit the bill',
+      name: 'unresolvedEditBill',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unresolved`
   String get bookingsUnresolvedTab {
     return Intl.message(
@@ -9164,14 +9934,59 @@ class S {
     );
   }
 
-  /// `Approve`
-  String get settleApprove {
-    return Intl.message('Approve', name: 'settleApprove', desc: '', args: []);
+  /// `Confirm settling`
+  String get settleConfirmTitle {
+    return Intl.message(
+      'Confirm settling',
+      name: 'settleConfirmTitle',
+      desc: '',
+      args: [],
+    );
   }
 
-  /// `Cancel`
+  /// `This booking will be marked as done. This cannot be undone after you confirm.`
+  String get settleConfirmDoneMessage {
+    return Intl.message(
+      'This booking will be marked as done. This cannot be undone after you confirm.',
+      name: 'settleConfirmDoneMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This booking will be cancelled because it did not happen. This cannot be undone after you confirm.`
+  String get settleConfirmNotDoneMessage {
+    return Intl.message(
+      'This booking will be cancelled because it did not happen. This cannot be undone after you confirm.',
+      name: 'settleConfirmNotDoneMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected bookings will be settled: done {done} · not done {notDone}. This cannot be undone after you confirm.`
+  String settleConfirmBatchMessage(int done, int notDone) {
+    return Intl.message(
+      'The selected bookings will be settled: done $done · not done $notDone. This cannot be undone after you confirm.',
+      name: 'settleConfirmBatchMessage',
+      desc: '',
+      args: [done, notDone],
+    );
+  }
+
+  /// `Done`
+  String get settleApprove {
+    return Intl.message('Done', name: 'settleApprove', desc: '', args: []);
+  }
+
+  /// `Not done (cancel)`
   String get settleCancel {
-    return Intl.message('Cancel', name: 'settleCancel', desc: '', args: []);
+    return Intl.message(
+      'Not done (cancel)',
+      name: 'settleCancel',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Reason for cancelling`
@@ -10934,10 +11749,12 @@ class S {
     );
   }
 
-  /// `You have {count} home service requests awaiting a reply`
-  String homeServicePendingCount(Object count) {
-    return Intl.message(
-      'You have $count home service requests awaiting a reply',
+  /// `{count, plural, =1{You have 1 home service request awaiting a reply} other{You have {count} home service requests awaiting a reply}}`
+  String homeServicePendingCount(int count) {
+    return Intl.plural(
+      count,
+      one: 'You have 1 home service request awaiting a reply',
+      other: 'You have $count home service requests awaiting a reply',
       name: 'homeServicePendingCount',
       desc: '',
       args: [count],
@@ -11604,10 +12421,12 @@ class S {
     );
   }
 
-  /// `You have {count} home service invitations awaiting a reply`
-  String homeServiceBroadcastPendingCount(Object count) {
-    return Intl.message(
-      'You have $count home service invitations awaiting a reply',
+  /// `{count, plural, =1{You have 1 home service invitation awaiting a reply} other{You have {count} home service invitations awaiting a reply}}`
+  String homeServiceBroadcastPendingCount(int count) {
+    return Intl.plural(
+      count,
+      one: 'You have 1 home service invitation awaiting a reply',
+      other: 'You have $count home service invitations awaiting a reply',
       name: 'homeServiceBroadcastPendingCount',
       desc: '',
       args: [count],
@@ -12199,6 +13018,36 @@ class S {
     return Intl.message(
       'My salary',
       name: 'mySalarySection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check in / out`
+  String get subscriptionAttendanceLabel {
+    return Intl.message(
+      'Check in / out',
+      name: 'subscriptionAttendanceLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Included`
+  String get subscriptionAttendanceOn {
+    return Intl.message(
+      'Included',
+      name: 'subscriptionAttendanceOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not included`
+  String get subscriptionAttendanceOff {
+    return Intl.message(
+      'Not included',
+      name: 'subscriptionAttendanceOff',
       desc: '',
       args: [],
     );
@@ -13314,10 +14163,12 @@ class S {
     );
   }
 
-  /// `{count} sales · {total}`
-  String subHomeSalesSummary(String count, String total) {
-    return Intl.message(
-      '$count sales · $total',
+  /// `{count, plural, =1{1 sale · {total}} other{{count} sales · {total}}}`
+  String subHomeSalesSummary(int count, String total) {
+    return Intl.plural(
+      count,
+      one: '1 sale · $total',
+      other: '$count sales · $total',
       name: 'subHomeSalesSummary',
       desc: '',
       args: [count, total],
@@ -13394,10 +14245,10 @@ class S {
     );
   }
 
-  /// `Attendance is not enabled in your plan. Contact support to turn it on.`
+  /// `Attendance is not enabled in your plan. Tap here and pick a plan that includes it.`
   String get ownerAttendanceLocked {
     return Intl.message(
-      'Attendance is not enabled in your plan. Contact support to turn it on.',
+      'Attendance is not enabled in your plan. Tap here and pick a plan that includes it.',
       name: 'ownerAttendanceLocked',
       desc: '',
       args: [],

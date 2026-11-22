@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/working_day.dart';
+import '../../domain/entities/working_week.dart';
 import '../../domain/use_cases/get_barber_hours_use_case.dart';
 import '../../domain/use_cases/update_barber_hours_use_case.dart';
 import 'barber_hours_state.dart';
@@ -23,8 +24,13 @@ class BarberHoursCubit extends Cubit<BarberHoursState> {
           errorMessage: failure.message,
         ),
       ),
-      (days) =>
-          emit(state.copyWith(status: BarberHoursStatus.success, days: days)),
+      (days) => emit(
+        state.copyWith(
+          status: BarberHoursStatus.success,
+          days: days,
+          savedDays: days,
+        ),
+      ),
     );
   }
 
@@ -37,6 +43,10 @@ class BarberHoursCubit extends Cubit<BarberHoursState> {
         ],
       ),
     );
+  }
+
+  void applyToAllDays(String openTime, String closeTime) {
+    emit(state.copyWith(days: state.days.withSameHours(openTime, closeTime)));
   }
 
   Future<bool> saveHours() async {
@@ -57,6 +67,7 @@ class BarberHoursCubit extends Cubit<BarberHoursState> {
             isSubmitting: false,
             status: BarberHoursStatus.success,
             days: days,
+            savedDays: days,
           ),
         );
         return true;

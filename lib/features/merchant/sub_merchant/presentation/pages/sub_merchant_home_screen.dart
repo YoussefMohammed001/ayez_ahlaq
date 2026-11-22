@@ -17,6 +17,7 @@ import '../../domain/sub_merchant_tab.dart';
 import '../widgets/home/sub_home_attendance_card.dart';
 import '../widgets/home/sub_home_low_stock_card.dart';
 import '../widgets/home/sub_home_latest_orders.dart';
+import '../widgets/home/sub_home_load_gate.dart';
 import '../widgets/home/sub_home_sales_card.dart';
 import '../widgets/home/sub_home_schedule_card.dart';
 import '../widgets/home/sub_home_stats_row.dart';
@@ -63,24 +64,32 @@ class SubMerchantHomeScreen extends StatelessWidget {
                     context.push(Routes.merchantNotificationsScreen),
               ),
               SizedBox(height: 18.h),
-              SubHomeStatsRow(onTap: () => onGoTo(SubMerchantTab.orders)),
-              SubHomeAttendanceCard(
-                onTap: () => onGoTo(SubMerchantTab.attendance),
+              SubHomeLoadGate(
+                child: Column(
+                  children: [
+                    SubHomeStatsRow(onTap: () => onGoTo(SubMerchantTab.orders)),
+                    SubHomeAttendanceCard(
+                      onTap: () => context.push(Routes.memberAttendanceScreen),
+                    ),
+                    const SubHomeScheduleCard(),
+                    MerchantPermissionGate(
+                      allows: MerchantPermissionGate.canSell,
+                      builder: (context, allowed) => allowed
+                          ? SubHomeSalesCard(
+                              onOpenSales: () => onGoTo(SubMerchantTab.sales),
+                              onNewSale: () => _newSale(context),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    SubHomeLatestOrders(
+                      onSeeAll: () => onGoTo(SubMerchantTab.orders),
+                    ),
+                    SubHomeLowStockCard(
+                      onTap: () => onGoTo(SubMerchantTab.products),
+                    ),
+                  ],
+                ),
               ),
-              const SubHomeScheduleCard(),
-              MerchantPermissionGate(
-                allows: MerchantPermissionGate.canSell,
-                builder: (context, allowed) => allowed
-                    ? SubHomeSalesCard(
-                        onOpenSales: () => onGoTo(SubMerchantTab.sales),
-                        onNewSale: () => _newSale(context),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-              SubHomeLatestOrders(
-                onSeeAll: () => onGoTo(SubMerchantTab.orders),
-              ),
-              SubHomeLowStockCard(onTap: () => onGoTo(SubMerchantTab.products)),
             ],
           ),
         ),

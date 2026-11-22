@@ -30,10 +30,15 @@ class HomeBookingsSection extends StatelessWidget {
             description: S().tourPendingBody,
             child: HomePendingSection(
               pending: state.pending,
+              isLoading: state.isPendingFirstLoad,
               onSeeAll: () => onGoToTab(1),
             ),
           ),
-          HomeQueueSection(queue: state.queue, onSeeAll: () => onGoToTab(1)),
+          HomeQueueSection(
+            queue: state.queue,
+            isLoading: state.isQueueFirstLoad,
+            onSeeAll: () => onGoToTab(1),
+          ),
         ],
       ),
     );

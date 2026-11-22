@@ -1,3 +1,4 @@
+import '../../../../../core/helpers/greeting_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theme/heading_styles.dart';
@@ -45,7 +46,7 @@ class BarberHomeGreeting extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                S().greeting,
+                GreetingLabel.now(),
                 style: font12w400.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),

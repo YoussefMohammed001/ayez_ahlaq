@@ -21,6 +21,9 @@ class CustomerNotificationTapRouter {
         }
         context.push(Routes.customerBookingsScreen);
         return;
+      case 'loyalty':
+        context.push(Routes.customerLoyaltyScreen);
+        return;
       case 'homeService':
         if (referenceId != null) {
           context.push(

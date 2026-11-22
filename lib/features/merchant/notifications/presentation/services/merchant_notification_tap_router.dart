@@ -39,7 +39,7 @@ class MerchantNotificationTapRouter {
         return;
       case 'attendance':
         if (_isSubMerchant) {
-          context.go(merchantHomeRoute, extra: SubMerchantTab.attendance.index);
+          context.push(Routes.memberAttendanceScreen);
         }
         return;
       case 'discountEnded':

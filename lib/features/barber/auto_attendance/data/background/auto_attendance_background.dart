@@ -8,6 +8,7 @@ import '../../../../../core/constants/strings.dart';
 import '../../../../../core/helpers/safe_print.dart';
 import '../../../../../core/network/dio/dio_factory.dart';
 import '../../../../../core/network/dio/network_service.dart';
+import '../../../../../core/network/auth/token_refresher.dart';
 import '../../../../../core/network/interceptors/authorization_interceptor.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../attendance/domain/use_cases/check_in_attendance_use_case.dart';
@@ -93,7 +94,13 @@ class AutoAttendanceBackground {
   ) async {
     final network = NetworkService(
       DioFactory.createBare(
-        AuthorizationInterceptor(storage, preferences, () {}),
+        AuthorizationInterceptor(
+          storage,
+          preferences,
+          () {},
+          null,
+          TokenRefresher(storage),
+        ),
         timeout: const Duration(seconds: 20),
       ),
     );

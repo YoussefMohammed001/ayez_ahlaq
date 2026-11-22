@@ -51,6 +51,7 @@ Future<List<String>> _tap(
       for (final path in [
         Routes.merchantShell,
         Routes.subMerchantShell,
+        Routes.memberAttendanceScreen,
         Routes.merchantProductDetailsScreen,
         Routes.merchantDiscountsScreen,
         Routes.merchantWalletRequestsScreen,
@@ -81,11 +82,11 @@ void main() {
       ]);
     });
 
-    testWidgets('lands on the attendance tab for attendance news', (
+    testWidgets('opens the attendance screen for attendance news', (
       tester,
     ) async {
       expect(await _tap(tester, _notification('attendance_check_in')), [
-        '${Routes.subMerchantShell}:${SubMerchantTab.attendance.index}',
+        '${Routes.memberAttendanceScreen}:null',
       ]);
     });
 

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class AuthSession extends Equatable {
   final String token;
+  final String refreshToken;
   final String role;
   final int actorId;
   final String displayName;
@@ -11,6 +12,7 @@ class AuthSession extends Equatable {
 
   const AuthSession({
     required this.token,
+    this.refreshToken = '',
     required this.role,
     required this.actorId,
     required this.displayName,
@@ -22,6 +24,7 @@ class AuthSession extends Equatable {
   @override
   List<Object?> get props => [
     token,
+    refreshToken,
     role,
     actorId,
     displayName,

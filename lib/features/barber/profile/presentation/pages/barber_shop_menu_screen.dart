@@ -45,6 +45,16 @@ class BarberShopMenuScreen extends StatelessWidget {
           onTap: () => context.push(Routes.barberAttendanceScreen),
         ),
         MenuRow(
+          icon: Icons.card_giftcard_rounded,
+          label: S().barberLoyaltyTitle,
+          onTap: () => context.push(Routes.barberLoyaltyScreen),
+        ),
+        MenuRow(
+          icon: Icons.vpn_key_outlined,
+          label: S().inviteTitle,
+          onTap: () => context.push(Routes.barberInviteScreen),
+        ),
+        MenuRow(
           icon: Icons.groups_outlined,
           label: S().teamTitle,
           onTap: () => context.push(Routes.barberTeamScreen),

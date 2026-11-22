@@ -1,3 +1,4 @@
+import '../../domain/entities/favorite_barber.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/use_cases/get_favorites_use_case.dart';
 import '../../domain/use_cases/remove_favorite_use_case.dart';
@@ -19,6 +20,18 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         state.copyWith(status: FavoritesStatus.failure, errorMessage: failure.message),
       ),
       (favorites) => emit(state.copyWith(status: FavoritesStatus.success, favorites: favorites)),
+    );
+  }
+
+  void addFavorite(FavoriteBarber favorite) {
+    emit(
+      state.copyWith(
+        status: FavoritesStatus.success,
+        favorites: [
+          favorite,
+          ...state.favorites.where((f) => f.barberId != favorite.barberId),
+        ],
+      ),
     );
   }
 

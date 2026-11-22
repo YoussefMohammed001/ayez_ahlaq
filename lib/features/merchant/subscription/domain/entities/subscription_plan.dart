@@ -10,6 +10,7 @@ class SubscriptionPlan extends Equatable {
   final int? productCap;
   final int? ownCategoryCap;
   final int? notificationOveragePrice;
+  final bool attendanceEnabled;
   final DateTime? availableUntil;
 
   const SubscriptionPlan({
@@ -22,6 +23,7 @@ class SubscriptionPlan extends Equatable {
     this.productCap,
     this.ownCategoryCap,
     this.notificationOveragePrice,
+    this.attendanceEnabled = false,
     this.availableUntil,
   });
 
@@ -36,6 +38,7 @@ class SubscriptionPlan extends Equatable {
     productCap,
     ownCategoryCap,
     notificationOveragePrice,
+    attendanceEnabled,
     availableUntil,
   ];
 }

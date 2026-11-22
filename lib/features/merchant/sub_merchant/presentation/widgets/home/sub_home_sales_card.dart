@@ -32,7 +32,7 @@ class SubHomeSalesCard extends StatelessWidget {
     }
 
     return SubHomeValueText(
-      S().subHomeSalesSummary('${today.count}', SaleMoney.format(today.total)),
+      S().subHomeSalesSummary(today.count, SaleMoney.format(today.total)),
     );
   }
 

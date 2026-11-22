@@ -13,7 +13,10 @@ class BarberServicesApi {
   }
 
   Future<Either<Failure, dynamic>> getServices() {
-    return _networkService.getData(endPoint: EndPoints.barberService);
+    return _networkService.getData(
+      endPoint: EndPoints.barberService,
+      queryParameters: {'includeInactive': true},
+    );
   }
 
   Future<Either<Failure, dynamic>> createService(Map<String, dynamic> body) {

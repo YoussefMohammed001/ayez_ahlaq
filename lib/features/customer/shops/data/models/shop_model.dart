@@ -13,6 +13,8 @@ class ShopModel extends Shop {
     required super.rating,
     required super.ratingCount,
     super.hasProfileImage,
+    super.loyaltyEnabled,
+    super.loyaltyVisitsRequired,
   });
 
   factory ShopModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +30,8 @@ class ShopModel extends Shop {
       rating: (json['rating'] as num?)?.toDouble() ?? 0,
       ratingCount: (json['reviewCount'] as num?)?.toInt() ?? 0,
       hasProfileImage: json['hasProfileImage'] as bool? ?? false,
+      loyaltyEnabled: json['loyaltyEnabled'] as bool? ?? false,
+      loyaltyVisitsRequired: (json['loyaltyVisitsRequired'] as num?)?.toInt(),
     );
   }
 }

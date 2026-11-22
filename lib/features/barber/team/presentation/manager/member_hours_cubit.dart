@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/error/failure.dart';
 import '../../../hours/domain/entities/working_day.dart';
+import '../../../hours/domain/entities/working_week.dart';
 import 'member_hours_state.dart';
 
 typedef LoadMemberHours =
@@ -34,8 +35,13 @@ class MemberHoursCubit extends Cubit<MemberHoursState> {
           errorMessage: failure.message,
         ),
       ),
-      (days) =>
-          emit(state.copyWith(status: MemberHoursStatus.success, days: days)),
+      (days) => emit(
+        state.copyWith(
+          status: MemberHoursStatus.success,
+          days: days,
+          savedDays: days,
+        ),
+      ),
     );
   }
 
@@ -48,6 +54,10 @@ class MemberHoursCubit extends Cubit<MemberHoursState> {
         ],
       ),
     );
+  }
+
+  void applyToAllDays(String openTime, String closeTime) {
+    emit(state.copyWith(days: state.days.withSameHours(openTime, closeTime)));
   }
 
   Future<bool> saveHours() async {
@@ -71,6 +81,7 @@ class MemberHoursCubit extends Cubit<MemberHoursState> {
             isSubmitting: false,
             status: MemberHoursStatus.success,
             days: days,
+            savedDays: days,
           ),
         );
         return true;

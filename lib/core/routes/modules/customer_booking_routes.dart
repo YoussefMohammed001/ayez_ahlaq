@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../features/customer/profile/presentation/pages/customer_bookings_and_services_menu_screen.dart';
@@ -14,6 +15,14 @@ import '../route_paths.dart';
 import '../scoped_cubits/customer_scoped_cubits.dart';
 import '../route_guards.dart';
 
+Widget _bookingStep(Widget screen) => MultiBlocProvider(
+  providers: [
+    BlocProvider.value(value: bookingFlowCubit),
+    BlocProvider.value(value: bookingLoyaltyCubit),
+  ],
+  child: screen,
+);
+
 final List<RouteBase> customerBookingRoutes = [
   GoRoute(
     path: Routes.customerBookingsAndServicesMenuScreen,
@@ -21,38 +30,23 @@ final List<RouteBase> customerBookingRoutes = [
   ),
   GoRoute(
     path: Routes.customerChooseServiceScreen,
-    builder: (_, __) => BlocProvider.value(
-      value: bookingFlowCubit,
-      child: const ChooseServiceScreen(),
-    ),
+    builder: (_, __) => _bookingStep(const ChooseServiceScreen()),
   ),
   GoRoute(
     path: Routes.customerChooseStyleScreen,
-    builder: (_, __) => BlocProvider.value(
-      value: bookingFlowCubit,
-      child: const ChooseStyleScreen(),
-    ),
+    builder: (_, __) => _bookingStep(const ChooseStyleScreen()),
   ),
   GoRoute(
     path: Routes.customerChooseBarberScreen,
-    builder: (_, __) => BlocProvider.value(
-      value: bookingFlowCubit,
-      child: const ChooseBarberScreen(),
-    ),
+    builder: (_, __) => _bookingStep(const ChooseBarberScreen()),
   ),
   GoRoute(
     path: Routes.customerChooseTimeScreen,
-    builder: (_, __) => BlocProvider.value(
-      value: bookingFlowCubit,
-      child: const ChooseTimeScreen(),
-    ),
+    builder: (_, __) => _bookingStep(const ChooseTimeScreen()),
   ),
   GoRoute(
     path: Routes.customerBookingSummaryScreen,
-    builder: (_, __) => BlocProvider.value(
-      value: bookingFlowCubit,
-      child: const BookingSummaryScreen(),
-    ),
+    builder: (_, __) => _bookingStep(const BookingSummaryScreen()),
   ),
   GoRoute(
     path: Routes.customerBookingsScreen,

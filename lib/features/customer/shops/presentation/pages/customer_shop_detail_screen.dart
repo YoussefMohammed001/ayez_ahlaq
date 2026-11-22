@@ -17,6 +17,7 @@ import '../../../favorites/presentation/manager/favorites_cubit.dart';
 import '../manager/customer_shop_detail_cubit.dart';
 import '../manager/customer_shop_detail_state.dart';
 import '../widgets/shop_detail_body.dart';
+import '../../../../../core/routes/scoped_cubits/customer_scoped_cubits.dart';
 import '../../../../../core/session/session_scope.dart';
 
 class CustomerShopDetailScreen extends StatefulWidget {
@@ -76,6 +77,9 @@ class _CustomerShopDetailScreenState extends State<CustomerShopDetailScreen> {
                       label: S().bookNow,
                       onPressed: () => GuestGuard.run(context, () {
                         SessionScope.cubit<BookingFlowCubit>().startFlow(detail);
+                        if (detail.shop.loyaltyEnabled) {
+                          bookingLoyaltyCubit.load(detail.shop.id);
+                        }
                         context.push(Routes.customerChooseServiceScreen);
                       }),
                     ),

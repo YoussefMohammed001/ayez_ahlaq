@@ -1,6 +1,7 @@
 import 'package:ayez_ahlaq/core/cache/preferences_storage/preferences_storage.dart';
 import 'package:ayez_ahlaq/core/cache/preferences_storage/preferences_storage_keys.dart';
 import 'package:ayez_ahlaq/core/di/sl.dart';
+import 'package:ayez_ahlaq/core/routes/route_paths.dart';
 import 'package:ayez_ahlaq/core/session/session_scope.dart';
 import 'package:ayez_ahlaq/core/theme/light_theme.dart';
 import 'package:ayez_ahlaq/features/barber/attendance/domain/entities/attendance_config.dart';
@@ -28,6 +29,7 @@ import 'package:ayez_ahlaq/features/merchant/sales/presentation/manager/sales_cu
 import 'package:ayez_ahlaq/features/merchant/sales/presentation/manager/sales_state.dart';
 import 'package:ayez_ahlaq/features/merchant/sub_merchant/domain/sub_merchant_tab.dart';
 import 'package:ayez_ahlaq/features/merchant/sub_merchant/presentation/pages/sub_merchant_home_screen.dart';
+import 'package:ayez_ahlaq/features/merchant/sub_merchant/presentation/widgets/home/sub_home_loading_placeholder.dart';
 import 'package:ayez_ahlaq/features/merchant/team/domain/entities/merchant_member.dart';
 import 'package:ayez_ahlaq/features/merchant/team/domain/entities/merchant_member_permissions.dart';
 import 'package:ayez_ahlaq/features/merchant/team/presentation/manager/my_merchant_member_cubit.dart';
@@ -38,6 +40,7 @@ import 'package:ayez_ahlaq/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -153,17 +156,41 @@ class _Data {
   final SalesState sales;
   final bool canSell;
 
-  const _Data({
-    this.attendance = const MemberAttendanceState(),
-    this.orders = const MerchantOrdersState(),
-    this.products = const MerchantProductsState(),
-    this.schedule = const MyScheduleState(),
+  _Data({
+    MemberAttendanceState? attendance,
+    MerchantOrdersState? orders,
+    MerchantProductsState? products,
+    MyScheduleState? schedule,
     this.sales = const SalesState(),
     this.canSell = false,
-  });
+  }) : attendance =
+           attendance ??
+           MemberAttendanceState(
+             status: MemberAttendanceStatus.success,
+             fetchedAt: DateTime.now(),
+           ),
+       orders =
+           orders ?? const MerchantOrdersState(status: OrdersStatus.success),
+       products =
+           products ??
+           const MerchantProductsState(status: ProductsStatus.success),
+       schedule =
+           schedule ?? const MyScheduleState(status: MyScheduleStatus.success);
+
+  const _Data.waiting()
+    : attendance = const MemberAttendanceState(),
+      orders = const MerchantOrdersState(),
+      products = const MerchantProductsState(),
+      schedule = const MyScheduleState(),
+      sales = const SalesState(),
+      canSell = false;
 }
 
-Future<List<SubMerchantTab>> _open(WidgetTester tester, _Data data) async {
+Future<List<SubMerchantTab>> _open(
+  WidgetTester tester,
+  _Data data, {
+  List<String>? pushed,
+}) async {
   SharedPreferences.setMockInitialValues({
     PreferencesKeys.merchantAccountKind.name: 'subMerchant',
   });
@@ -206,10 +233,30 @@ Future<List<SubMerchantTab>> _open(WidgetTester tester, _Data data) async {
           ),
           BlocProvider<SalesCubit>.value(value: _Sales(data.sales)),
         ],
-        child: MaterialApp(
-          theme: lightTheme,
-          home: SubMerchantHomeScreen(onGoTo: opened.add),
-        ),
+        child: pushed == null
+            ? MaterialApp(
+                theme: lightTheme,
+                home: SubMerchantHomeScreen(onGoTo: opened.add),
+              )
+            : MaterialApp.router(
+                theme: lightTheme,
+                routerConfig: GoRouter(
+                  routes: [
+                    GoRoute(
+                      path: '/',
+                      builder: (_, _) =>
+                          SubMerchantHomeScreen(onGoTo: opened.add),
+                    ),
+                    GoRoute(
+                      path: Routes.memberAttendanceScreen,
+                      builder: (_, _) {
+                        pushed.add(Routes.memberAttendanceScreen);
+                        return const SizedBox();
+                      },
+                    ),
+                  ],
+                ),
+              ),
       ),
     ),
   );
@@ -256,26 +303,36 @@ void main() {
   ) async {
     await _open(
       tester,
-      const _Data(orders: MerchantOrdersState(status: OrdersStatus.success)),
+      _Data(orders: MerchantOrdersState(status: OrdersStatus.success)),
     );
 
     expect(find.text(S().subHomeNoOrders), findsOneWidget);
     expect(find.byType(OrderCard), findsNothing);
   });
 
-  testWidgets('while nothing has loaded it shows placeholders only', (
+  testWidgets('while nothing has loaded it shows the shimmer only', (
     tester,
   ) async {
-    await _open(tester, const _Data());
+    await _open(tester, const _Data.waiting());
 
-    expect(find.text(S().subHomeAttendanceTitle), findsOneWidget);
-    expect(find.text(S().subHomePendingLabel), findsOneWidget);
-    expect(find.text('...'), findsOneWidget);
-    expect(find.text('-'), findsNWidgets(2));
+    expect(find.byType(SubHomeLoadingPlaceholder), findsOneWidget);
+    expect(find.text(S().subHomeAttendanceTitle), findsNothing);
+    expect(find.text(S().subHomePendingLabel), findsNothing);
+    expect(find.text(S().subHomeNoOrders), findsNothing);
     expect(find.text(S().subHomeLatestOrders), findsNothing);
-    expect(find.text(S().subHomeScheduleTitle), findsNothing);
-    expect(find.text(S().subHomeLowStockTitle), findsNothing);
-    expect(find.text(S().subHomeSalesTitle), findsNothing);
+    expect(find.text(S().subHomeAttendanceNotStarted), findsNothing);
+  });
+
+  testWidgets('one part still loading keeps the shimmer on the whole home', (
+    tester,
+  ) async {
+    await _open(
+      tester,
+      _Data(orders: const MerchantOrdersState(status: OrdersStatus.loading)),
+    );
+
+    expect(find.byType(SubHomeLoadingPlaceholder), findsOneWidget);
+    expect(find.text(S().subHomeNoOrders), findsNothing);
   });
 
   testWidgets('shows the shift, orders, hours and low stock once loaded', (
@@ -427,7 +484,7 @@ void main() {
 
     expect(find.text(S().subHomeSalesTitle), findsOneWidget);
     expect(
-      find.text(S().subHomeSalesSummary('2', S().currencyEgp('200'))),
+      find.text(S().subHomeSalesSummary(2, S().currencyEgp('200'))),
       findsOneWidget,
     );
     expect(find.text(S().newSaleTitle), findsOneWidget);
@@ -448,14 +505,22 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text(S().subHomeAttendanceTitle));
     await tester.tap(find.text(S().subHomePendingLabel));
     await tester.tap(find.text(S().subHomeLowStockTitle));
 
-    expect(opened, [
-      SubMerchantTab.attendance,
-      SubMerchantTab.orders,
-      SubMerchantTab.products,
-    ]);
+    expect(opened, [SubMerchantTab.orders, SubMerchantTab.products]);
+  });
+
+  testWidgets('the attendance card opens its own screen, not a tab', (
+    tester,
+  ) async {
+    final pushed = <String>[];
+    final opened = await _open(tester, _Data(), pushed: pushed);
+
+    await tester.tap(find.text(S().subHomeAttendanceTitle));
+    await tester.pumpAndSettle();
+
+    expect(pushed, [Routes.memberAttendanceScreen]);
+    expect(opened, isEmpty);
   });
 }

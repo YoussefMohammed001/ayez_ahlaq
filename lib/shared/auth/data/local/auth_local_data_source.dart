@@ -17,6 +17,7 @@ class AuthLocalDataSource {
     UserType userType,
   ) async {
     await _secureStorage.write(SecureStorageKeys.userToken, session.token);
+    await _saveRefreshToken(session.refreshToken);
     await _preferencesStorage.putInt(
       key: PreferencesKeys.userId,
       value: session.actorId,
@@ -33,6 +34,12 @@ class AuthLocalDataSource {
       key: PreferencesKeys.userType,
       value: userType.name,
     );
+  }
+
+  Future<void> _saveRefreshToken(String refreshToken) {
+    return refreshToken.isEmpty
+        ? _secureStorage.delete(SecureStorageKeys.refreshToken)
+        : _secureStorage.write(SecureStorageKeys.refreshToken, refreshToken);
   }
 
   Future<void> saveMerchantAccountKind(MerchantAccountKind kind) {
@@ -56,6 +63,7 @@ class AuthLocalDataSource {
 
   Future<void> clearSession() async {
     await _secureStorage.delete(SecureStorageKeys.userToken);
+    await _secureStorage.delete(SecureStorageKeys.refreshToken);
     await _preferencesStorage.putInt(key: PreferencesKeys.userId, value: 0);
     await _preferencesStorage.putString(key: PreferencesKeys.name, value: '');
     await saveMerchantAccountKind(MerchantAccountKind.owner);

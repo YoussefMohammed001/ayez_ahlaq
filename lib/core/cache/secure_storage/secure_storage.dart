@@ -41,7 +41,9 @@ class SecureStorage {
   Future<void> migrateTokenAccessibility(
     PreferencesStorage preferencesStorage,
   ) async {
-    if (preferencesStorage.getBoolean(key: PreferencesKeys.tokenKeychainMigrated)) {
+    if (preferencesStorage.getBoolean(
+      key: PreferencesKeys.tokenKeychainMigrated,
+    )) {
       return;
     }
 
@@ -81,6 +83,7 @@ class SecureStorage {
 
 enum SecureStorageKeys {
   userToken,
+  refreshToken,
   localAuthEnabled,
   appLanguage,
   themeMode,

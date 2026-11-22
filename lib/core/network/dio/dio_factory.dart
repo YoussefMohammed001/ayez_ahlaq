@@ -36,6 +36,7 @@ class DioFactory {
     );
 
     dio.interceptors.add(authInterceptor);
+    authInterceptor.attachTo(dio);
     return dio;
   }
 

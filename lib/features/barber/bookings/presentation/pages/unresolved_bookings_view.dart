@@ -1,20 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/helpers/alerts.dart';
+import '../../../../../core/helpers/show_confirm_dialog.dart';
+import '../../../../../core/routes/route_paths.dart';
 import '../../../../../core/widgets/app_empty_state.dart';
 import '../../../../../core/widgets/app_error_state.dart';
 import '../../../../../core/widgets/list_skeleton.dart';
 import '../../../../../core/widgets/refreshable_state_view.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../../shared/widgets/busy_error_listener.dart';
+import '../../domain/entities/booking.dart';
+import '../../domain/entities/booking_settle_decision.dart';
 import '../manager/unresolved_bookings_cubit.dart';
 import '../manager/unresolved_bookings_state.dart';
 import '../widgets/settle_bookings_bar.dart';
 import '../widgets/unresolved_booking_row.dart';
 
 class UnresolvedBookingsView extends StatefulWidget {
-  const UnresolvedBookingsView({super.key});
+  final double bottomClearance;
+
+  const UnresolvedBookingsView({super.key, this.bottomClearance = 0});
 
   @override
   State<UnresolvedBookingsView> createState() => _UnresolvedBookingsViewState();
@@ -43,8 +50,27 @@ class _UnresolvedBookingsViewState extends State<UnresolvedBookingsView> {
     }
   }
 
+  Future<void> _openDetails(Booking booking) async {
+    await context.push(
+      Routes.barberUnresolvedBookingDetailsScreen,
+      extra: booking,
+    );
+    if (mounted) context.read<UnresolvedBookingsCubit>().refresh();
+  }
+
   Future<void> _submit(BuildContext context) async {
     final cubit = context.read<UnresolvedBookingsCubit>();
+    final decisions = cubit.state.decisions.values;
+    final done = decisions.where((d) => d == BookingSettleDecision.approve).length;
+    final confirmed = await showConfirmDialog(
+      context,
+      title: S().settleConfirmTitle,
+      message: S().settleConfirmBatchMessage(done, decisions.length - done),
+      icon: Icons.fact_check_outlined,
+      isDestructive: false,
+    );
+    if (!confirmed) return;
+
     final success = await cubit.submit();
 
     if (success) {
@@ -107,6 +133,7 @@ class _UnresolvedBookingsViewState extends State<UnresolvedBookingsView> {
                             cubit.setDecision(booking.id, decision),
                         onReasonChanged: (reason) =>
                             cubit.setReason(booking.id, reason),
+                        onOpenDetails: () => _openDetails(booking),
                       );
                     },
                   ),
@@ -116,6 +143,7 @@ class _UnresolvedBookingsViewState extends State<UnresolvedBookingsView> {
                 SettleBookingsBar(
                   selectedCount: state.decisions.length,
                   isSubmitting: state.submitting,
+                  bottomClearance: widget.bottomClearance,
                   onSubmit: () => _submit(context),
                 ),
             ],

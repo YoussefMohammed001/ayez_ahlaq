@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../core/routes/route_paths.dart';
 import '../../../../../core/theme/styles.dart';
@@ -31,25 +32,34 @@ class MerchantTeamAttendanceSection extends StatelessWidget {
                   teamRoute: Routes.merchantTeamAttendanceScreen,
                   settingsRoute: Routes.merchantAttendanceSettingsScreen,
                 )
-              : AppCard(
-                  padding: EdgeInsets.all(14.r),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.lock_clock_outlined,
-                        size: 22.r,
-                        color: context.colorScheme.onSurfaceVariant,
-                      ),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Text(
-                          S().ownerAttendanceLocked,
-                          style: font12w500.copyWith(
-                            color: context.colorScheme.onSurfaceVariant,
+              : InkWell(
+                  borderRadius: BorderRadius.circular(16.r),
+                  onTap: () => context.push(Routes.merchantSubscriptionScreen),
+                  child: AppCard(
+                    padding: EdgeInsets.all(14.r),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.lock_clock_outlined,
+                          size: 22.r,
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
+                        SizedBox(width: 10.w),
+                        Expanded(
+                          child: Text(
+                            S().ownerAttendanceLocked,
+                            style: font12w500.copyWith(
+                              color: context.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        Icon(
+                          Icons.chevron_left_rounded,
+                          size: 22.r,
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
         );

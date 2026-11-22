@@ -10,7 +10,9 @@ abstract class ICustomerFavoritesRepo {
 
   Future<Either<Failure, Unit>> removeFavorite(int barberId);
 
-  Future<Either<Failure, Unit>> addFavoriteViaInvite(String inviteCode);
+  Future<Either<Failure, FavoriteBarber>> addFavoriteViaInvite(
+    String inviteCode,
+  );
 
   Future<Either<Failure, BarberInvitePreview>> getInvitePreview(String code);
 }

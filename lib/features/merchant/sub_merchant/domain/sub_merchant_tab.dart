@@ -1,1 +1,1 @@
-enum SubMerchantTab { home, attendance, orders, products, sales, account }
+enum SubMerchantTab { home, orders, products, sales, account }

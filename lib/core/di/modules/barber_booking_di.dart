@@ -13,9 +13,12 @@ import '../../../features/barber/bookings/domain/use_cases/get_unresolved_bookin
 import '../../../features/barber/bookings/domain/use_cases/get_walk_in_options_use_case.dart';
 import '../../../features/barber/bookings/domain/use_cases/reject_booking_use_case.dart';
 import '../../../features/barber/bookings/domain/use_cases/settle_bookings_use_case.dart';
+import '../../../features/barber/bookings/presentation/manager/booking_settle_cubit.dart';
 import '../../../features/barber/bookings/presentation/manager/bookings_cubit.dart';
 import '../../../features/barber/bookings/presentation/manager/unresolved_bookings_cubit.dart';
 import '../../../features/barber/bookings/presentation/manager/walk_in_options_cubit.dart';
+import '../../../features/barber/bookings/domain/use_cases/get_unresolved_count_use_case.dart';
+import '../../../features/barber/bookings/presentation/manager/unresolved_nudge_cubit.dart';
 import '../sl.dart';
 
 void registerBarberBookings() {
@@ -38,4 +41,7 @@ void registerBarberBookings() {
   );
   sl.registerFactory(() => WalkInOptionsCubit(sl()));
   sl.registerFactory(() => UnresolvedBookingsCubit(sl(), sl()));
+  sl.registerLazySingleton(() => GetUnresolvedCountUseCase(sl()));
+  sl.registerFactory(() => UnresolvedNudgeCubit(sl()));
+  sl.registerFactory(() => BookingSettleCubit(sl()));
 }

@@ -16,6 +16,9 @@ class HomeServiceRequestsState extends Equatable {
     this.updatingRequestId,
   });
 
+  bool get isFirstLoad =>
+      requests.isEmpty && (status == HomeServiceRequestsStatus.initial || status == HomeServiceRequestsStatus.loading);
+
   HomeServiceRequestsState copyWith({
     HomeServiceRequestsStatus? status,
     List<HomeServiceRequest>? requests,

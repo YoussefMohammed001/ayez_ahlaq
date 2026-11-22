@@ -13,6 +13,7 @@ import '../../../profile/presentation/manager/barber_profile_cubit.dart';
 import '../manager/bookings_cubit.dart';
 import '../manager/bookings_state.dart';
 import '../widgets/booking_actions.dart';
+import '../widgets/booking_settle_actions.dart';
 import '../widgets/booking_info_card.dart';
 import '../widgets/booking_status_label.dart';
 import '../widgets/booking_status_tone.dart';
@@ -20,8 +21,13 @@ import '../widgets/edit_bill_sheet.dart';
 
 class BookingDetailScreen extends StatefulWidget {
   final Booking booking;
+  final bool settleMode;
 
-  const BookingDetailScreen({super.key, required this.booking});
+  const BookingDetailScreen({
+    super.key,
+    required this.booking,
+    this.settleMode = false,
+  });
 
   @override
   State<BookingDetailScreen> createState() => _BookingDetailScreenState();
@@ -76,7 +82,10 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   ],
                   SizedBox(height: 20.h),
-                  BookingActions(booking: current),
+                  if (widget.settleMode)
+                    BookingSettleActions(booking: current)
+                  else
+                    BookingActions(booking: current),
                 ],
               ),
             ),

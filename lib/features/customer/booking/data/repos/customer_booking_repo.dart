@@ -46,6 +46,7 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
     String? note,
     List<BookingAddon> addons = const [],
     List<BookingDrink> drinks = const [],
+    bool useLoyaltyReward = false,
   }) async {
     final result = await _api.createBooking({
       'shopId': shopId,
@@ -63,6 +64,7 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
       'drinks': drinks
           .map((d) => {'drinkId': d.drinkId, 'quantity': d.quantity})
           .toList(),
+      'useLoyaltyReward': useLoyaltyReward,
     });
 
     return result.map<(CustomerBooking, String)>(

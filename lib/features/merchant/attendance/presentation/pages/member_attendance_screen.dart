@@ -38,7 +38,17 @@ class MemberAttendanceScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(S().attendanceTitle, style: HeadingStyles.h2),
+          Expanded(
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back_ios),
+                  onPressed: () => context.pop(),
+                ),
+                Text(S().attendanceTitle, style: HeadingStyles.h2),
+              ],
+            ),
+          ),
           if (!state.isDisabled)
             IconButton(
               icon: const Icon(Icons.history_rounded),

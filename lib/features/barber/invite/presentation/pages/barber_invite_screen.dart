@@ -6,14 +6,14 @@ import '../../../../../core/helpers/show_confirm_dialog.dart';
 import '../../../../../core/widgets/app_error_state.dart';
 import '../../../../../core/widgets/app_top_bar.dart';
 import '../../../../../core/widgets/list_skeleton.dart';
-import '../../../../../core/widgets/primary_cta_button.dart';
-import '../../../../../core/widgets/section_title.dart';
 import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../../shared/widgets/busy_error_listener.dart';
 import '../manager/barber_invite_cubit.dart';
 import '../manager/barber_invite_state.dart';
-import '../widgets/invite_link_card.dart';
+import '../widgets/invite_code_display.dart';
+import '../widgets/invite_share_actions.dart';
+import '../widgets/invite_steps_card.dart';
 
 class BarberInviteScreen extends StatelessWidget {
   const BarberInviteScreen({super.key});
@@ -73,22 +73,32 @@ class BarberInviteScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 16.h),
-                InviteLinkCard(url: invite.url),
-                SizedBox(height: 4.h),
-                SectionTitle(title: S().inviteFavoritesLabel),
+                InviteCodeDisplay(code: invite.code),
+                SizedBox(height: 14.h),
+                InviteShareActions(code: invite.code),
+                SizedBox(height: 18.h),
+                const InviteStepsCard(),
+                SizedBox(height: 18.h),
                 Text(
-                  '${invite.favoriteCount}',
+                  S().inviteCustomersCount(invite.favoriteCount),
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
                     color: context.colorScheme.onSurface,
                   ),
                 ),
-                SizedBox(height: 26.h),
-                PrimaryCtaButton(
-                  label: S().regenerateInviteTitle,
-                  isLoading: state.isRegenerating,
-                  onPressed: () => _regenerate(context),
+                SizedBox(height: 22.h),
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: Size.fromHeight(48.h),
+                    foregroundColor: context.semantic.warning,
+                    side: BorderSide(color: context.semantic.warning),
+                  ),
+                  onPressed: state.isRegenerating
+                      ? null
+                      : () => _regenerate(context),
+                  child: Text(S().regenerateInviteTitle),
                 ),
               ],
             );

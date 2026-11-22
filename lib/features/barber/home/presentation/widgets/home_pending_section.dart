@@ -1,3 +1,4 @@
+import 'home_booking_rows_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/routes/route_paths.dart';
@@ -9,11 +10,13 @@ import '../../../bookings/presentation/widgets/booking_row.dart';
 
 class HomePendingSection extends StatelessWidget {
   final List<Booking> pending;
+  final bool isLoading;
   final VoidCallback onSeeAll;
 
   const HomePendingSection({
     super.key,
     required this.pending,
+    required this.isLoading,
     required this.onSeeAll,
   });
 
@@ -24,10 +27,12 @@ class HomePendingSection extends StatelessWidget {
       children: [
         SectionTitle(
           title: S().homeNeedsAttentionTitle,
-          actionLabel: pending.isEmpty ? null : S().allOrders,
-          onAction: pending.isEmpty ? null : onSeeAll,
+          actionLabel: isLoading || pending.isEmpty ? null : S().allOrders,
+          onAction: isLoading || pending.isEmpty ? null : onSeeAll,
         ),
-        if (pending.isEmpty)
+        if (isLoading)
+          const HomeBookingRowsShimmer()
+        else if (pending.isEmpty)
           AppEmptyState(
             icon: Icons.check_circle_outline_rounded,
             title: S().homeAllClear,

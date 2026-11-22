@@ -18,8 +18,14 @@ import '../../../features/customer/favorites/presentation/manager/invite_preview
 import '../../../features/customer/notifications/presentation/manager/customer_notifications_cubit.dart';
 import '../../../features/customer/wallet/presentation/manager/customer_wallet_cubit.dart';
 import '../../../features/customer/wallet/presentation/manager/customer_wallet_requests_cubit.dart';
+import '../../../features/customer/loyalty/presentation/manager/loyalty_cards_cubit.dart';
+import '../../../features/customer/loyalty/presentation/manager/shop_loyalty_cubit.dart';
 import '../../session/session_scope.dart';
 
+LoyaltyCardsCubit get customerLoyaltyCardsCubit =>
+    SessionScope.cubit<LoyaltyCardsCubit>();
+ShopLoyaltyCubit get bookingLoyaltyCubit =>
+    SessionScope.cubit<ShopLoyaltyCubit>();
 BookingFlowCubit get bookingFlowCubit => SessionScope.cubit<BookingFlowCubit>();
 CustomerAuthCubit get customerAuthCubit =>
     SessionScope.cubit<CustomerAuthCubit>();

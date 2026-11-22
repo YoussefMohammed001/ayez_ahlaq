@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../hours/domain/entities/working_day.dart';
+import '../../../hours/domain/entities/working_week.dart';
 import '../../domain/use_cases/get_home_service_hours_use_case.dart';
 import '../../domain/use_cases/update_home_service_hours_use_case.dart';
 import 'home_service_hours_state.dart';
@@ -24,7 +25,11 @@ class HomeServiceHoursCubit extends Cubit<HomeServiceHoursState> {
         ),
       ),
       (days) => emit(
-        state.copyWith(status: HomeServiceHoursStatus.success, days: days),
+        state.copyWith(
+          status: HomeServiceHoursStatus.success,
+          days: days,
+          savedDays: days,
+        ),
       ),
     );
   }
@@ -38,6 +43,10 @@ class HomeServiceHoursCubit extends Cubit<HomeServiceHoursState> {
         ],
       ),
     );
+  }
+
+  void applyToAllDays(String openTime, String closeTime) {
+    emit(state.copyWith(days: state.days.withSameHours(openTime, closeTime)));
   }
 
   Future<bool> saveHours() async {
@@ -58,6 +67,7 @@ class HomeServiceHoursCubit extends Cubit<HomeServiceHoursState> {
             isSubmitting: false,
             status: HomeServiceHoursStatus.success,
             days: days,
+            savedDays: days,
           ),
         );
         return true;

@@ -4,6 +4,7 @@ import '../../../../../core/widgets/app_empty_state.dart';
 import '../../../../../core/widgets/section_title.dart';
 import '../../../../../generated/l10n.dart';
 import '../../domain/entities/shop_detail.dart';
+import '../../../loyalty/presentation/widgets/shop_loyalty_section.dart';
 import 'shop_barbers_list.dart';
 import 'shop_detail_header_card.dart';
 import 'shop_payment_methods_row.dart';
@@ -41,6 +42,11 @@ class ShopDetailBody extends StatelessWidget {
         ),
         if (detail.shop.location != null)
           ShopViewOnMapButton(onPressed: onViewOnMap),
+        if (detail.shop.loyaltyEnabled)
+          ShopLoyaltySection(
+            shopId: detail.shop.id,
+            visitsRequired: detail.shop.loyaltyVisitsRequired ?? 0,
+          ),
         if (detail.paymentMethods.isNotEmpty) ...[
           SectionTitle(title: S().paymentMethodsSectionTitle),
           ShopPaymentMethodsRow(paymentMethods: detail.paymentMethods),

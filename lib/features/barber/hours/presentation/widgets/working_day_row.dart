@@ -42,7 +42,10 @@ class WorkingDayRow extends StatelessWidget {
                   ),
                 ),
               ),
-              ToggleSwitch(value: day.isOpen, onTap: () => onToggle(!day.isOpen)),
+              ToggleSwitch(
+                value: day.isOpen,
+                onTap: () => onToggle(!day.isOpen),
+              ),
             ],
           ),
           if (day.isOpen) ...[
