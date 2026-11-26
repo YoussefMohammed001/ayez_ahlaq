@@ -1761,5 +1761,13 @@
   "subScheduleWholeWeek": "Weekly schedule",
   "ownerAttendanceLocked": "Attendance is not enabled in your plan. Tap here and pick a plan that includes it.",
   "teamPinEnterTitle": "Enter the PIN to open the team section",
-  "teamPinSetupTitle": "Create a PIN to protect the team and salaries (the same PIN as the money section)"
+  "teamPinSetupTitle": "Create a PIN to protect the team and salaries (the same PIN as the money section)",
+  "productSavedTitle": "Added successfully",
+  "productSavedFallback": "The product was added successfully",
+  "addAnotherProduct": "Add another product",
+  "backToProducts": "Back to products",
+  "confirmAddProductTitle": "Confirm adding the product",
+  "confirmAddProductMessage": "Review the product details before adding it",
+  "notSpecified": "Not specified",
+  "imagesCount": "{count} images"
 }

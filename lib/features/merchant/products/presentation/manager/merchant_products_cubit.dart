@@ -55,24 +55,26 @@ class MerchantProductsCubit extends Cubit<MerchantProductsState> {
     );
   }
 
-  Future<bool> createProduct(ProductFormRequest request) async {
+  Future<String?> createProduct(ProductFormRequest request) async {
     emit(state.copyWith(isSubmitting: true));
 
     final result = await _createProduct(request);
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
-        return false;
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
+        return null;
       },
-      (product) {
+      (created) {
         emit(
           state.copyWith(
             isSubmitting: false,
-            products: [product, ...state.products],
+            products: [created.$1, ...state.products],
           ),
         );
-        return true;
+        return created.$2;
       },
     );
   }
@@ -84,7 +86,9 @@ class MerchantProductsCubit extends Cubit<MerchantProductsState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (product) {

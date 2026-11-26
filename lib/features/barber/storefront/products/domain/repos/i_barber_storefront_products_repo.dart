@@ -6,7 +6,7 @@ import '../entities/storefront_product.dart';
 abstract class IBarberStorefrontProductsRepo {
   Future<Either<Failure, List<StorefrontProduct>>> getProducts();
 
-  Future<Either<Failure, StorefrontProduct>> createProduct(
+  Future<Either<Failure, (StorefrontProduct, String)>> createProduct(
     StorefrontProductFormRequest request,
   );
 

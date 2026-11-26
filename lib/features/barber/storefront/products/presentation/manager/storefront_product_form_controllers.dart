@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../../../../../../shared/product_form/product_confirm_details.dart';
 import '../../data/requests/storefront_product_form_request.dart';
 import '../../domain/entities/storefront_product.dart';
 
@@ -23,7 +24,9 @@ class StorefrontProductFormControllers {
       description = TextEditingController(text: product?.description),
       categoryId = product?.categoryId;
 
-  StorefrontProductFormRequest buildRequest({required List<String> imagePaths}) {
+  StorefrontProductFormRequest buildRequest({
+    required List<String> imagePaths,
+  }) {
     return StorefrontProductFormRequest(
       name: name.text.trim(),
       brand: brand.text.trim(),
@@ -34,6 +37,32 @@ class StorefrontProductFormControllers {
       minOrderQty: int.parse(minOrder.text),
       imagePaths: imagePaths,
     );
+  }
+
+  ProductConfirmDetails confirmDetails({
+    required String? categoryName,
+    required int imageCount,
+  }) {
+    return ProductConfirmDetails(
+      name: name.text.trim(),
+      brand: brand.text.trim(),
+      categoryName: categoryName,
+      price: int.parse(price.text),
+      stock: int.parse(stock.text),
+      minOrderQty: int.parse(minOrder.text),
+      description: description.text.trim(),
+      imageCount: imageCount,
+    );
+  }
+
+  void reset() {
+    name.clear();
+    brand.clear();
+    price.clear();
+    stock.text = '50';
+    minOrder.text = '1';
+    description.clear();
+    categoryId = null;
   }
 
   void dispose() {

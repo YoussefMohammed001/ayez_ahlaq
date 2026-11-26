@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../../../../../shared/product_form/product_confirm_details.dart';
 import '../../data/requests/product_form_request.dart';
 import '../../domain/entities/merchant_product.dart';
 
@@ -16,7 +17,9 @@ class ProductFormControllers {
     : name = TextEditingController(text: product?.name),
       brand = TextEditingController(text: product?.brand),
       price = TextEditingController(text: product?.price.toString()),
-      stock = TextEditingController(text: product?.totalStock.toString() ?? '50'),
+      stock = TextEditingController(
+        text: product?.totalStock.toString() ?? '50',
+      ),
       minOrder = TextEditingController(
         text: product?.minOrderQty.toString() ?? '6',
       ),
@@ -38,6 +41,32 @@ class ProductFormControllers {
       imagePaths: imagePaths,
       keepImageIds: keepImageIds,
     );
+  }
+
+  ProductConfirmDetails confirmDetails({
+    required String? categoryName,
+    required int imageCount,
+  }) {
+    return ProductConfirmDetails(
+      name: name.text.trim(),
+      brand: brand.text.trim(),
+      categoryName: categoryName,
+      price: int.parse(price.text),
+      stock: int.parse(stock.text),
+      minOrderQty: int.parse(minOrder.text),
+      description: description.text.trim(),
+      imageCount: imageCount,
+    );
+  }
+
+  void reset() {
+    name.clear();
+    brand.clear();
+    price.clear();
+    stock.text = '50';
+    minOrder.text = '6';
+    description.clear();
+    categoryId = null;
   }
 
   void dispose() {

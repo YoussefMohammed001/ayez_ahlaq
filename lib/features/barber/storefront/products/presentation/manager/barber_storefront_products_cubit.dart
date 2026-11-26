@@ -58,7 +58,7 @@ class BarberStorefrontProductsCubit
     );
   }
 
-  Future<bool> createProduct(StorefrontProductFormRequest request) async {
+  Future<String?> createProduct(StorefrontProductFormRequest request) async {
     emit(state.copyWith(isSubmitting: true));
 
     final result = await _createProduct(request);
@@ -68,16 +68,16 @@ class BarberStorefrontProductsCubit
         emit(
           state.copyWith(isSubmitting: false, errorMessage: failure.message),
         );
-        return false;
+        return null;
       },
-      (product) {
+      (created) {
         emit(
           state.copyWith(
             isSubmitting: false,
-            products: [product, ...state.products],
+            products: [created.$1, ...state.products],
           ),
         );
-        return true;
+        return created.$2;
       },
     );
   }

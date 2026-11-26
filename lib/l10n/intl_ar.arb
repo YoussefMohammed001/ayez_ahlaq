@@ -1761,5 +1761,13 @@
   "subScheduleWholeWeek": "جدول الأسبوع",
   "ownerAttendanceLocked": "الحضور والانصراف غير مفعّل في باقتك. اضغط هنا واختر باقة فيها الحضور والانصراف.",
   "teamPinEnterTitle": "أدخل الرقم السري لفتح قسم الفريق",
-  "teamPinSetupTitle": "أنشئ رقمًا سريًا لحماية بيانات الفريق والمرتبات (نفس رقم قسم الأموال)"
+  "teamPinSetupTitle": "أنشئ رقمًا سريًا لحماية بيانات الفريق والمرتبات (نفس رقم قسم الأموال)",
+  "productSavedTitle": "تمت الإضافة بنجاح",
+  "productSavedFallback": "تم إضافة المنتج بنجاح",
+  "addAnotherProduct": "إضافة منتج آخر",
+  "backToProducts": "العودة للمنتجات",
+  "confirmAddProductTitle": "تأكيد إضافة المنتج",
+  "confirmAddProductMessage": "راجع بيانات المنتج قبل إضافته",
+  "notSpecified": "غير محدد",
+  "imagesCount": "{count} صور"
 }

@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
-import '../../../../../core/network/constants/endpoints.dart';
 import '../../../../../core/widgets/app_top_bar.dart';
-import '../../../../../core/widgets/authorized_network_image.dart';
 import '../../../../../core/widgets/primary_cta_button.dart';
+import '../../data/requests/product_form_request.dart';
+import '../../../../../shared/product_form/product_form_note.dart';
+import '../../../../../shared/product_form/product_form_state_mixin.dart';
 import '../../domain/entities/merchant_product.dart';
+import '../../../categories/presentation/manager/merchant_categories_cubit.dart';
 import '../manager/merchant_products_cubit.dart';
 import '../manager/merchant_products_state.dart';
 import '../manager/product_form_controllers.dart';
+import '../manager/product_image_cache.dart';
 import '../widgets/product_form_fields.dart';
 import '../../../../../generated/l10n.dart';
-import '../../../../../core/extensions/ext_theme.dart';
 
 class ProductFormScreen extends StatefulWidget {
   final MerchantProduct? product;
@@ -24,10 +25,9 @@ class ProductFormScreen extends StatefulWidget {
   State<ProductFormScreen> createState() => _ProductFormScreenState();
 }
 
-class _ProductFormScreenState extends State<ProductFormScreen> {
-  final _formKey = GlobalKey<FormState>();
+class _ProductFormScreenState extends State<ProductFormScreen>
+    with ProductFormStateMixin {
   late final _controllers = ProductFormControllers(widget.product);
-  List<XFile> _images = [];
 
   bool get _isEditing => widget.product != null;
 
@@ -37,43 +37,65 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     super.dispose();
   }
 
-  List<int> _currentImageIds(MerchantProductsState state) {
-    if (!_isEditing) return const [];
-
-    for (final product in state.products) {
-      if (product.id == widget.product!.id) return product.imageIds;
-    }
-
-    return widget.product!.imageIds;
-  }
-
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!formKey.currentState!.validate()) return;
 
     final cubit = context.read<MerchantProductsCubit>();
     final request = _controllers.buildRequest(
-      imagePaths: _images.map((e) => e.path).toList(),
-      keepImageIds: _isEditing ? _currentImageIds(cubit.state) : null,
+      imagePaths: images.map((e) => e.path).toList(),
+      keepImageIds: _isEditing
+          ? ProductImageCache.currentIds(cubit.state, widget.product)
+          : null,
     );
 
-    final saved = _isEditing
-        ? await cubit.updateProduct(widget.product!.id, request)
-        : await cubit.createProduct(request);
+    await (_isEditing ? _update(cubit, request) : _create(cubit, request));
+  }
 
-    if (saved && _isEditing && _images.isNotEmpty) {
-      for (final imageId in _currentImageIds(cubit.state)) {
-        await AuthorizedNetworkImage.evict(
-          EndPoints.merchantProductImageById(widget.product!.id, imageId),
-        );
-      }
-      await AuthorizedNetworkImage.evict(
-        EndPoints.merchantProductImage(widget.product!.id),
-      );
+  Future<void> _update(
+    MerchantProductsCubit cubit,
+    ProductFormRequest request,
+  ) async {
+    final saved = await cubit.updateProduct(widget.product!.id, request);
+
+    if (saved && images.isNotEmpty) {
+      await ProductImageCache.evict(widget.product!, cubit.state);
     }
 
     if (!mounted) return;
 
-    if (saved) context.pop();
+    if (saved) {
+      context.pop();
+      return;
+    }
+
+    reportFailure(cubit.state.errorMessage);
+  }
+
+  Future<void> _create(
+    MerchantProductsCubit cubit,
+    ProductFormRequest request,
+  ) async {
+    final categories = context.read<MerchantCategoriesCubit>().state;
+    final details = _controllers.confirmDetails(
+      categoryName: categories.nameOf(_controllers.categoryId),
+      imageCount: images.length,
+    );
+    if (!await confirmCreate(details)) return;
+
+    final message = await cubit.createProduct(request);
+
+    if (!mounted) return;
+
+    if (message == null) {
+      reportFailure(cubit.state.errorMessage);
+      return;
+    }
+
+    await finishCreate(
+      message,
+      onReset: _controllers.reset,
+      onBack: () => cubit.loadProducts(),
+    );
   }
 
   @override
@@ -83,27 +105,24 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
         title: _isEditing ? S().editProduct : S().addWholesaleProduct,
       ),
       body: Form(
-        key: _formKey,
+        key: formKey,
         child: ListView(
+          controller: scrollController,
           padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
           children: [
-            Text(
-              S().productFormNote,
-              style: TextStyle(
-                fontSize: 12.5.sp,
-                color: context.colorScheme.onSurfaceVariant,
-                height: 1.8,
-              ),
-            ),
+            ProductFormNote(S().productFormNote),
             BlocBuilder<MerchantProductsCubit, MerchantProductsState>(
               builder: (context, state) => ProductFormFields(
                 controllers: _controllers,
-                images: _images,
-                onImagesChanged: (images) => setState(() => _images = images),
+                images: images,
+                onImagesChanged: (picked) => setState(() => images = picked),
                 onCategoryChanged: (value) =>
                     setState(() => _controllers.categoryId = value),
                 productId: widget.product?.id,
-                existingImageIds: _currentImageIds(state),
+                existingImageIds: ProductImageCache.currentIds(
+                  state,
+                  widget.product,
+                ),
                 onDeleteImage: _isEditing
                     ? (imageId) => context
                           .read<MerchantProductsCubit>()

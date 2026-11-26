@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
-import '../../../../../../core/helpers/alerts.dart';
 import '../../../../../../core/network/constants/endpoints.dart';
 import '../../../../../../core/widgets/app_top_bar.dart';
 import '../../../../../../core/widgets/authorized_network_image.dart';
 import '../../../../../../core/widgets/primary_cta_button.dart';
-import '../../../../../../core/extensions/ext_theme.dart';
 import '../../../../../../generated/l10n.dart';
+import '../../../../../../shared/product_form/product_form_note.dart';
+import '../../../../../../shared/product_form/product_form_state_mixin.dart';
+import '../../data/requests/storefront_product_form_request.dart';
 import '../../domain/entities/storefront_product.dart';
+import '../../../categories/presentation/manager/barber_storefront_categories_cubit.dart';
 import '../manager/barber_storefront_products_cubit.dart';
 import '../manager/barber_storefront_products_state.dart';
 import '../manager/storefront_product_form_controllers.dart';
@@ -27,10 +28,9 @@ class StorefrontProductFormScreen extends StatefulWidget {
 }
 
 class _StorefrontProductFormScreenState
-    extends State<StorefrontProductFormScreen> {
-  final _formKey = GlobalKey<FormState>();
+    extends State<StorefrontProductFormScreen>
+    with ProductFormStateMixin {
   late final _controllers = StorefrontProductFormControllers(widget.product);
-  List<XFile> _images = [];
 
   bool get _isEditing => widget.product != null;
 
@@ -41,18 +41,27 @@ class _StorefrontProductFormScreenState
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!formKey.currentState!.validate()) return;
 
     final cubit = context.read<BarberStorefrontProductsCubit>();
     final request = _controllers.buildRequest(
-      imagePaths: _images.map((e) => e.path).toList(),
+      imagePaths: images.map((e) => e.path).toList(),
     );
 
-    final saved = _isEditing
-        ? await cubit.updateProduct(widget.product!.id, request)
-        : await cubit.createProduct(request);
+    if (_isEditing) {
+      await _update(cubit, request);
+    } else {
+      await _create(cubit, request);
+    }
+  }
 
-    if (saved && _isEditing && _images.isNotEmpty) {
+  Future<void> _update(
+    BarberStorefrontProductsCubit cubit,
+    StorefrontProductFormRequest request,
+  ) async {
+    final saved = await cubit.updateProduct(widget.product!.id, request);
+
+    if (saved && images.isNotEmpty) {
       await AuthorizedNetworkImage.evict(
         EndPoints.barberStorefrontProductImage(widget.product!.id),
       );
@@ -65,8 +74,34 @@ class _StorefrontProductFormScreenState
       return;
     }
 
-    final message = cubit.state.errorMessage;
-    if (message != null) showError(message);
+    reportFailure(cubit.state.errorMessage);
+  }
+
+  Future<void> _create(
+    BarberStorefrontProductsCubit cubit,
+    StorefrontProductFormRequest request,
+  ) async {
+    final categories = context.read<BarberStorefrontCategoriesCubit>().state;
+    final details = _controllers.confirmDetails(
+      categoryName: categories.nameOf(_controllers.categoryId),
+      imageCount: images.length,
+    );
+    if (!await confirmCreate(details)) return;
+
+    final message = await cubit.createProduct(request);
+
+    if (!mounted) return;
+
+    if (message == null) {
+      reportFailure(cubit.state.errorMessage);
+      return;
+    }
+
+    await finishCreate(
+      message,
+      onReset: _controllers.reset,
+      onBack: () => cubit.loadProducts(force: true),
+    );
   }
 
   @override
@@ -76,27 +111,24 @@ class _StorefrontProductFormScreenState
         title: _isEditing ? S().editProduct : S().addStorefrontProduct,
       ),
       body: Form(
-        key: _formKey,
+        key: formKey,
         child: ListView(
+          controller: scrollController,
           padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
           children: [
-            Text(
-              S().storefrontProductFormNote,
-              style: TextStyle(
-                fontSize: 12.5.sp,
-                color: context.colorScheme.onSurfaceVariant,
-                height: 1.8,
-              ),
-            ),
+            ProductFormNote(S().storefrontProductFormNote),
             StorefrontProductFormFields(
               controllers: _controllers,
-              images: _images,
-              onImagesChanged: (images) => setState(() => _images = images),
+              images: images,
+              onImagesChanged: (picked) => setState(() => images = picked),
               onCategoryChanged: (value) =>
                   setState(() => _controllers.categoryId = value),
             ),
             SizedBox(height: 20.h),
-            BlocBuilder<BarberStorefrontProductsCubit, BarberStorefrontProductsState>(
+            BlocBuilder<
+              BarberStorefrontProductsCubit,
+              BarberStorefrontProductsState
+            >(
               builder: (context, state) => PrimaryCtaButton(
                 label: _isEditing ? S().saveChanges : S().publishProduct,
                 isLoading: state.isSubmitting,

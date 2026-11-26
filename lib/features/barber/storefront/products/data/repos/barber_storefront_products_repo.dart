@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../../../../../../core/error/failure.dart';
 import '../../../../../../core/network/response_guard.dart';
+import '../../../../../../generated/l10n.dart';
 import '../../domain/entities/storefront_product.dart';
 import '../../domain/repos/i_barber_storefront_products_repo.dart';
 import '../apis/barber_storefront_products_api.dart';
@@ -19,11 +20,14 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
   }
 
   @override
-  Future<Either<Failure, StorefrontProduct>> createProduct(
+  Future<Either<Failure, (StorefrontProduct, String)>> createProduct(
     StorefrontProductFormRequest request,
   ) async {
     final result = await _api.createProduct(request);
-    return result.flatMap(_mapOne);
+    return result.flatMap(
+      (response) =>
+          _mapOne(response).map((product) => (product, _message(response))),
+    );
   }
 
   @override
@@ -57,6 +61,13 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
           (e) => StorefrontProductModel.fromJson(e as Map<String, dynamic>),
         )
         .toList();
+  }
+
+  String _message(dynamic response) {
+    final message = response['message'] as String?;
+    return message == null || message.isEmpty
+        ? S().productSavedFallback
+        : message;
   }
 
   Either<Failure, StorefrontProduct> _mapOne(dynamic response) {

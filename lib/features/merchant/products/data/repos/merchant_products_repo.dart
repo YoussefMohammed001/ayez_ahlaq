@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import '../../../../../core/error/failure.dart';
+import '../../../../../generated/l10n.dart';
 import '../../domain/entities/merchant_product.dart';
 import '../../domain/repos/i_merchant_products_repo.dart';
 import '../apis/merchant_products_api.dart';
@@ -24,11 +25,11 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
   }
 
   @override
-  Future<Either<Failure, MerchantProduct>> createProduct(
+  Future<Either<Failure, (MerchantProduct, String)>> createProduct(
     ProductFormRequest request,
   ) async {
     final result = await _api.createProduct(request);
-    return result.map(_mapOne);
+    return result.map((response) => (_mapOne(response), _message(response)));
   }
 
   @override
@@ -64,8 +65,17 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
   List<MerchantProduct> _mapList(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map<MerchantProduct>((e) => MerchantProductModel.fromJson(e as Map<String, dynamic>))
+        .map<MerchantProduct>(
+          (e) => MerchantProductModel.fromJson(e as Map<String, dynamic>),
+        )
         .toList();
+  }
+
+  String _message(dynamic response) {
+    final message = response['message'] as String?;
+    return message == null || message.isEmpty
+        ? S().productSavedFallback
+        : message;
   }
 
   MerchantProduct _mapOne(dynamic response) {

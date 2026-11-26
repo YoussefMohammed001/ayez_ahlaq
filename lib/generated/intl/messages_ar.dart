@@ -132,146 +132,148 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m48(open, close) =>
       "يفتح ${open} ويغلق ${close} (اليوم التالي)";
 
-  static String m49(barber) => "تمت إضافة ${barber} إلى مفضلتك";
+  static String m49(count) => "${count} صور";
 
-  static String m50(count) =>
+  static String m50(barber) => "تمت إضافة ${barber} إلى مفضلتك";
+
+  static String m51(count) =>
       "${Intl.plural(count, zero: 'لم يضفك أحد بالكود بعد', one: 'عميل واحد أضافك بالكود', two: 'عميلين أضافوك بالكود', few: '${count} عملاء أضافوك بالكود', many: '${count} عميل أضافوك بالكود', other: '${count} عميل أضافوك بالكود')}";
 
-  static String m51(app, code) =>
+  static String m52(app, code) =>
       "أضفني إلى مفضلتك في ${app}! افتح المفضلة واكتب كود الدعوة: ${code}";
 
-  static String m52(service) => "حلاقة مجانية: ${service}";
+  static String m53(service) => "حلاقة مجانية: ${service}";
 
-  static String m53(done, total) => "${done} من ${total} للحلاقة المجانية";
+  static String m54(done, total) => "${done} من ${total} للحلاقة المجانية";
 
-  static String m54(barber) => "الحلاق: ${barber}";
+  static String m55(barber) => "الحلاق: ${barber}";
 
-  static String m55(done, total) => "${done} من ${total} حلاقات";
+  static String m56(done, total) => "${done} من ${total} حلاقات";
 
-  static String m56(count) =>
+  static String m57(count) =>
       "${Intl.plural(count, one: 'باقي حلاقة واحدة لتحصل على حلاقة مجانية', two: 'باقي حلاقتين لتحصل على حلاقة مجانية', few: 'باقي ${count} حلاقات لتحصل على حلاقة مجانية', many: 'باقي ${count} حلاقة لتحصل على حلاقة مجانية', other: 'باقي ${count} حلاقة لتحصل على حلاقة مجانية')}";
 
-  static String m57(service) => "مجانية لخدمة: ${service} فقط";
+  static String m58(service) => "مجانية لخدمة: ${service} فقط";
 
-  static String m58(count) => "حلاقات مجانية استخدمتها: ${count}";
+  static String m59(count) => "حلاقات مجانية استخدمتها: ${count}";
 
-  static String m59(barber, done, total) => "${barber}: ${done} من ${total}";
+  static String m60(barber, done, total) => "${barber}: ${done} من ${total}";
 
-  static String m60(barber, service) =>
+  static String m61(barber, service) =>
       "حلاقتك المجانية عند ${barber} خاصة بخدمة ${service} فقط";
 
-  static String m61(barbers) => "حلاقة مجانية عند ${barbers}";
-
-  static String m62(count) =>
-      "${Intl.plural(count, one: 'كل حلاقة = حلاقة مجانية', two: 'كل حلاقتين = حلاقة مجانية', few: 'كل ${count} حلاقات = حلاقة مجانية', many: 'كل ${count} حلاقة = حلاقة مجانية', other: 'كل ${count} حلاقة = حلاقة مجانية')}";
+  static String m62(barbers) => "حلاقة مجانية عند ${barbers}";
 
   static String m63(count) =>
+      "${Intl.plural(count, one: 'كل حلاقة = حلاقة مجانية', two: 'كل حلاقتين = حلاقة مجانية', few: 'كل ${count} حلاقات = حلاقة مجانية', many: 'كل ${count} حلاقة = حلاقة مجانية', other: 'كل ${count} حلاقة = حلاقة مجانية')}";
+
+  static String m64(count) =>
       "${Intl.plural(count, one: 'كل حلاقة عند نفس الحلاق، الحلاقة التالية مجانية', two: 'كل حلاقتين عند نفس الحلاق، الحلاقة التالية مجانية', few: 'كل ${count} حلاقات عند نفس الحلاق، الحلاقة التالية مجانية', many: 'كل ${count} حلاقة عند نفس الحلاق، الحلاقة التالية مجانية', other: 'كل ${count} حلاقة عند نفس الحلاق، الحلاقة التالية مجانية')}";
 
-  static String m64(service, barber) => "${service} عند ${barber} بدون مقابل";
+  static String m65(service, barber) => "${service} عند ${barber} بدون مقابل";
 
-  static String m65(count) =>
+  static String m66(count) =>
       "${Intl.plural(count, one: 'ينقصك مستند واحد مطلوب', two: 'ينقصك مستندين مطلوبين', few: 'ينقصك ${count} مستندات مطلوبة', many: 'ينقصك ${count} مستند مطلوب', other: 'ينقصك ${count} مستند مطلوب')}";
 
-  static String m66(status) => "تغيير الحالة إلى \"${status}\"";
+  static String m67(status) => "تغيير الحالة إلى \"${status}\"";
 
-  static String m67(count, limit) => "فئاتي (${count}/${limit})";
+  static String m68(count, limit) => "فئاتي (${count}/${limit})";
 
-  static String m68(percent, price) =>
+  static String m69(percent, price) =>
       "يوجد الآن خصم ${percent}٪ على هذا المنتج، وأصبح سعره ${price}";
 
-  static String m69(count) =>
+  static String m70(count) =>
       "${Intl.plural(count, one: 'لديك طلب جديد واحد على متجرك', two: 'لديك طلبين جديدين على متجرك', few: 'لديك ${count} طلبات جديدة على متجرك', many: 'لديك ${count} طلب جديد على متجرك', other: 'لديك ${count} طلب جديد على متجرك')}";
 
-  static String m70(percent) => "خصم الطلب (${percent}٪)";
+  static String m71(percent) => "خصم الطلب (${percent}٪)";
 
-  static String m71(price) => "تغيّر سعر المنتج، وهو الآن ${price}";
+  static String m72(price) => "تغيّر سعر المنتج، وهو الآن ${price}";
 
-  static String m72(price, stock, min) =>
+  static String m73(price, stock, min) =>
       "${price} ج · مخزون ${stock} · حد أدنى ${min}";
 
-  static String m73(amount) => "منتجات: ${amount} جنيه";
+  static String m74(amount) => "منتجات: ${amount} جنيه";
 
-  static String m74(used, cap) => "${used} من ${cap}";
+  static String m75(used, cap) => "${used} من ${cap}";
 
-  static String m75(rank) => "الترتيب #${rank}";
+  static String m76(rank) => "الترتيب #${rank}";
 
-  static String m76(barberName) => "كيف كانت تجربتك مع ${barberName}؟";
+  static String m77(barberName) => "كيف كانت تجربتك مع ${barberName}؟";
 
-  static String m77(shopName) => "كيف كانت تجربتك مع ${shopName}؟";
+  static String m78(shopName) => "كيف كانت تجربتك مع ${shopName}؟";
 
-  static String m78(name) => "الحلاق المسؤول: ${name}";
+  static String m79(name) => "الحلاق المسؤول: ${name}";
 
-  static String m79(count) =>
+  static String m80(count) =>
       "${Intl.plural(count, one: 'تقييم واحد', two: 'تقييمين', few: '${count} تقييمات', many: '${count} تقييم', other: '${count} تقييم')}";
 
-  static String m80(worked, total) => "${worked} من ${total}";
+  static String m81(worked, total) => "${worked} من ${total}";
 
-  static String m81(hours) => "${hours} ساعة";
+  static String m82(hours) => "${hours} ساعة";
 
-  static String m82(minutes) => "${minutes} دقيقة";
+  static String m83(minutes) => "${minutes} دقيقة";
 
-  static String m83(month, year) => "شهر ${month} / ${year}";
+  static String m84(month, year) => "شهر ${month} / ${year}";
 
-  static String m84(name, count) => "${name} × ${count}";
+  static String m85(name, count) => "${name} × ${count}";
 
-  static String m85(name) => "بواسطة ${name}";
+  static String m86(name) => "بواسطة ${name}";
 
-  static String m86(count) => "المتاح ${count}";
+  static String m87(count) => "المتاح ${count}";
 
-  static String m87(date) =>
+  static String m88(date) =>
       "لديك حجز آخر في يوم ${date}. قد يكون لك أو لأحد أصدقائك. هل تريد إجراء حجز آخر؟";
 
-  static String m88(open, close) => "${open} – ${close}";
+  static String m89(open, close) => "${open} – ${close}";
 
-  static String m89(price, duration) => "${price} جنيه · ${duration} دقيقة";
+  static String m90(price, duration) => "${price} جنيه · ${duration} دقيقة";
 
-  static String m90(done, notDone) =>
+  static String m91(done, notDone) =>
       "سيتم حسم الحجوزات المحددة: تم ${done} · لم يتم ${notDone}. لا يمكن التراجع عن هذا الإجراء بعد التأكيد.";
 
-  static String m91(count) => "تم اختيار ${count}";
+  static String m92(count) => "تم اختيار ${count}";
 
-  static String m92(done, total) => "اكتملت ${done} من ${total} خطوات";
+  static String m93(done, total) => "اكتملت ${done} من ${total} خطوات";
 
-  static String m93(place) => "الأقرب إلى: ${place}";
+  static String m94(place) => "الأقرب إلى: ${place}";
 
-  static String m94(count) =>
+  static String m95(count) =>
       "${Intl.plural(count, one: 'سيظهر العرض لصالون واحد', two: 'سيظهر العرض لصالونين', few: 'سيظهر العرض لـ ${count} صالونات', many: 'سيظهر العرض لـ ${count} صالون', other: 'سيظهر العرض لـ ${count} صالون')}";
 
-  static String m95(minutes) =>
+  static String m96(minutes) =>
       "مدة الخدمة ${minutes} دقيقة، وهذه هي المواعيد المتاحة لها";
 
-  static String m96(amount) =>
+  static String m97(amount) =>
       "سيتم خصم ${amount} من محفظتك، وسيستمر الترويج لمدة 30 يومًا.";
 
-  static String m97(days) => "متبقٍ ${days} يوم";
+  static String m98(days) => "متبقٍ ${days} يوم";
 
-  static String m98(amount) => "رصيد محفظتك ناقص ${amount}، يرجى الشحن أولًا";
+  static String m99(amount) => "رصيد محفظتك ناقص ${amount}، يرجى الشحن أولًا";
 
-  static String m99(count) =>
+  static String m100(count) =>
       "${Intl.plural(count, one: 'قطعة واحدة', two: 'قطعتين', few: '${count} قطع', many: '${count} قطعة', other: '${count} قطعة')}";
 
-  static String m100(name, count) => "${name} · المتبقي ${count}";
+  static String m101(name, count) => "${name} · المتبقي ${count}";
 
-  static String m101(name) => "${name} · نفد";
+  static String m102(name) => "${name} · نفد";
 
-  static String m102(count, total) =>
+  static String m103(count, total) =>
       "${Intl.plural(count, one: 'عملية واحدة · ${total}', two: 'عمليتين · ${total}', few: '${count} عمليات · ${total}', many: '${count} عملية · ${total}', other: '${count} عملية · ${total}')}";
 
-  static String m103(percent) => "خصم ${percent}٪";
+  static String m104(percent) => "خصم ${percent}٪";
 
-  static String m104(count) =>
+  static String m105(count) =>
       "${Intl.plural(count, one: 'لديك حجز واحد انتهى موعده ولم يتم حسمه بعد. حدّد حالته (تم أو لم يحضر) لتبقى حساباتك دقيقة.', two: 'لديك حجزين انتهى موعدهما ولم يتم حسمهما بعد. حدّد حالة كل منهما (تم أو لم يحضر) لتبقى حساباتك دقيقة.', few: 'لديك ${count} حجوزات انتهى موعدها ولم يتم حسمها بعد. حدّد حالة كل حجز (تم أو لم يحضر) لتبقى حساباتك دقيقة.', many: 'لديك ${count} حجز انتهى موعدها ولم يتم حسمها بعد. حدّد حالة كل حجز (تم أو لم يحضر) لتبقى حساباتك دقيقة.', other: 'لديك ${count} حجز انتهى موعدها ولم يتم حسمها بعد. حدّد حالة كل حجز (تم أو لم يحضر) لتبقى حساباتك دقيقة.')}";
 
-  static String m105(merchantName) => "عرض متجر ${merchantName}";
+  static String m106(merchantName) => "عرض متجر ${merchantName}";
 
-  static String m106(shopName) => "عرض صفحة ${shopName}";
+  static String m107(shopName) => "عرض صفحة ${shopName}";
 
-  static String m107(amount) => "المتاح: ${amount} ج";
+  static String m108(amount) => "المتاح: ${amount} ج";
 
-  static String m108(amount) => "رصيدك المتاح الحالي: ${amount} ج";
+  static String m109(amount) => "رصيدك المتاح الحالي: ${amount} ج";
 
-  static String m109(amount) => "المتبقي بعد السحب: ${amount} ج";
+  static String m110(amount) => "المتبقي بعد السحب: ${amount} ج";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -302,6 +304,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "add": MessageLookupByLibrary.simpleMessage("إضافة"),
     "addAction": MessageLookupByLibrary.simpleMessage("+ إضافة"),
     "addAdjustment": MessageLookupByLibrary.simpleMessage("أضف إضافة أو خصمًا"),
+    "addAnotherProduct": MessageLookupByLibrary.simpleMessage("إضافة منتج آخر"),
     "addAtLeastOneAdjustment": MessageLookupByLibrary.simpleMessage(
       "يجب إضافة بند واحد على الأقل، إضافة أو خصم",
     ),
@@ -670,6 +673,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avgTicketLabel": MessageLookupByLibrary.simpleMessage("متوسط الفاتورة"),
     "back": MessageLookupByLibrary.simpleMessage("رجوع"),
     "backOnline": MessageLookupByLibrary.simpleMessage("عاد الاتصال بالإنترنت"),
+    "backToProducts": MessageLookupByLibrary.simpleMessage("العودة للمنتجات"),
     "barber": MessageLookupByLibrary.simpleMessage("حلاق"),
     "barberAvailableNow": MessageLookupByLibrary.simpleMessage("متاح الآن"),
     "barberBusyNow": MessageLookupByLibrary.simpleMessage("مشغول"),
@@ -949,6 +953,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إيقاف العمولة",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "confirmAddProductMessage": MessageLookupByLibrary.simpleMessage(
+      "راجع بيانات المنتج قبل إضافته",
+    ),
+    "confirmAddProductTitle": MessageLookupByLibrary.simpleMessage(
+      "تأكيد إضافة المنتج",
+    ),
     "confirmBillMessage": MessageLookupByLibrary.simpleMessage(
       "راجع بيانات الفاتورة الجديدة قبل الحفظ",
     ),
@@ -1676,6 +1686,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "identityLockedTitle": MessageLookupByLibrary.simpleMessage(
       "بياناتك موثّقة",
     ),
+    "imagesCount": m49,
     "inStock": MessageLookupByLibrary.simpleMessage("متوفر"),
     "inactiveProducts": MessageLookupByLibrary.simpleMessage("منتجات موقوفة"),
     "instagram_error": MessageLookupByLibrary.simpleMessage(
@@ -1690,7 +1701,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "inviteAddedBody": MessageLookupByLibrary.simpleMessage(
       "ستجده دائمًا في صفحة المفضلة.",
     ),
-    "inviteAddedTitle": m49,
+    "inviteAddedTitle": m50,
     "inviteCodeBody": MessageLookupByLibrary.simpleMessage(
       "اكتب الكود أو الصقه، وسيُضاف الحلاق إلى مفضلتك فورًا لتحجز عنده بسهولة.",
     ),
@@ -1709,14 +1720,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "inviteCodeTooShort": MessageLookupByLibrary.simpleMessage(
       "الكود غير مكتمل",
     ),
-    "inviteCustomersCount": m50,
+    "inviteCustomersCount": m51,
     "inviteNote": MessageLookupByLibrary.simpleMessage(
       "شارك الكود مع عملائك. أي عميل يكتبه في صفحة المفضلة يُضاف إلى مفضلته فورًا.",
     ),
     "inviteRegenerated": MessageLookupByLibrary.simpleMessage(
       "تم إنشاء كود جديد",
     ),
-    "inviteShareMessage": m51,
+    "inviteShareMessage": m52,
     "inviteStepDone": MessageLookupByLibrary.simpleMessage(
       "تظهر عنده في المفضلة فورًا ويقدر يحجز بسهولة",
     ),
@@ -1789,25 +1800,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "loyaltyBarberFree": MessageLookupByLibrary.simpleMessage(
       "حلاقتك معه مجانية",
     ),
-    "loyaltyBarberFreeFor": m52,
-    "loyaltyBarberProgress": m53,
+    "loyaltyBarberFreeFor": m53,
+    "loyaltyBarberProgress": m54,
     "loyaltyBarberReserved": MessageLookupByLibrary.simpleMessage(
       "حجزك المجاني معه قيد التنفيذ",
     ),
-    "loyaltyCardBarberLine": m54,
+    "loyaltyCardBarberLine": m55,
     "loyaltyCardEnded": MessageLookupByLibrary.simpleMessage(
       "انتهى برنامج الولاء",
     ),
-    "loyaltyCardProgress": m55,
-    "loyaltyCardRemaining": m56,
-    "loyaltyCardRewardForService": m57,
+    "loyaltyCardProgress": m56,
+    "loyaltyCardRemaining": m57,
+    "loyaltyCardRewardForService": m58,
     "loyaltyCardRewardReady": MessageLookupByLibrary.simpleMessage(
       "حلاقتك القادمة مجانية",
     ),
     "loyaltyCardRewardReserved": MessageLookupByLibrary.simpleMessage(
       "حجزك المجاني قيد الانتظار",
     ),
-    "loyaltyCardRewardsUsed": m58,
+    "loyaltyCardRewardsUsed": m59,
     "loyaltyCardsEmptyHint": MessageLookupByLibrary.simpleMessage(
       "احجز عند حلاق في صالون فيه برنامج ولاء وستظهر بطاقتك هنا",
     ),
@@ -1822,15 +1833,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "loyaltyProgramTitle": MessageLookupByLibrary.simpleMessage(
       "برنامج الولاء",
     ),
-    "loyaltyProgressRowLabel": m59,
-    "loyaltyRewardOtherService": m60,
-    "loyaltyServiceFreeWith": m61,
-    "loyaltyShopBadge": m62,
-    "loyaltyShopRule": m63,
+    "loyaltyProgressRowLabel": m60,
+    "loyaltyRewardOtherService": m61,
+    "loyaltyServiceFreeWith": m62,
+    "loyaltyShopBadge": m63,
+    "loyaltyShopRule": m64,
     "loyaltyUseRewardOff": MessageLookupByLibrary.simpleMessage(
       "هتفضل محفوظة لحجز تاني",
     ),
-    "loyaltyUseRewardOn": m64,
+    "loyaltyUseRewardOn": m65,
     "loyaltyUseRewardTitle": MessageLookupByLibrary.simpleMessage(
       "استخدم حلاقتك المجانية",
     ),
@@ -1939,7 +1950,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ارفع المستندات المطلوبة لكي نفعّل حسابك.",
     ),
     "missingDocsTitle": MessageLookupByLibrary.simpleMessage("مستندات ناقصة"),
-    "missingDocumentsHomeCount": m65,
+    "missingDocumentsHomeCount": m66,
     "moneyAmountHint": MessageLookupByLibrary.simpleMessage("أدخل المبلغ"),
     "moneyAmountLabel": MessageLookupByLibrary.simpleMessage("المبلغ"),
     "moneyDayOfMonthLabel": MessageLookupByLibrary.simpleMessage("يوم الشهر"),
@@ -2033,9 +2044,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "moveMapToChooseLocation": MessageLookupByLibrary.simpleMessage(
       "حرّك الخريطة لاختيار المكان",
     ),
-    "moveStatusTo": m66,
+    "moveStatusTo": m67,
     "myCategories": MessageLookupByLibrary.simpleMessage("فئات منتجاتي"),
-    "myCategoriesCount": m67,
+    "myCategoriesCount": m68,
     "myCustomers": MessageLookupByLibrary.simpleMessage("عملائي"),
     "myCustomersSubtitle": MessageLookupByLibrary.simpleMessage(
       "الحلاقون والصالونات الذين طلبوا من متجرك",
@@ -2083,13 +2094,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "مثلاً: عروض النخبة",
     ),
     "newDiscount": MessageLookupByLibrary.simpleMessage("عرض جديد"),
-    "newDiscountSinceOrderLabel": m68,
+    "newDiscountSinceOrderLabel": m69,
     "newMoneyPinLabel": MessageLookupByLibrary.simpleMessage(
       "الرقم السري الجديد",
     ),
     "newPassword": MessageLookupByLibrary.simpleMessage("كلمة السر الجديدة"),
     "newSaleTitle": MessageLookupByLibrary.simpleMessage("بيع جديد"),
-    "newStorefrontOrdersCount": m69,
+    "newStorefrontOrdersCount": m70,
     "nextRenewalLabel": MessageLookupByLibrary.simpleMessage("التجديد القادم"),
     "noAccountRegister": MessageLookupByLibrary.simpleMessage(
       "ليس لديك حساب؟ سجّل كتاجر جديد",
@@ -2241,6 +2252,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ستظهر هنا حركات محفظتك بعد أول عملية.",
     ),
     "notNow": MessageLookupByLibrary.simpleMessage("ليس الآن"),
+    "notSpecified": MessageLookupByLibrary.simpleMessage("غير محدد"),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
       "لا توجد إشعارات",
@@ -2271,7 +2283,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "عنوان التوصيل",
     ),
     "orderDiscountLabel": MessageLookupByLibrary.simpleMessage("خصم الطلب"),
-    "orderDiscountWithPercentLabel": m70,
+    "orderDiscountWithPercentLabel": m71,
     "orderFulfilmentTypeLabel": MessageLookupByLibrary.simpleMessage(
       "طريقة الاستلام",
     ),
@@ -2425,7 +2437,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_a_valid_phone_number": MessageLookupByLibrary.simpleMessage(
       "أدخل رقم هاتف صحيحًا",
     ),
-    "priceChangedSinceOrderLabel": m71,
+    "priceChangedSinceOrderLabel": m72,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "product": MessageLookupByLibrary.simpleMessage("المنتج"),
     "productDescription": MessageLookupByLibrary.simpleMessage("وصف المنتج"),
@@ -2437,7 +2449,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "سيظهر هذا المنتج للحلاقين في متجر المستلزمات، ولن يظهر للعملاء العاديين.",
     ),
     "productImages": MessageLookupByLibrary.simpleMessage("صور المنتج"),
-    "productMetaLine": m72,
+    "productMetaLine": m73,
     "productName": MessageLookupByLibrary.simpleMessage("اسم المنتج"),
     "productNameHint": MessageLookupByLibrary.simpleMessage(
       "مثلاً: وكس تثبيت قوي - عبوة صالونات",
@@ -2449,7 +2461,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "طلبات المنتجات هذا الشهر",
     ),
     "productRequired": MessageLookupByLibrary.simpleMessage("اختر منتجًا"),
-    "productsAmountLine": m73,
+    "productSavedFallback": MessageLookupByLibrary.simpleMessage(
+      "تم إضافة المنتج بنجاح",
+    ),
+    "productSavedTitle": MessageLookupByLibrary.simpleMessage(
+      "تمت الإضافة بنجاح",
+    ),
+    "productsAmountLine": m74,
     "productsCount": MessageLookupByLibrary.simpleMessage("عدد المنتجات"),
     "productsNote": MessageLookupByLibrary.simpleMessage(
       "المنتجات التي تعرضها هنا تظهر للحلاقين في متجر المستلزمات.",
@@ -2484,7 +2502,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quotaOwnServices": MessageLookupByLibrary.simpleMessage("الخدمات الخاصة"),
     "quotaProducts": MessageLookupByLibrary.simpleMessage("المنتجات"),
     "quotaUnlimited": MessageLookupByLibrary.simpleMessage("غير محدود"),
-    "quotaUsedOfCap": m74,
+    "quotaUsedOfCap": m75,
     "quoteAllShops": MessageLookupByLibrary.simpleMessage("كل الصالونات"),
     "quoteAppliedTitle": MessageLookupByLibrary.simpleMessage(
       "الخصومات المطبّقة",
@@ -2517,15 +2535,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteUnitAfterDiscount": MessageLookupByLibrary.simpleMessage(
       "سعر القطعة بعد الخصم",
     ),
-    "rankLabel": m75,
-    "rateBarberSubtitle": m76,
+    "rankLabel": m76,
+    "rateBarberSubtitle": m77,
     "rateBarberTitle": MessageLookupByLibrary.simpleMessage("قيّم الحلاق"),
     "rateBooking": MessageLookupByLibrary.simpleMessage("قيّم الحجز"),
     "rateHomeService": MessageLookupByLibrary.simpleMessage(
       "قيّم الحلاقة المنزلية",
     ),
     "rateNoteHint": MessageLookupByLibrary.simpleMessage("اكتب رأيك (اختياري)"),
-    "rateShopSubtitle": m77,
+    "rateShopSubtitle": m78,
     "rateShopTitle": MessageLookupByLibrary.simpleMessage("قيّم المحل"),
     "rateShopToo": MessageLookupByLibrary.simpleMessage("قيّم المحل أيضًا"),
     "ratingLabel": MessageLookupByLibrary.simpleMessage("التقييم"),
@@ -2597,9 +2615,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "resetPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "إعادة تعيين كلمة المرور",
     ),
-    "responsibleBarber": m78,
+    "responsibleBarber": m79,
     "retry": MessageLookupByLibrary.simpleMessage("حاول مرة أخرى"),
-    "reviewsCount": m79,
+    "reviewsCount": m80,
     "reviewsTitle": MessageLookupByLibrary.simpleMessage("التقييمات"),
     "rewardAmount": MessageLookupByLibrary.simpleMessage("مبلغ ثابت"),
     "rewardFree": MessageLookupByLibrary.simpleMessage("مجانًا"),
@@ -2630,7 +2648,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "salaryDailyRateRow": MessageLookupByLibrary.simpleMessage("الأجر اليومي"),
     "salaryDaysWorkedRow": MessageLookupByLibrary.simpleMessage("أيام الحضور"),
-    "salaryDaysWorkedValue": m80,
+    "salaryDaysWorkedValue": m81,
     "salaryDeductionsRow": MessageLookupByLibrary.simpleMessage("الخصومات"),
     "salaryEarlyLeaveRow": MessageLookupByLibrary.simpleMessage(
       "دقائق الانصراف المبكر",
@@ -2640,15 +2658,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "salaryHourlyRateRow": MessageLookupByLibrary.simpleMessage(
       "الأجر بالساعة",
     ),
-    "salaryHoursValue": m81,
+    "salaryHoursValue": m82,
     "salaryHoursWorkedRow": MessageLookupByLibrary.simpleMessage(
       "ساعات الحضور",
     ),
     "salaryLateMinutesRow": MessageLookupByLibrary.simpleMessage(
       "دقائق التأخير",
     ),
-    "salaryMinutesValue": m82,
-    "salaryMonthLabel": m83,
+    "salaryMinutesValue": m83,
+    "salaryMonthLabel": m84,
     "salaryMonthlyHint": MessageLookupByLibrary.simpleMessage(
       "يُقسَّم المبلغ على أيام وساعات الشغل في الشهر.",
     ),
@@ -2690,7 +2708,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saleDiscountTooHigh": MessageLookupByLibrary.simpleMessage(
       "الخصم أكبر من إجمالي الفاتورة",
     ),
-    "saleItemLine": m84,
+    "saleItemLine": m85,
     "saleItemsTitle": MessageLookupByLibrary.simpleMessage("الأصناف"),
     "saleNoProductsToSell": MessageLookupByLibrary.simpleMessage(
       "لا توجد منتجات متاحة للبيع",
@@ -2703,10 +2721,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "saleSelectItems": MessageLookupByLibrary.simpleMessage(
       "اختر منتجًا واحدًا على الأقل",
     ),
-    "saleSoldBy": m85,
+    "saleSoldBy": m86,
     "saleStatusCancelled": MessageLookupByLibrary.simpleMessage("ملغي"),
     "saleStatusDone": MessageLookupByLibrary.simpleMessage("مكتمل"),
-    "saleStockAvailable": m86,
+    "saleStockAvailable": m87,
     "saleSubmit": MessageLookupByLibrary.simpleMessage("تسجيل البيع"),
     "saleSubtotalRow": MessageLookupByLibrary.simpleMessage(
       "الإجمالي قبل الخصم",
@@ -2717,12 +2735,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "sameDayBookingConfirmLabel": MessageLookupByLibrary.simpleMessage(
       "نعم، احجز مرة أخرى",
     ),
-    "sameDayBookingWarningMessage": m87,
+    "sameDayBookingWarningMessage": m88,
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التعديلات"),
     "saveNewPassword": MessageLookupByLibrary.simpleMessage("حفظ كلمة السر"),
     "scheduleDayOff": MessageLookupByLibrary.simpleMessage("إجازة"),
-    "scheduleTimeRange": m88,
+    "scheduleTimeRange": m89,
     "scopeBuyXGetY": MessageLookupByLibrary.simpleMessage("اشترِ واحصل على"),
     "scopeBuyXGetYHint": MessageLookupByLibrary.simpleMessage(
       "اشترِ كمية معيّنة واحصل على قطع مجانية أو بخصم",
@@ -2776,7 +2794,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "المدة (بالدقائق)",
     ),
     "serviceLabel": MessageLookupByLibrary.simpleMessage("الخدمة"),
-    "serviceMetaLine": m89,
+    "serviceMetaLine": m90,
     "servicePopularLabel": MessageLookupByLibrary.simpleMessage("الأكثر طلبًا"),
     "servicePriceHint": MessageLookupByLibrary.simpleMessage("مثلاً ١٠٠"),
     "servicePriceLabel": MessageLookupByLibrary.simpleMessage("السعر"),
@@ -2792,7 +2810,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settleCancelReasonHint": MessageLookupByLibrary.simpleMessage(
       "سبب الإلغاء",
     ),
-    "settleConfirmBatchMessage": m90,
+    "settleConfirmBatchMessage": m91,
     "settleConfirmDoneMessage": MessageLookupByLibrary.simpleMessage(
       "سيتم تسجيل هذا الحجز كمكتمل (تم). لا يمكن التراجع عن هذا الإجراء بعد التأكيد.",
     ),
@@ -2800,12 +2818,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "سيتم إلغاء هذا الحجز لأنه لم يتم. لا يمكن التراجع عن هذا الإجراء بعد التأكيد.",
     ),
     "settleConfirmTitle": MessageLookupByLibrary.simpleMessage("تأكيد الحسم"),
-    "settleSelectedCount": m91,
+    "settleSelectedCount": m92,
     "settleSubmitAction": MessageLookupByLibrary.simpleMessage(
       "تنفيذ القرارات",
     ),
     "settleSuccess": MessageLookupByLibrary.simpleMessage("تم حسم الحجوزات"),
-    "setupChecklistProgress": m92,
+    "setupChecklistProgress": m93,
     "setupChecklistTitle": MessageLookupByLibrary.simpleMessage(
       "أكمل إعداد محلك",
     ),
@@ -2889,19 +2907,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "shopsAreaMyLocation": MessageLookupByLibrary.simpleMessage("موقعي"),
     "shopsAreaOther": MessageLookupByLibrary.simpleMessage("مكان آخر"),
-    "shopsHintCustom": m93,
+    "shopsHintCustom": m94,
     "shopsHintDevice": MessageLookupByLibrary.simpleMessage(
       "الأقرب إلى موقعك الحالي",
     ),
     "shopsSearchHint": MessageLookupByLibrary.simpleMessage(
       "ابحث باسم الصالون أو المنطقة",
     ),
-    "shopsSelectedHint": m94,
+    "shopsSelectedHint": m95,
     "shopsTitle": MessageLookupByLibrary.simpleMessage("الصالونات"),
     "signIn": MessageLookupByLibrary.simpleMessage("دخول"),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
     "skipForNow": MessageLookupByLibrary.simpleMessage("ليس الآن"),
-    "slotsServiceDurationNote": m95,
+    "slotsServiceDurationNote": m96,
     "snapchat_error": MessageLookupByLibrary.simpleMessage(
       "تعذّر فتح سناب شات",
     ),
@@ -2919,16 +2937,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "sponsorshipBuy": MessageLookupByLibrary.simpleMessage(
       "تفعيل الترويج لمدة شهر",
     ),
-    "sponsorshipConfirmMessage": m96,
+    "sponsorshipConfirmMessage": m97,
     "sponsorshipConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "تفعيل الترويج",
     ),
-    "sponsorshipDaysLeft": m97,
+    "sponsorshipDaysLeft": m98,
     "sponsorshipEndsAt": MessageLookupByLibrary.simpleMessage("ينتهي في"),
     "sponsorshipInactive": MessageLookupByLibrary.simpleMessage(
       "الترويج غير مفعّل",
     ),
-    "sponsorshipInsufficient": m98,
+    "sponsorshipInsufficient": m99,
     "sponsorshipMerchantSubtitle": MessageLookupByLibrary.simpleMessage(
       "اجعل منتجاتك تظهر في أول متجر الحلاقين",
     ),
@@ -2958,7 +2976,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الكمية المتاحة في المخزون",
     ),
     "stockQuantityHint": MessageLookupByLibrary.simpleMessage("مثلاً 20"),
-    "stockUnits": m99,
+    "stockUnits": m100,
     "stockUpdated": MessageLookupByLibrary.simpleMessage("تم تحديث المخزون"),
     "storeAndSalesSection": MessageLookupByLibrary.simpleMessage("متجرك"),
     "storeBrowseMerchantsCta": MessageLookupByLibrary.simpleMessage(
@@ -3011,8 +3029,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "حضورك اليوم",
     ),
     "subHomeLatestOrders": MessageLookupByLibrary.simpleMessage("آخر الطلبات"),
-    "subHomeLowStockLine": m100,
-    "subHomeLowStockOut": m101,
+    "subHomeLowStockLine": m101,
+    "subHomeLowStockOut": m102,
     "subHomeLowStockTitle": MessageLookupByLibrary.simpleMessage(
       "منتجات على وشك النفاد",
     ),
@@ -3023,7 +3041,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "subHomeSalesNone": MessageLookupByLibrary.simpleMessage(
       "لم تسجّل أي بيع اليوم",
     ),
-    "subHomeSalesSummary": m102,
+    "subHomeSalesSummary": m103,
     "subHomeSalesTitle": MessageLookupByLibrary.simpleMessage("مبيعات اليوم"),
     "subHomeScheduleTitle": MessageLookupByLibrary.simpleMessage(
       "مواعيدك اليوم",
@@ -3161,7 +3179,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "هذا التطبيق ما زال قيد التطوير",
     ),
     "underReview": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
-    "unitDiscountPercentLabel": m103,
+    "unitDiscountPercentLabel": m104,
     "unitPrice": MessageLookupByLibrary.simpleMessage("سعر الوحدة (جنيه)"),
     "unnamedLocation": MessageLookupByLibrary.simpleMessage(
       "موقع محدد على الخريطة",
@@ -3173,7 +3191,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حسم الحجوزات الآن",
     ),
     "unresolvedNudgeLater": MessageLookupByLibrary.simpleMessage("لاحقاً"),
-    "unresolvedNudgeMessage": m104,
+    "unresolvedNudgeMessage": m105,
     "unresolvedNudgeTitle": MessageLookupByLibrary.simpleMessage(
       "حجوزات تحتاج إلى حسم",
     ),
@@ -3212,10 +3230,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "view": MessageLookupByLibrary.simpleMessage("عرض"),
     "viewCart": MessageLookupByLibrary.simpleMessage("عرض السلة"),
     "viewDocument": MessageLookupByLibrary.simpleMessage("عرض"),
-    "viewMerchantStore": m105,
+    "viewMerchantStore": m106,
     "viewOnMap": MessageLookupByLibrary.simpleMessage("عرض على الخريطة"),
     "viewShopAction": MessageLookupByLibrary.simpleMessage("عرض الصالون"),
-    "viewShopProfile": m106,
+    "viewShopProfile": m107,
     "visitRatingTitle": MessageLookupByLibrary.simpleMessage(
       "كيف كانت زيارتك؟",
     ),
@@ -3246,7 +3264,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletAttachmentTapToView": MessageLookupByLibrary.simpleMessage(
       "اضغط لعرض الصورة كاملة",
     ),
-    "walletAvailableLabel": m107,
+    "walletAvailableLabel": m108,
     "walletBalanceLabel": MessageLookupByLibrary.simpleMessage("الرصيد الحالي"),
     "walletRequestAmountHint": MessageLookupByLibrary.simpleMessage(
       "أدخل المبلغ",
@@ -3302,14 +3320,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "طلبات المحفظة",
     ),
     "walletTitle": MessageLookupByLibrary.simpleMessage("المحفظة"),
-    "walletWithdrawAvailableNow": m108,
+    "walletWithdrawAvailableNow": m109,
     "walletWithdrawBalanceUnknown": MessageLookupByLibrary.simpleMessage(
       "جارٍ تحميل رصيدك...",
     ),
     "walletWithdrawExceedsAvailable": MessageLookupByLibrary.simpleMessage(
       "المبلغ أكبر من رصيدك المتاح",
     ),
-    "walletWithdrawRemainingAfter": m109,
+    "walletWithdrawRemainingAfter": m110,
     "weak_password": MessageLookupByLibrary.simpleMessage("كلمة السر ضعيفة"),
     "weekdayFriday": MessageLookupByLibrary.simpleMessage("الجمعة"),
     "weekdayMonday": MessageLookupByLibrary.simpleMessage("الإثنين"),

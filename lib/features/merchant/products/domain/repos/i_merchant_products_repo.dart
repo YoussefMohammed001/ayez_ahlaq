@@ -8,7 +8,7 @@ abstract class IMerchantProductsRepo {
 
   Future<Either<Failure, MerchantProduct>> getProduct(int id);
 
-  Future<Either<Failure, MerchantProduct>> createProduct(
+  Future<Either<Failure, (MerchantProduct, String)>> createProduct(
     ProductFormRequest request,
   );
 

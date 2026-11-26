@@ -37,6 +37,13 @@ class MerchantCategoriesState extends Equatable {
     );
   }
 
+  String? nameOf(int? id) {
+    for (final category in assignable) {
+      if (category.id == id) return category.name;
+    }
+    return null;
+  }
+
   @override
   List<Object?> get props => [
     status,

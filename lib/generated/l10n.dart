@@ -14274,6 +14274,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Added successfully`
+  String get productSavedTitle {
+    return Intl.message(
+      'Added successfully',
+      name: 'productSavedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The product was added successfully`
+  String get productSavedFallback {
+    return Intl.message(
+      'The product was added successfully',
+      name: 'productSavedFallback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add another product`
+  String get addAnotherProduct {
+    return Intl.message(
+      'Add another product',
+      name: 'addAnotherProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to products`
+  String get backToProducts {
+    return Intl.message(
+      'Back to products',
+      name: 'backToProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm adding the product`
+  String get confirmAddProductTitle {
+    return Intl.message(
+      'Confirm adding the product',
+      name: 'confirmAddProductTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review the product details before adding it`
+  String get confirmAddProductMessage {
+    return Intl.message(
+      'Review the product details before adding it',
+      name: 'confirmAddProductMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not specified`
+  String get notSpecified {
+    return Intl.message(
+      'Not specified',
+      name: 'notSpecified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} images`
+  String imagesCount(Object count) {
+    return Intl.message(
+      '$count images',
+      name: 'imagesCount',
+      desc: '',
+      args: [count],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

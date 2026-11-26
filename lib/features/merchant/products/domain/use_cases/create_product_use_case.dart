@@ -9,6 +9,7 @@ class CreateProductUseCase {
 
   CreateProductUseCase(this._repo);
 
-  Future<Either<Failure, MerchantProduct>> call(ProductFormRequest request) =>
-      _repo.createProduct(request);
+  Future<Either<Failure, (MerchantProduct, String)>> call(
+    ProductFormRequest request,
+  ) => _repo.createProduct(request);
 }
