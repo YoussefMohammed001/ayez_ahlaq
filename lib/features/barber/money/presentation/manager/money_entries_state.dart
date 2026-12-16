@@ -39,6 +39,12 @@ class MoneyEntriesState extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [status, entries, page, hasMore, errorMessage, isSubmitting];
+  List<Object?> get props => [
+    status,
+    entries,
+    page,
+    hasMore,
+    errorMessage,
+    isSubmitting,
+  ];
 }

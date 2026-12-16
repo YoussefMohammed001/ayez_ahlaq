@@ -8,6 +8,7 @@ import '../../../../barber/attendance/domain/entities/attendance_method.dart';
 import '../../../../barber/attendance/domain/entities/current_attendance.dart';
 import '../../../../barber/attendance/domain/repos/i_barber_attendance_repo.dart';
 import '../apis/merchant_attendance_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantAttendanceRepo implements IBarberAttendanceRepo {
   final MerchantAttendanceApi _api;
@@ -17,7 +18,7 @@ class MerchantAttendanceRepo implements IBarberAttendanceRepo {
   @override
   Future<Either<Failure, CurrentAttendance>> getCurrent() async {
     final result = await _api.getCurrent();
-    return result.flatMap(_currentFrom);
+    return result.flatMapSafe(_currentFrom);
   }
 
   @override
@@ -27,7 +28,7 @@ class MerchantAttendanceRepo implements IBarberAttendanceRepo {
     AttendanceMethod method = AttendanceMethod.manual,
   }) async {
     final result = await _api.checkIn(lat: lat, lng: lng, method: method);
-    return result.flatMap(_currentFrom);
+    return result.flatMapSafe(_currentFrom);
   }
 
   @override
@@ -37,7 +38,7 @@ class MerchantAttendanceRepo implements IBarberAttendanceRepo {
     AttendanceMethod method = AttendanceMethod.manual,
   }) async {
     final result = await _api.checkOut(lat: lat, lng: lng, method: method);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -47,7 +48,7 @@ class MerchantAttendanceRepo implements IBarberAttendanceRepo {
     DateTime? from,
   }) async {
     final result = await _api.getHistory(page: page, size: size);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           requireDataMap(response).map(AttendanceHistoryPageModel.fromJson),
     );

@@ -7,6 +7,7 @@ import '../../domain/repos/i_customer_ratings_repo.dart';
 import '../apis/customer_ratings_api.dart';
 import '../models/customer_rating_model.dart';
 import '../models/pending_visit_rating_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerRatingsRepo implements ICustomerRatingsRepo {
   final CustomerRatingsApi _api;
@@ -16,10 +17,13 @@ class CustomerRatingsRepo implements ICustomerRatingsRepo {
   @override
   Future<Either<Failure, List<CustomerRating>>> getRatings() async {
     final result = await _api.getRatings();
-    return result.map((response) {
+    return result.mapSafe((response) {
       final data = response['data'] as List? ?? const [];
       return data
-          .map((json) => CustomerRatingModel.fromJson(json as Map<String, dynamic>))
+          .map(
+            (json) =>
+                CustomerRatingModel.fromJson(json as Map<String, dynamic>),
+          )
           .toList();
     });
   }
@@ -27,7 +31,7 @@ class CustomerRatingsRepo implements ICustomerRatingsRepo {
   @override
   Future<Either<Failure, PendingVisitRating?>> getPendingVisitRating() async {
     final result = await _api.getPendingVisitRating();
-    return result.map(
+    return result.mapSafe(
       (response) => PendingVisitRatingModel.fromResponseData(response['data']),
     );
   }
@@ -50,7 +54,7 @@ class CustomerRatingsRepo implements ICustomerRatingsRepo {
             barberNote,
             shopStars,
           );
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   Future<Either<Failure, dynamic>> _submitBookingRating(

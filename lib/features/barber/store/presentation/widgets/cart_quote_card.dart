@@ -10,7 +10,11 @@ class CartQuoteCard extends StatelessWidget {
   final StoreQuote quote;
   final bool isUpdating;
 
-  const CartQuoteCard({super.key, required this.quote, this.isUpdating = false});
+  const CartQuoteCard({
+    super.key,
+    required this.quote,
+    this.isUpdating = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +33,11 @@ class CartQuoteCard extends StatelessWidget {
                 S().currencyEgp(quote.grossSubtotal),
               ),
             if (showSubtotal)
-              _buildRow(context, S().orderTotal, S().currencyEgp(quote.subtotal)),
+              _buildRow(
+                context,
+                S().orderTotal,
+                S().currencyEgp(quote.subtotal),
+              ),
             if (quote.orderDiscount > 0)
               _buildRow(
                 context,
@@ -44,7 +52,11 @@ class CartQuoteCard extends StatelessWidget {
                 highlight: true,
               ),
             if (quote.deliveryFee > 0)
-              _buildRow(context, S().deliveryFeeOrderLabel, S().currencyEgp(quote.deliveryFee)),
+              _buildRow(
+                context,
+                S().deliveryFeeOrderLabel,
+                S().currencyEgp(quote.deliveryFee),
+              ),
             SizedBox(height: 6.h),
             _buildRow(
               context,
@@ -84,7 +96,9 @@ class CartQuoteCard extends StatelessWidget {
             value,
             style: TextStyle(
               fontSize: emphasize ? 17.sp : 13.sp,
-              fontWeight: emphasize || highlight ? FontWeight.w800 : FontWeight.w600,
+              fontWeight: emphasize || highlight
+                  ? FontWeight.w800
+                  : FontWeight.w600,
               color: emphasize
                   ? context.semantic.accentSoft
                   : highlight

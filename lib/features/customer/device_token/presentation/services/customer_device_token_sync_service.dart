@@ -34,7 +34,8 @@ class CustomerDeviceTokenSyncService {
 
     result.fold(
       (failure) => log('Device token register failed: ${failure.message}'),
-      (_) => _preferences.putString(key: PreferencesKeys.fcmToken, value: token),
+      (_) =>
+          _preferences.putString(key: PreferencesKeys.fcmToken, value: token),
     );
   }
 

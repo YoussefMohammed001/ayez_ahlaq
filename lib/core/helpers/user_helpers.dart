@@ -65,7 +65,9 @@ class UserHelpers {
 
   static BarberAccountKind get barberAccountKind {
     return BarberAccountKind.fromName(
-      sl<PreferencesStorage>().getString(key: PreferencesKeys.barberAccountKind),
+      sl<PreferencesStorage>().getString(
+        key: PreferencesKeys.barberAccountKind,
+      ),
     );
   }
 
@@ -100,7 +102,6 @@ class UserHelpers {
       value: type.name,
     );
   }
-
 
   static bool get isAdminApproved {
     return sl<PreferencesStorage>().getBoolean(

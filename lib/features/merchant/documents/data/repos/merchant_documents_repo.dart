@@ -5,6 +5,7 @@ import '../../domain/entities/merchant_document.dart';
 import '../../domain/repos/i_merchant_documents_repo.dart';
 import '../apis/merchant_documents_api.dart';
 import '../models/merchant_document_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantDocumentsRepo implements IMerchantDocumentsRepo {
   final MerchantDocumentsApi _api;
@@ -14,7 +15,7 @@ class MerchantDocumentsRepo implements IMerchantDocumentsRepo {
   @override
   Future<Either<Failure, List<MerchantDocument>>> getDocuments() async {
     final result = await _api.getDocuments();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
@@ -23,19 +24,19 @@ class MerchantDocumentsRepo implements IMerchantDocumentsRepo {
     String filePath,
   ) async {
     final result = await _api.uploadDocumentFile(id, filePath);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Uint8List>> downloadDocumentFile(int id) async {
     final result = await _api.downloadDocumentFile(id);
-    return result.map((bytes) => Uint8List.fromList(bytes as List<int>));
+    return result.mapSafe((bytes) => Uint8List.fromList(bytes as List<int>));
   }
 
   @override
   Future<Either<Failure, Unit>> deleteDocumentFile(int id) async {
     final result = await _api.deleteDocumentFile(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<MerchantDocument> _mapList(dynamic response) {

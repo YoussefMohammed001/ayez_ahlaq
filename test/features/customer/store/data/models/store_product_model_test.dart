@@ -31,7 +31,10 @@ void main() {
   });
 
   test('falls back to hasOwnImage when imageSource is missing', () {
-    expect(StoreProductModel.fromJson(_json({'hasOwnImage': true})).hasImage, isTrue);
+    expect(
+      StoreProductModel.fromJson(_json({'hasOwnImage': true})).hasImage,
+      isTrue,
+    );
     expect(StoreProductModel.fromJson(_json({})).hasImage, isFalse);
   });
 }

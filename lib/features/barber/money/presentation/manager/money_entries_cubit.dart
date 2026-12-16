@@ -18,7 +18,10 @@ class MoneyEntriesCubit extends Cubit<MoneyEntriesState> {
     final result = await _getEntries(page: 0, size: pageSize);
     result.fold(
       (failure) => emit(
-        state.copyWith(status: MoneyEntriesStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: MoneyEntriesStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
       (page) => emit(
         state.copyWith(
@@ -32,13 +35,17 @@ class MoneyEntriesCubit extends Cubit<MoneyEntriesState> {
   }
 
   Future<void> loadMore() async {
-    if (!state.hasMore || state.status == MoneyEntriesStatus.loadingMore) return;
+    if (!state.hasMore || state.status == MoneyEntriesStatus.loadingMore)
+      return;
 
     emit(state.copyWith(status: MoneyEntriesStatus.loadingMore));
     final result = await _getEntries(page: state.page + 1, size: pageSize);
     result.fold(
       (failure) => emit(
-        state.copyWith(status: MoneyEntriesStatus.success, errorMessage: failure.message),
+        state.copyWith(
+          status: MoneyEntriesStatus.success,
+          errorMessage: failure.message,
+        ),
       ),
       (page) => emit(
         state.copyWith(
@@ -66,12 +73,17 @@ class MoneyEntriesCubit extends Cubit<MoneyEntriesState> {
     );
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (entry) {
         emit(
-          state.copyWith(isSubmitting: false, entries: [entry, ...state.entries]),
+          state.copyWith(
+            isSubmitting: false,
+            entries: [entry, ...state.entries],
+          ),
         );
         return true;
       },

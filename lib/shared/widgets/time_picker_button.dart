@@ -47,14 +47,18 @@ class TimePickerButton extends StatelessWidget {
                   child: Text(
                     time,
                     style: font14w400.copyWith(
-                      color: hasValue ? cs.onSurface : Theme.of(context).hintColor,
+                      color: hasValue
+                          ? cs.onSurface
+                          : Theme.of(context).hintColor,
                     ),
                   ),
                 ),
                 Icon(
                   Icons.access_time_rounded,
                   size: 16.r,
-                  color: hasValue ? cs.primary : cs.tertiary.withValues(alpha: 0.5),
+                  color: hasValue
+                      ? cs.primary
+                      : cs.tertiary.withValues(alpha: 0.5),
                 ),
               ],
             ),

@@ -26,11 +26,18 @@ class FavoritesState extends Equatable {
     return FavoritesState(
       status: status ?? this.status,
       favorites: favorites ?? this.favorites,
-      removingBarberId: clearRemovingBarberId ? null : (removingBarberId ?? this.removingBarberId),
+      removingBarberId: clearRemovingBarberId
+          ? null
+          : (removingBarberId ?? this.removingBarberId),
       errorMessage: errorMessage,
     );
   }
 
   @override
-  List<Object?> get props => [status, favorites, removingBarberId, errorMessage];
+  List<Object?> get props => [
+    status,
+    favorites,
+    removingBarberId,
+    errorMessage,
+  ];
 }

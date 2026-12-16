@@ -30,6 +30,10 @@ class PurchaseOrder extends Equatable {
   final String? deliveryAddress;
   final double? deliveryLat;
   final double? deliveryLng;
+  final String? shopPhone;
+  final String? barberPhone;
+  final String? shopAddress;
+  final String? shopArea;
 
   const PurchaseOrder({
     required this.id,
@@ -58,6 +62,10 @@ class PurchaseOrder extends Equatable {
     this.deliveryAddress,
     this.deliveryLat,
     this.deliveryLng,
+    this.shopPhone,
+    this.barberPhone,
+    this.shopAddress,
+    this.shopArea,
   });
 
   List<OrderStatus> get validNextStatuses =>
@@ -106,6 +114,10 @@ class PurchaseOrder extends Equatable {
       deliveryAddress: deliveryAddress,
       deliveryLat: deliveryLat,
       deliveryLng: deliveryLng,
+      shopPhone: shopPhone,
+      barberPhone: barberPhone,
+      shopAddress: shopAddress,
+      shopArea: shopArea,
     );
   }
 

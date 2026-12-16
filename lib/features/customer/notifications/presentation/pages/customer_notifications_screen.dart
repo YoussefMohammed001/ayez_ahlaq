@@ -17,10 +17,12 @@ class CustomerNotificationsScreen extends StatefulWidget {
   const CustomerNotificationsScreen({super.key});
 
   @override
-  State<CustomerNotificationsScreen> createState() => _CustomerNotificationsScreenState();
+  State<CustomerNotificationsScreen> createState() =>
+      _CustomerNotificationsScreenState();
 }
 
-class _CustomerNotificationsScreenState extends State<CustomerNotificationsScreen> {
+class _CustomerNotificationsScreenState
+    extends State<CustomerNotificationsScreen> {
   final _scrollController = ScrollController();
   final _tapRouter = const CustomerNotificationTapRouter();
 
@@ -51,78 +53,93 @@ class _CustomerNotificationsScreenState extends State<CustomerNotificationsScree
     return Scaffold(
       appBar: AppTopBar(
         title: S().notifications,
-        trailing: BlocBuilder<CustomerNotificationsCubit, CustomerNotificationsState>(
-          builder: (context, state) {
-            if (state.unseenCount == 0) return const SizedBox.shrink();
+        trailing:
+            BlocBuilder<CustomerNotificationsCubit, CustomerNotificationsState>(
+              builder: (context, state) {
+                if (state.unseenCount == 0) return const SizedBox.shrink();
 
-            return TextButton(
-              onPressed: context.read<CustomerNotificationsCubit>().markAllRead,
-              child: Text(
-                S().markAllRead,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: context.semantic.accentStrong,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-      body: BlocConsumer<CustomerNotificationsCubit, CustomerNotificationsState>(
-        listenWhen: (previous, current) =>
-            current.status == CustomerNotificationsStatus.success &&
-            current.errorMessage != null &&
-            current.errorMessage != previous.errorMessage,
-        listener: (context, state) => showError(state.errorMessage!),
-        builder: (context, state) {
-          if (state.status == CustomerNotificationsStatus.loading) {
-            return const ListSkeleton();
-          }
-
-          if (state.status == CustomerNotificationsStatus.failure) {
-            return AppErrorState(
-              message: state.errorMessage,
-              onRetry: () => context.read<CustomerNotificationsCubit>().loadNotifications(),
-            );
-          }
-
-          if (state.notifications.isEmpty) {
-            return AppEmptyState(
-              icon: Icons.notifications_none_rounded,
-              title: S().notificationsEmpty,
-              message: S().notificationsEmptyHint,
-            );
-          }
-
-          return RefreshIndicator(
-            onRefresh: () => context.read<CustomerNotificationsCubit>().loadNotifications(),
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
-              itemCount: state.notifications.length +
-                  (state.status == CustomerNotificationsStatus.loadingMore ? 1 : 0),
-              itemBuilder: (_, index) {
-                if (index >= state.notifications.length) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.h),
-                    child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-                  );
-                }
-
-                final notification = state.notifications[index];
-                return CustomerNotificationRow(
-                  notification: notification,
-                  onTap: () {
-                    context.read<CustomerNotificationsCubit>().markRead(notification.id);
-                    _tapRouter.handle(context, notification);
-                  },
+                return TextButton(
+                  onPressed: context
+                      .read<CustomerNotificationsCubit>()
+                      .markAllRead,
+                  child: Text(
+                    S().markAllRead,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: context.semantic.accentStrong,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 );
               },
             ),
-          );
-        },
       ),
+      body:
+          BlocConsumer<CustomerNotificationsCubit, CustomerNotificationsState>(
+            listenWhen: (previous, current) =>
+                current.status == CustomerNotificationsStatus.success &&
+                current.errorMessage != null &&
+                current.errorMessage != previous.errorMessage,
+            listener: (context, state) => showError(state.errorMessage!),
+            builder: (context, state) {
+              if (state.status == CustomerNotificationsStatus.loading) {
+                return const ListSkeleton();
+              }
+
+              if (state.status == CustomerNotificationsStatus.failure) {
+                return AppErrorState(
+                  message: state.errorMessage,
+                  onRetry: () => context
+                      .read<CustomerNotificationsCubit>()
+                      .loadNotifications(),
+                );
+              }
+
+              if (state.notifications.isEmpty) {
+                return AppEmptyState(
+                  icon: Icons.notifications_none_rounded,
+                  title: S().notificationsEmpty,
+                  message: S().notificationsEmptyHint,
+                );
+              }
+
+              return RefreshIndicator(
+                onRefresh: () => context
+                    .read<CustomerNotificationsCubit>()
+                    .loadNotifications(),
+                child: ListView.builder(
+                  controller: _scrollController,
+                  padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
+                  itemCount:
+                      state.notifications.length +
+                      (state.status == CustomerNotificationsStatus.loadingMore
+                          ? 1
+                          : 0),
+                  itemBuilder: (_, index) {
+                    if (index >= state.notifications.length) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16.h),
+                        child: const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      );
+                    }
+
+                    final notification = state.notifications[index];
+                    return CustomerNotificationRow(
+                      notification: notification,
+                      onTap: () {
+                        context.read<CustomerNotificationsCubit>().markRead(
+                          notification.id,
+                        );
+                        _tapRouter.handle(context, notification);
+                      },
+                    );
+                  },
+                ),
+              );
+            },
+          ),
     );
   }
 }

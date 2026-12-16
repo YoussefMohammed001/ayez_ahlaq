@@ -37,7 +37,9 @@ class AppBottomNavBar extends StatelessWidget {
 
   Widget _buildTab(BuildContext context, int index) {
     final selected = index == currentIndex;
-    final color = selected ? context.semantic.accentStrong : context.colorScheme.onSurfaceVariant;
+    final color = selected
+        ? context.semantic.accentStrong
+        : context.colorScheme.onSurfaceVariant;
 
     return InkWell(
       onTap: () => onTap(index),

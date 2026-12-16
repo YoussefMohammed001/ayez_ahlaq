@@ -33,6 +33,8 @@ class CustomerDeviceTokenApi {
   }
 
   Future<Either<Failure, dynamic>> unregisterAll() {
-    return _networkService.deleteData(endPoint: EndPoints.customerDeviceTokenAll);
+    return _networkService.deleteData(
+      endPoint: EndPoints.customerDeviceTokenAll,
+    );
   }
 }

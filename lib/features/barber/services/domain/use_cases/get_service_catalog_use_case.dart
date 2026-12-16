@@ -8,5 +8,6 @@ class GetServiceCatalogUseCase {
 
   GetServiceCatalogUseCase(this._repo);
 
-  Future<Either<Failure, List<ServiceCatalogItem>>> call() => _repo.getCatalog();
+  Future<Either<Failure, List<ServiceCatalogItem>>> call() =>
+      _repo.getCatalog();
 }

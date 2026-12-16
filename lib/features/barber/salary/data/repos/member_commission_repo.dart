@@ -5,6 +5,7 @@ import '../../domain/entities/member_commission.dart';
 import '../../domain/repos/i_member_commission_repo.dart';
 import '../apis/member_commission_api.dart';
 import '../models/member_commission_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MemberCommissionRepo implements IMemberCommissionRepo {
   final MemberCommissionApi _api;
@@ -14,7 +15,7 @@ class MemberCommissionRepo implements IMemberCommissionRepo {
   @override
   Future<Either<Failure, MemberCommission>> get(int memberId) async {
     final result = await _api.get(memberId);
-    return result.flatMap(_commissionFrom);
+    return result.flatMapSafe(_commissionFrom);
   }
 
   @override
@@ -24,7 +25,7 @@ class MemberCommissionRepo implements IMemberCommissionRepo {
     double? percent,
   }) async {
     final result = await _api.set(memberId, enabled: enabled, percent: percent);
-    return result.flatMap(_commissionFrom);
+    return result.flatMapSafe(_commissionFrom);
   }
 
   Either<Failure, MemberCommission> _commissionFrom(dynamic response) =>

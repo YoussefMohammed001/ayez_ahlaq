@@ -41,7 +41,10 @@ class ProductThumbnail extends StatelessWidget {
       return EndPoints.merchantProductImage(product.id);
     }
 
-    return EndPoints.merchantProductImageById(product.id, product.imageIds.first);
+    return EndPoints.merchantProductImageById(
+      product.id,
+      product.imageIds.first,
+    );
   }
 
   Widget _buildPlaceholder(BuildContext context, BorderRadius corner) {

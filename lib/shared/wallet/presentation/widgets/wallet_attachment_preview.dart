@@ -63,7 +63,11 @@ class WalletAttachmentPreview extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.zoom_in_rounded, size: 18.r, color: Colors.white),
+                    Icon(
+                      Icons.zoom_in_rounded,
+                      size: 18.r,
+                      color: Colors.white,
+                    ),
                     SizedBox(width: 6.w),
                     Text(
                       S().walletAttachmentTapToView,

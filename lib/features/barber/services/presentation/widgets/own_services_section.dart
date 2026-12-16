@@ -16,7 +16,8 @@ class OwnServicesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<OwnServicesCubit, OwnServicesState>(
       builder: (context, state) {
-        if (state.status == OwnServicesStatus.loading && state.services.isEmpty) {
+        if (state.status == OwnServicesStatus.loading &&
+            state.services.isEmpty) {
           return const Center(child: CircularProgressIndicator());
         }
 

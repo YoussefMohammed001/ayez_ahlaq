@@ -1,3 +1,4 @@
+import '../../../../../../shared/widgets/customer_contact_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -46,6 +47,8 @@ class _StorefrontOrderDetailsScreenState
     >(
       isBusy: (state) => state.updatingOrderId != null,
       errorMessage: (state) => state.errorMessage,
+      onRetry: () =>
+          context.read<BarberStorefrontOrdersCubit>().retryLastMutation(),
       child:
           BlocBuilder<BarberStorefrontOrdersCubit, BarberStorefrontOrdersState>(
             builder: (context, state) {
@@ -62,6 +65,10 @@ class _StorefrontOrderDetailsScreenState
                     padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
                     children: [
                       _buildHeader(context, current),
+                      CustomerContactCard(
+                        name: current.customerName,
+                        phone: current.customerPhone,
+                      ),
                       SectionTitle(title: S().orderedItems),
                       StorefrontOrderItemsCard(order: current),
                       SizedBox(height: 16.h),

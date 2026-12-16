@@ -65,8 +65,7 @@ class _AttendanceRepo implements IBarberAttendanceRepo {
     double? lat,
     double? lng,
     AttendanceMethod method = AttendanceMethod.manual,
-  }) =>
-      throw UnimplementedError();
+  }) => throw UnimplementedError();
 
   @override
   Future<Either<Failure, AttendanceHistoryPage>> getHistory({
@@ -80,6 +79,7 @@ class _LocationRepo implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async => const DeviceLocationResult(LocationAvailability.unavailable);
 
   @override
@@ -139,7 +139,13 @@ void main() {
     expect(find.byIcon(Icons.fingerprint_rounded), findsOneWidget);
   });
 
-  for (final state in ['NONE', 'PENDING', 'EXPIRED', 'SUSPENDED', 'SOMETHING_NEW']) {
+  for (final state in [
+    'NONE',
+    'PENDING',
+    'EXPIRED',
+    'SUSPENDED',
+    'SOMETHING_NEW',
+  ]) {
     testWidgets('the member sees nothing while the feature is "$state"', (
       tester,
     ) async {
@@ -155,32 +161,36 @@ void main() {
     });
   }
 
-  testWidgets('the card appears after the owner subscribes and the home refreshes', (
-    tester,
-  ) async {
-    final repo = _FeatureRepo(Right(_status('PENDING')));
-    final cubit = _cubit(repo);
-    await tester.pumpWidget(_host(cubit));
-    await cubit.load();
-    await tester.pump();
-    expect(find.text(S().attendanceTitle), findsNothing);
+  testWidgets(
+    'the card appears after the owner subscribes and the home refreshes',
+    (tester) async {
+      final repo = _FeatureRepo(Right(_status('PENDING')));
+      final cubit = _cubit(repo);
+      await tester.pumpWidget(_host(cubit));
+      await cubit.load();
+      await tester.pump();
+      expect(find.text(S().attendanceTitle), findsNothing);
 
-    repo.answer = Right(_status('ACTIVE', enabled: true));
-    await cubit.load();
-    await tester.pump();
+      repo.answer = Right(_status('ACTIVE', enabled: true));
+      await cubit.load();
+      await tester.pump();
 
-    expect(find.text(S().attendanceTitle), findsOneWidget);
-  });
+      expect(find.text(S().attendanceTitle), findsOneWidget);
+    },
+  );
 
-  testWidgets('a failed status call hides the card instead of showing an error', (
-    tester,
-  ) async {
-    final cubit = _cubit(_FeatureRepo(Left(Failure('لا يوجد اتصال', null, const {}))));
-    await tester.pumpWidget(_host(cubit));
+  testWidgets(
+    'a failed status call hides the card instead of showing an error',
+    (tester) async {
+      final cubit = _cubit(
+        _FeatureRepo(Left(Failure('لا يوجد اتصال', null, const {}))),
+      );
+      await tester.pumpWidget(_host(cubit));
 
-    await cubit.load();
-    await tester.pump();
+      await cubit.load();
+      await tester.pump();
 
-    expect(find.text(S().attendanceTitle), findsNothing);
-  });
+      expect(find.text(S().attendanceTitle), findsNothing);
+    },
+  );
 }

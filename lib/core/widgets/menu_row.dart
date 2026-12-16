@@ -36,7 +36,9 @@ class MenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = danger ? context.semantic.warning : context.colorScheme.onSurface;
+    final color = danger
+        ? context.semantic.warning
+        : context.colorScheme.onSurface;
     final accent = context.semantic.accentStrong;
 
     return InkWell(
@@ -59,8 +61,9 @@ class MenuRow extends StatelessWidget {
               height: 32.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: (danger ? context.semantic.warning : accent)
-                    .withValues(alpha: 0.12),
+                color: (danger ? context.semantic.warning : accent).withValues(
+                  alpha: 0.12,
+                ),
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Icon(
@@ -80,10 +83,7 @@ class MenuRow extends StatelessWidget {
                 ),
               ),
             ),
-            if (trailing != null) ...[
-              trailing!,
-              SizedBox(width: 8.w),
-            ],
+            if (trailing != null) ...[trailing!, SizedBox(width: 8.w)],
             if (showChevron)
               Icon(
                 Icons.chevron_right,

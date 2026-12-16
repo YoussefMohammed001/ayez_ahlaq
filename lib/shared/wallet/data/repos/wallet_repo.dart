@@ -5,6 +5,7 @@ import '../../domain/entities/wallet.dart';
 import '../../domain/repos/i_wallet_repo.dart';
 import '../apis/wallet_api.dart';
 import '../models/wallet_model.dart';
+import '../../../../core/error/safe_either.dart';
 
 class WalletRepo implements IWalletRepo {
   final WalletApi _api;
@@ -14,7 +15,7 @@ class WalletRepo implements IWalletRepo {
   @override
   Future<Either<Failure, Wallet>> getWallet() async {
     final result = await _api.getWallet();
-    return result.flatMap(_mapWallet);
+    return result.flatMapSafe(_mapWallet);
   }
 
   Either<Failure, Wallet> _mapWallet(dynamic response) {

@@ -4,6 +4,7 @@ import '../../../../../shared/payment_methods/payment_method.dart';
 import '../../domain/repos/i_customer_payment_methods_repo.dart';
 import '../apis/customer_payment_methods_api.dart';
 import '../../../../../shared/payment_methods/payment_method_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerPaymentMethodsRepo implements ICustomerPaymentMethodsRepo {
   final CustomerPaymentMethodsApi _api;
@@ -11,9 +12,10 @@ class CustomerPaymentMethodsRepo implements ICustomerPaymentMethodsRepo {
   CustomerPaymentMethodsRepo(this._api);
 
   @override
-  Future<Either<Failure, List<PaymentMethod>>> getEnabledPaymentMethods() async {
+  Future<Either<Failure, List<PaymentMethod>>>
+  getEnabledPaymentMethods() async {
     final result = await _api.getEnabledPaymentMethods();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   List<PaymentMethod> _mapMany(dynamic response) {
@@ -22,7 +24,9 @@ class CustomerPaymentMethodsRepo implements ICustomerPaymentMethodsRepo {
 
     return codes
         .map((entry) {
-          final code = entry is Map ? entry['code'] as String? : entry as String?;
+          final code = entry is Map
+              ? entry['code'] as String?
+              : entry as String?;
           return code;
         })
         .whereType<String>()

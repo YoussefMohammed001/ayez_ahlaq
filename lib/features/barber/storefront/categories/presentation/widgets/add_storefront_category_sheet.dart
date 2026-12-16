@@ -20,7 +20,10 @@ class AddStorefrontCategorySheet extends StatefulWidget {
 
   const AddStorefrontCategorySheet({super.key, this.editing});
 
-  static Future<void> show(BuildContext context, {StorefrontCategory? editing}) {
+  static Future<void> show(
+    BuildContext context, {
+    StorefrontCategory? editing,
+  }) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,

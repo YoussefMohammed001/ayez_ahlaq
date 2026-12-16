@@ -42,7 +42,11 @@ class MerchantSubscriptionScreen extends StatelessWidget {
       return;
     }
 
-    showSuccess(activated ? S().subscriptionActivated : S().subscriptionRequestSentPending);
+    showSuccess(
+      activated
+          ? S().subscriptionActivated
+          : S().subscriptionRequestSentPending,
+    );
   }
 
   @override
@@ -54,14 +58,19 @@ class MerchantSubscriptionScreen extends StatelessWidget {
           final cubit = context.read<MerchantSubscriptionCubit>();
           final subscription = state.subscription;
 
-          if (state.status == MerchantSubscriptionStatus.loading && subscription == null) {
+          if (state.status == MerchantSubscriptionStatus.loading &&
+              subscription == null) {
             return const ListSkeleton();
           }
 
-          if (state.status == MerchantSubscriptionStatus.failure && subscription == null) {
+          if (state.status == MerchantSubscriptionStatus.failure &&
+              subscription == null) {
             return RefreshableStateView(
               onRefresh: cubit.load,
-              child: AppErrorState(message: state.errorMessage, onRetry: cubit.load),
+              child: AppErrorState(
+                message: state.errorMessage,
+                onRetry: cubit.load,
+              ),
             );
           }
 
@@ -76,12 +85,15 @@ class MerchantSubscriptionScreen extends StatelessWidget {
                 SectionTitle(
                   title: S().availablePlansTitle,
                   actionLabel: S().subscriptionRequestsTitle,
-                  onAction: () => context.push(Routes.merchantSubscriptionRequestsScreen),
+                  onAction: () =>
+                      context.push(Routes.merchantSubscriptionRequestsScreen),
                 ),
                 for (final plan in state.plans)
                   SubscriptionPlanCard(
                     plan: plan,
-                    isCurrentPlan: subscription.hasSubscription && subscription.planId == plan.id,
+                    isCurrentPlan:
+                        subscription.hasSubscription &&
+                        subscription.planId == plan.id,
                     isSubscribing: state.subscribingPlanId == plan.id,
                     onSubscribe: () => _subscribe(context, plan),
                   ),

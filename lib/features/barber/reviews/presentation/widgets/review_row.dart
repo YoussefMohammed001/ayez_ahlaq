@@ -26,14 +26,20 @@ class ReviewRow extends StatelessWidget {
                   review.customerName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
               ),
               Row(
                 children: [
                   for (var i = 0; i < 5; i++)
                     Icon(
-                      i < review.stars ? Icons.star_rounded : Icons.star_border_rounded,
+                      i < review.stars
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
                       size: 14.r,
                       color: context.semantic.accentStrong,
                     ),
@@ -45,7 +51,11 @@ class ReviewRow extends StatelessWidget {
             SizedBox(height: 6.h),
             Text(
               review.note!,
-              style: TextStyle(fontSize: 12.sp, color: scheme.onSurfaceVariant, height: 1.6),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: scheme.onSurfaceVariant,
+                height: 1.6,
+              ),
             ),
           ],
           SizedBox(height: 6.h),

@@ -13,7 +13,13 @@ class StoreProductsList extends StatelessWidget {
   final int shopId;
   final StoreCartState state;
   final StoreCartCubit cubit;
-  final void Function(BuildContext, int productId, int minOrderQty, int quantity) onQuantityChanged;
+  final void Function(
+    BuildContext,
+    int productId,
+    int minOrderQty,
+    int quantity,
+  )
+  onQuantityChanged;
   final ValueChanged<int> onOpenProduct;
 
   const StoreProductsList({
@@ -39,12 +45,18 @@ class StoreProductsList extends StatelessWidget {
     }
 
     if ((state.storefront?.products ?? const []).isEmpty) {
-      return AppEmptyState(icon: Icons.storefront_outlined, title: S().noProductsYet);
+      return AppEmptyState(
+        icon: Icons.storefront_outlined,
+        title: S().noProductsYet,
+      );
     }
 
     final products = state.filteredProducts;
     if (products.isEmpty) {
-      return AppEmptyState(icon: Icons.search_off_rounded, title: S().noStoreProductsYet);
+      return AppEmptyState(
+        icon: Icons.search_off_rounded,
+        title: S().noStoreProductsYet,
+      );
     }
 
     return RefreshableStateView(
@@ -62,7 +74,9 @@ class StoreProductsList extends StatelessWidget {
         itemCount: products.length,
         itemBuilder: (_, index) {
           final product = products[index];
-          final quantity = state.cart.sellerId == shopId ? state.quantityFor(product.id) : 0;
+          final quantity = state.cart.sellerId == shopId
+              ? state.quantityFor(product.id)
+              : 0;
 
           return StoreProductCard(
             shopId: shopId,

@@ -53,26 +53,26 @@ class _MerchantNotificationsScreenState
     return Scaffold(
       appBar: AppTopBar(
         title: S().notifications,
-        trailing: BlocBuilder<
-          MerchantNotificationsCubit,
-          MerchantNotificationsState
-        >(
-          builder: (context, state) {
-            if (state.unseenCount == 0) return const SizedBox.shrink();
+        trailing:
+            BlocBuilder<MerchantNotificationsCubit, MerchantNotificationsState>(
+              builder: (context, state) {
+                if (state.unseenCount == 0) return const SizedBox.shrink();
 
-            return TextButton(
-              onPressed: context.read<MerchantNotificationsCubit>().markAllRead,
-              child: Text(
-                S().markAllRead,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: context.semantic.accentStrong,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            );
-          },
-        ),
+                return TextButton(
+                  onPressed: context
+                      .read<MerchantNotificationsCubit>()
+                      .markAllRead,
+                  child: Text(
+                    S().markAllRead,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: context.semantic.accentStrong,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                );
+              },
+            ),
       ),
       body:
           BlocConsumer<MerchantNotificationsCubit, MerchantNotificationsState>(
@@ -89,8 +89,9 @@ class _MerchantNotificationsScreenState
               if (state.status == NotificationsStatus.failure) {
                 return AppErrorState(
                   message: state.errorMessage,
-                  onRetry: () =>
-                      context.read<MerchantNotificationsCubit>().loadNotifications(),
+                  onRetry: () => context
+                      .read<MerchantNotificationsCubit>()
+                      .loadNotifications(),
                 );
               }
 
@@ -103,16 +104,15 @@ class _MerchantNotificationsScreenState
               }
 
               return RefreshIndicator(
-                onRefresh: () =>
-                    context.read<MerchantNotificationsCubit>().loadNotifications(),
+                onRefresh: () => context
+                    .read<MerchantNotificationsCubit>()
+                    .loadNotifications(),
                 child: ListView.builder(
                   controller: _scrollController,
                   padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
                   itemCount:
                       state.notifications.length +
-                      (state.status == NotificationsStatus.loadingMore
-                          ? 1
-                          : 0),
+                      (state.status == NotificationsStatus.loadingMore ? 1 : 0),
                   itemBuilder: (_, index) {
                     if (index >= state.notifications.length) {
                       return Padding(
@@ -127,9 +127,9 @@ class _MerchantNotificationsScreenState
                     return NotificationRow(
                       notification: notification,
                       onTap: () {
-                        context
-                            .read<MerchantNotificationsCubit>()
-                            .markRead(notification.id);
+                        context.read<MerchantNotificationsCubit>().markRead(
+                          notification.id,
+                        );
                         _tapRouter.handle(context, notification);
                       },
                     );

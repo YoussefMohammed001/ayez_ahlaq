@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../shared/widgets/customer_contact_card.dart';
 import '../../../../../core/widgets/app_error_state.dart';
 import '../../../../../core/widgets/app_top_bar.dart';
 import '../../../../../core/widgets/avatar_circle.dart';
@@ -42,7 +43,10 @@ class _HomeServiceRequestDetailScreenState
 
   @override
   Widget build(BuildContext context) {
-    return BusyErrorListener<HomeServiceRequestsCubit, HomeServiceRequestsState>(
+    return BusyErrorListener<
+      HomeServiceRequestsCubit,
+      HomeServiceRequestsState
+    >(
       isBusy: (state) => state.updatingRequestId != null,
       errorMessage: (state) => state.errorMessage,
       child: BlocBuilder<HomeServiceRequestsCubit, HomeServiceRequestsState>(
@@ -51,7 +55,8 @@ class _HomeServiceRequestDetailScreenState
               .where((r) => r.id == widget.requestId)
               .firstOrNull;
 
-          if (request == null && state.status == HomeServiceRequestsStatus.loading) {
+          if (request == null &&
+              state.status == HomeServiceRequestsStatus.loading) {
             return Scaffold(
               appBar: AppTopBar(title: S().homeServiceRequestDetailTitle),
               body: const ListSkeleton(),
@@ -61,7 +66,10 @@ class _HomeServiceRequestDetailScreenState
           if (request == null) {
             return Scaffold(
               appBar: AppTopBar(title: S().homeServiceRequestDetailTitle),
-              body: AppErrorState(message: state.errorMessage, onRetry: _refresh),
+              body: AppErrorState(
+                message: state.errorMessage,
+                onRetry: _refresh,
+              ),
             );
           }
 
@@ -73,9 +81,14 @@ class _HomeServiceRequestDetailScreenState
                 padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
                 children: [
                   _buildHeader(context, request),
+                  CustomerContactCard(
+                    name: request.customerName,
+                    phone: request.customerPhone,
+                  ),
                   SectionTitle(title: S().homeServiceRequestDetailTitle),
                   HomeServiceRequestInfoCard(request: request),
-                  if (request.status.needsDecision && !request.priceConfirmationPending) ...[
+                  if (request.status.needsDecision &&
+                      !request.priceConfirmationPending) ...[
                     SizedBox(height: 12.h),
                     OutlinedButton.icon(
                       onPressed: () =>

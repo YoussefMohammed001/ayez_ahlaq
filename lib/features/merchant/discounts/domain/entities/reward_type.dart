@@ -15,7 +15,6 @@ enum RewardType {
     RewardType.free => 'FREE',
   };
 
-
   bool get needsValue => this != RewardType.free;
 
   bool get isPercent => this == RewardType.percent;

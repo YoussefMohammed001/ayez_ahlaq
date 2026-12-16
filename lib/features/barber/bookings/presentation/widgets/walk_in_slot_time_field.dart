@@ -16,8 +16,11 @@ class WalkInSlotTimeField extends StatelessWidget {
   TimeOfDay _parse(String time) {
     final parts = time.split(':');
     return TimeOfDay(
-      hour: int.tryParse(parts.elementAtOrNull(0) ?? '') ?? TimeOfDay.now().hour,
-      minute: int.tryParse(parts.elementAtOrNull(1) ?? '') ?? TimeOfDay.now().minute,
+      hour:
+          int.tryParse(parts.elementAtOrNull(0) ?? '') ?? TimeOfDay.now().hour,
+      minute:
+          int.tryParse(parts.elementAtOrNull(1) ?? '') ??
+          TimeOfDay.now().minute,
     );
   }
 
@@ -54,7 +57,9 @@ class WalkInSlotTimeField extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
               decoration: BoxDecoration(
-                color: isSpecific ? scheme.primary : scheme.surfaceContainerHighest,
+                color: isSpecific
+                    ? scheme.primary
+                    : scheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(20.r),
                 border: Border.all(
                   color: isSpecific ? scheme.primary : scheme.outline,
@@ -66,7 +71,9 @@ class WalkInSlotTimeField extends StatelessWidget {
                   Icon(
                     Icons.access_time_rounded,
                     size: 16.r,
-                    color: isSpecific ? scheme.surfaceContainerLowest : scheme.onSurfaceVariant,
+                    color: isSpecific
+                        ? scheme.surfaceContainerLowest
+                        : scheme.onSurfaceVariant,
                   ),
                   SizedBox(width: 6.w),
                   Text(
@@ -74,7 +81,9 @@ class WalkInSlotTimeField extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
-                      color: isSpecific ? scheme.surfaceContainerLowest : scheme.onSurfaceVariant,
+                      color: isSpecific
+                          ? scheme.surfaceContainerLowest
+                          : scheme.onSurfaceVariant,
                     ),
                   ),
                 ],

@@ -32,8 +32,9 @@ class WalkInAssignmentFields extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<WalkInOptionsCubit, WalkInOptionsState>(
       builder: (_, state) {
-        final selectedOption =
-            state.options.where((o) => o.serviceTypeId == serviceId).firstOrNull;
+        final selectedOption = state.options
+            .where((o) => o.serviceTypeId == serviceId)
+            .firstOrNull;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

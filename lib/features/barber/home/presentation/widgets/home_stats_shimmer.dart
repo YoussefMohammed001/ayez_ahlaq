@@ -11,7 +11,9 @@ class HomeStatsShimmer extends StatelessWidget {
       children: [
         for (var index = 0; index < 3; index++) ...[
           if (index > 0) SizedBox(width: 10.w),
-          Expanded(child: ShimmerBox(height: 62.h, radius: 14.r)),
+          Expanded(
+            child: ShimmerBox(height: 62.h, radius: 14.r),
+          ),
         ],
       ],
     );

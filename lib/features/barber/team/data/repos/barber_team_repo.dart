@@ -9,6 +9,7 @@ import '../../domain/repos/i_barber_team_repo.dart';
 import '../apis/barber_team_api.dart';
 import '../models/team_member_model.dart';
 import '../models/team_member_detail_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberTeamRepo implements IBarberTeamRepo {
   final BarberTeamApi _api;
@@ -18,7 +19,7 @@ class BarberTeamRepo implements IBarberTeamRepo {
   @override
   Future<Either<Failure, List<TeamMember>>> getTeam() async {
     final result = await _api.getTeam();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
@@ -34,7 +35,7 @@ class BarberTeamRepo implements IBarberTeamRepo {
       if (tagline != null) 'tagline': tagline,
       if (tempPassword != null) 'tempPassword': tempPassword,
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -43,13 +44,13 @@ class BarberTeamRepo implements IBarberTeamRepo {
     String tempPassword,
   ) async {
     final result = await _api.resetPassword(id, tempPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, TeamMemberDetail>> getMember(int id) async {
     final result = await _api.getMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -62,7 +63,7 @@ class BarberTeamRepo implements IBarberTeamRepo {
       'name': name,
       'tagline': tagline,
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -71,19 +72,19 @@ class BarberTeamRepo implements IBarberTeamRepo {
     bool available,
   ) async {
     final result = await _api.setAvailability(id, available);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, TeamMemberDetail>> blockMember(int id) async {
     final result = await _api.blockMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, TeamMemberDetail>> activateMember(int id) async {
     final result = await _api.activateMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -96,7 +97,7 @@ class BarberTeamRepo implements IBarberTeamRepo {
       'canCloseBookings': permissions.canCloseBookings,
       'canMarkPaid': permissions.canMarkPaid,
     });
-    return result.map(
+    return result.mapSafe(
       (response) => BarberProfileModel.permissionsFrom(response['data']),
     );
   }
@@ -104,7 +105,7 @@ class BarberTeamRepo implements IBarberTeamRepo {
   @override
   Future<Either<Failure, Unit>> deleteMemberPermanently(int id) async {
     final result = await _api.deleteMemberPermanently(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<TeamMember> _mapMany(dynamic response) {

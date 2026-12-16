@@ -7,14 +7,8 @@ void main() {
   setUpAll(() => S.load(const Locale('ar')));
 
   test('the sign stays inside the isolated number', () {
-    expect(
-      MoneyFormat.signed(100, positive: false),
-      '\u2066-100\u2069 ج',
-    );
-    expect(
-      MoneyFormat.signed(3000, positive: true),
-      '\u2066+3000\u2069 ج',
-    );
+    expect(MoneyFormat.signed(100, positive: false), '\u2066-100\u2069 ج');
+    expect(MoneyFormat.signed(3000, positive: true), '\u2066+3000\u2069 ج');
   });
 
   test('isolated wraps a plain number', () {

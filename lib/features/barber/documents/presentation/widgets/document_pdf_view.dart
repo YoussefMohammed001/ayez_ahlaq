@@ -46,9 +46,7 @@ class _DocumentPdfViewState extends State<DocumentPdfView> {
       onDocumentError: (_) {
         if (mounted) setState(() => _failed = true);
       },
-      backgroundDecoration: BoxDecoration(
-        color: context.colorScheme.surface,
-      ),
+      backgroundDecoration: BoxDecoration(color: context.colorScheme.surface),
     );
   }
 }

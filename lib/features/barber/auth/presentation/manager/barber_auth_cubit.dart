@@ -83,7 +83,10 @@ class BarberAuthCubit extends Cubit<BarberAuthState> {
     result.fold(
       _emitFailure,
       (message) => emit(
-        state.copyWith(status: BarberAuthStatus.otpResent, infoMessage: message),
+        state.copyWith(
+          status: BarberAuthStatus.otpResent,
+          infoMessage: message,
+        ),
       ),
     );
   }

@@ -35,10 +35,7 @@ class DashboardInventorySection extends StatelessWidget {
               mainAxisSpacing: 10.h,
               childAspectRatio: 2.4,
               children: [
-                StatTile(
-                  value: '${products.length}',
-                  label: S().productsCount,
-                ),
+                StatTile(value: '${products.length}', label: S().productsCount),
                 StatTile(
                   value: '${products.totalStockUnits}',
                   label: S().totalStockUnits,

@@ -6,6 +6,7 @@ import '../../domain/repos/i_merchant_products_repo.dart';
 import '../apis/merchant_products_api.dart';
 import '../models/merchant_product_model.dart';
 import '../requests/product_form_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantProductsRepo implements IMerchantProductsRepo {
   final MerchantProductsApi _api;
@@ -15,13 +16,13 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
   @override
   Future<Either<Failure, List<MerchantProduct>>> getProducts() async {
     final result = await _api.getProducts();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, MerchantProduct>> getProduct(int id) async {
     final result = await _api.getProduct(id);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
@@ -29,7 +30,9 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
     ProductFormRequest request,
   ) async {
     final result = await _api.createProduct(request);
-    return result.map((response) => (_mapOne(response), _message(response)));
+    return result.mapSafe(
+      (response) => (_mapOne(response), _message(response)),
+    );
   }
 
   @override
@@ -38,13 +41,13 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
     ProductFormRequest request,
   ) async {
     final result = await _api.updateProduct(id, request);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteProduct(int id) async {
     final result = await _api.deleteProduct(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -53,13 +56,13 @@ class MerchantProductsRepo implements IMerchantProductsRepo {
     int quantity,
   ) async {
     final result = await _api.setStock(id, quantity);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteImage(int productId, int imageId) async {
     final result = await _api.deleteImage(productId, imageId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<MerchantProduct> _mapList(dynamic response) {

@@ -27,7 +27,9 @@ class SubscriptionPlanModel extends SubscriptionPlan {
       ownCategoryCap: json['ownCategoryCap'] as int?,
       notificationOveragePrice: json['notificationOveragePrice'] as int?,
       attendanceEnabled: json['attendanceEnabled'] as bool? ?? false,
-      availableUntil: DateTime.tryParse(json['availableUntil'] as String? ?? ''),
+      availableUntil: DateTime.tryParse(
+        json['availableUntil'] as String? ?? '',
+      ),
     );
   }
 }

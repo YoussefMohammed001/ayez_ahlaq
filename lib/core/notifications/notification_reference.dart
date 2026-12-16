@@ -42,7 +42,11 @@ class NotificationReference {
     return parts.first +
         parts
             .skip(1)
-            .map((part) => part.isEmpty ? part : part[0].toUpperCase() + part.substring(1))
+            .map(
+              (part) => part.isEmpty
+                  ? part
+                  : part[0].toUpperCase() + part.substring(1),
+            )
             .join();
   }
 }

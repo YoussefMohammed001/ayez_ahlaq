@@ -76,7 +76,9 @@ class _CustomerShopDetailScreenState extends State<CustomerShopDetailScreen> {
                     child: PrimaryCtaButton(
                       label: S().bookNow,
                       onPressed: () => GuestGuard.run(context, () {
-                        SessionScope.cubit<BookingFlowCubit>().startFlow(detail);
+                        SessionScope.cubit<BookingFlowCubit>().startFlow(
+                          detail,
+                        );
                         if (detail.shop.loyaltyEnabled) {
                           bookingLoyaltyCubit.load(detail.shop.id);
                         }

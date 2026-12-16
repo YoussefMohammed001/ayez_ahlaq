@@ -64,7 +64,8 @@ class _InvitePreviewScreenState extends State<InvitePreviewScreen> {
         builder: (context, state) {
           final cubit = context.read<InvitePreviewCubit>();
 
-          if (state.status == InvitePreviewStatus.loading && state.preview == null) {
+          if (state.status == InvitePreviewStatus.loading &&
+              state.preview == null) {
             return const ListSkeleton();
           }
 
@@ -104,30 +105,47 @@ class _InvitePreviewScreenState extends State<InvitePreviewScreen> {
                       Text(
                         preview.tagline!,
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12.5.sp, color: context.colorScheme.onSurfaceVariant),
+                        style: TextStyle(
+                          fontSize: 12.5.sp,
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                     SizedBox(height: 10.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.star_rounded, size: 16.r, color: context.semantic.accentSoft),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 16.r,
+                          color: context.semantic.accentSoft,
+                        ),
                         SizedBox(width: 4.w),
                         Text(
                           '${preview.rating.toStringAsFixed(1)} (${preview.ratingCount})',
-                          style: TextStyle(fontSize: 12.5.sp, color: context.colorScheme.onSurfaceVariant),
+                          style: TextStyle(
+                            fontSize: 12.5.sp,
+                            color: context.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ],
                     ),
                     SizedBox(height: 6.h),
                     Text(
                       preview.shopName,
-                      style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: context.colorScheme.onSurface),
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        color: context.colorScheme.onSurface,
+                      ),
                     ),
                     if ((preview.address ?? preview.area ?? '').isNotEmpty)
                       Text(
                         preview.address ?? preview.area!,
-                        style: TextStyle(fontSize: 11.5.sp, color: context.colorScheme.onSurfaceVariant),
+                        style: TextStyle(
+                          fontSize: 11.5.sp,
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                   ],
                 ),

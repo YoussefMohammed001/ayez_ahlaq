@@ -121,14 +121,11 @@ class BarberServicesCubit extends Cubit<BarberServicesState> {
 
     final result = await _deleteService(id);
 
-    result.fold(
-      (failure) {
-        if (removed != null && !state.services.any((s) => s.id == id)) {
-          emit(state.copyWith(services: [...state.services, removed]));
-        }
-        emit(state.copyWith(isDeleting: false, errorMessage: failure.message));
-      },
-      (_) => emit(state.copyWith(isDeleting: false)),
-    );
+    result.fold((failure) {
+      if (removed != null && !state.services.any((s) => s.id == id)) {
+        emit(state.copyWith(services: [...state.services, removed]));
+      }
+      emit(state.copyWith(isDeleting: false, errorMessage: failure.message));
+    }, (_) => emit(state.copyWith(isDeleting: false)));
   }
 }

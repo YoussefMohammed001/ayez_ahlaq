@@ -8,6 +8,7 @@ import '../../domain/repos/i_barber_store_feed_repo.dart';
 import '../apis/barber_store_feed_api.dart';
 import '../models/store_category_model.dart';
 import '../models/store_feed_page_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberStoreFeedRepo implements IBarberStoreFeedRepo {
   final BarberStoreFeedApi _api;
@@ -31,13 +32,13 @@ class BarberStoreFeedRepo implements IBarberStoreFeedRepo {
       cursor: cursor,
       limit: limit,
     );
-    return result.flatMap(_mapPage);
+    return result.flatMapSafe(_mapPage);
   }
 
   @override
   Future<Either<Failure, List<StoreCategory>>> getCategories() async {
     final result = await _api.getCategories();
-    return result.map(_mapCategories);
+    return result.mapSafe(_mapCategories);
   }
 
   Either<Failure, StoreFeedPage> _mapPage(dynamic response) {
@@ -47,7 +48,9 @@ class BarberStoreFeedRepo implements IBarberStoreFeedRepo {
   List<StoreCategory> _mapCategories(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => StoreCategoryModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) => StoreCategoryModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 }

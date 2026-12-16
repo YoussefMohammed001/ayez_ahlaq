@@ -23,7 +23,9 @@ class CustomerNotificationRow extends StatelessWidget {
       onTap: onTap,
       padding: EdgeInsets.all(12.w),
       margin: EdgeInsets.only(bottom: 10.h),
-      borderColor: unseen ? context.colorScheme.primary : context.colorScheme.outline,
+      borderColor: unseen
+          ? context.colorScheme.primary
+          : context.colorScheme.outline,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -40,7 +42,9 @@ class CustomerNotificationRow extends StatelessWidget {
             child: Icon(
               notification.kind.icon,
               size: 18.r,
-              color: unseen ? context.semantic.accentSoft : context.colorScheme.onSurfaceVariant,
+              color: unseen
+                  ? context.semantic.accentSoft
+                  : context.colorScheme.onSurfaceVariant,
             ),
           ),
           SizedBox(width: 12.w),
@@ -62,7 +66,10 @@ class CustomerNotificationRow extends StatelessWidget {
                     ),
                     Text(
                       RelativeDateLabel.format(notification.createdAt),
-                      style: TextStyle(fontSize: 10.5.sp, color: context.colorScheme.onSurfaceVariant),
+                      style: TextStyle(
+                        fontSize: 10.5.sp,
+                        color: context.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),

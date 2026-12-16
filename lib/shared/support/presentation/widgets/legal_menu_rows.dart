@@ -9,8 +9,16 @@ class LegalMenuRows {
 
   static List<MenuRow> build() {
     return [
-      _row(Icons.privacy_tip_outlined, S().privacyPolicy, AppStrings.privacyPolicyUrl),
-      _row(Icons.description_outlined, S().termsAndConditions, AppStrings.termsUrl),
+      _row(
+        Icons.privacy_tip_outlined,
+        S().privacyPolicy,
+        AppStrings.privacyPolicyUrl,
+      ),
+      _row(
+        Icons.description_outlined,
+        S().termsAndConditions,
+        AppStrings.termsUrl,
+      ),
     ];
   }
 
@@ -18,7 +26,8 @@ class LegalMenuRows {
     return MenuRow(
       icon: icon,
       label: label,
-      onTap: () => ExternalUrlLauncher.open(url, errorMessage: S().linkOpenError),
+      onTap: () =>
+          ExternalUrlLauncher.open(url, errorMessage: S().linkOpenError),
     );
   }
 }

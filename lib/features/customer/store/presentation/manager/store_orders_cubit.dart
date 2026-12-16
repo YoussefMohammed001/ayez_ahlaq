@@ -8,7 +8,8 @@ class StoreOrdersCubit extends Cubit<StoreOrdersState> {
   final GetStoreOrdersUseCase _getOrders;
   final CancelStoreOrderUseCase _cancelOrder;
 
-  StoreOrdersCubit(this._getOrders, this._cancelOrder) : super(const StoreOrdersState());
+  StoreOrdersCubit(this._getOrders, this._cancelOrder)
+    : super(const StoreOrdersState());
 
   Future<void> loadOrders() async {
     emit(state.copyWith(status: StoreOrdersStatus.loading));
@@ -17,9 +18,14 @@ class StoreOrdersCubit extends Cubit<StoreOrdersState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(status: StoreOrdersStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: StoreOrdersStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
-      (orders) => emit(state.copyWith(status: StoreOrdersStatus.success, orders: orders)),
+      (orders) => emit(
+        state.copyWith(status: StoreOrdersStatus.success, orders: orders),
+      ),
     );
   }
 

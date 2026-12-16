@@ -22,12 +22,19 @@ class CurrentSubscriptionCard extends StatelessWidget {
       return AppCard(
         child: Row(
           children: [
-            Icon(Icons.workspace_premium_outlined, color: scheme.onSurfaceVariant, size: 22.r),
+            Icon(
+              Icons.workspace_premium_outlined,
+              color: scheme.onSurfaceVariant,
+              size: 22.r,
+            ),
             SizedBox(width: 10.w),
             Expanded(
               child: Text(
                 S().noActivePlan,
-                style: TextStyle(fontSize: 13.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ),
           ],
@@ -68,7 +75,11 @@ class CurrentSubscriptionCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   subscription.planName ?? '',
-                  style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w800,
+                    color: scheme.onSurface,
+                  ),
                 ),
               ),
               Container(
@@ -79,23 +90,34 @@ class CurrentSubscriptionCard extends StatelessWidget {
                 ),
                 child: Text(
                   statusLabel,
-                  style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: statusColor),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: statusColor,
+                  ),
                 ),
               ),
             ],
           ),
-          if (subscription.cycleStartedAt != null || subscription.nextRenewalDate != null) ...[
+          if (subscription.cycleStartedAt != null ||
+              subscription.nextRenewalDate != null) ...[
             SizedBox(height: 10.h),
             if (subscription.cycleStartedAt != null)
               Text(
                 '${S().startedAtLabel}: ${_formatDate(subscription.cycleStartedAt!)}',
-                style: TextStyle(fontSize: 12.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             if (subscription.nextRenewalDate != null) ...[
               SizedBox(height: 4.h),
               Text(
                 '${S().nextRenewalLabel}: ${_formatDate(subscription.nextRenewalDate!)}',
-                style: TextStyle(fontSize: 12.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ],

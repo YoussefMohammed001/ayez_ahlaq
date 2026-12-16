@@ -39,7 +39,10 @@ class StatTile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 10.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 10.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),

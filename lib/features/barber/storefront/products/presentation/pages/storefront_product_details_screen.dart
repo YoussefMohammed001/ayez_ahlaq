@@ -57,56 +57,63 @@ class StorefrontProductDetailsScreen extends StatelessWidget {
     >(
       isBusy: (state) => state.isSubmitting,
       errorMessage: (state) => state.errorMessage,
-      child: BlocBuilder<BarberStorefrontProductsCubit, BarberStorefrontProductsState>(
-        builder: (context, state) {
-          final product = _find(state.products);
+      child:
+          BlocBuilder<
+            BarberStorefrontProductsCubit,
+            BarberStorefrontProductsState
+          >(
+            builder: (context, state) {
+              final product = _find(state.products);
 
-          if (product == null) {
-            return Scaffold(
-              appBar: AppTopBar(title: S().productDetails),
-              body: AppEmptyState(
-                icon: Icons.inventory_2_outlined,
-                title: S().noProductsYet,
-              ),
-            );
-          }
+              if (product == null) {
+                return Scaffold(
+                  appBar: AppTopBar(title: S().productDetails),
+                  body: AppEmptyState(
+                    icon: Icons.inventory_2_outlined,
+                    title: S().noProductsYet,
+                  ),
+                );
+              }
 
-          return Scaffold(
-            appBar: AppTopBar(
-              title: S().productDetails,
-              trailing: IconButton(
-                icon: Icon(Icons.delete_outline, color: context.semantic.warning),
-                onPressed: () => _confirmRemove(context),
-              ),
-            ),
-            body: ListView(
-              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
-              children: [
-                Center(
-                  child: StorefrontProductThumbnail(
-                    product: product,
-                    size: 220.h,
-                    radius: 18.r,
+              return Scaffold(
+                appBar: AppTopBar(
+                  title: S().productDetails,
+                  trailing: IconButton(
+                    icon: Icon(
+                      Icons.delete_outline,
+                      color: context.semantic.warning,
+                    ),
+                    onPressed: () => _confirmRemove(context),
                   ),
                 ),
-                SizedBox(height: 18.h),
-                StorefrontProductDetailInfo(
-                  product: product,
-                  onEditStock: () => _openEditStock(context, product),
+                body: ListView(
+                  padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+                  children: [
+                    Center(
+                      child: StorefrontProductThumbnail(
+                        product: product,
+                        size: 220.h,
+                        radius: 18.r,
+                      ),
+                    ),
+                    SizedBox(height: 18.h),
+                    StorefrontProductDetailInfo(
+                      product: product,
+                      onEditStock: () => _openEditStock(context, product),
+                    ),
+                    SizedBox(height: 24.h),
+                    PrimaryCtaButton(
+                      label: S().editProduct,
+                      onPressed: () => context.push(
+                        Routes.barberStorefrontProductFormScreen,
+                        extra: product,
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 24.h),
-                PrimaryCtaButton(
-                  label: S().editProduct,
-                  onPressed: () => context.push(
-                    Routes.barberStorefrontProductFormScreen,
-                    extra: product,
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+              );
+            },
+          ),
     );
   }
 

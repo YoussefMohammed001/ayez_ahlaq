@@ -81,9 +81,16 @@ class _MoneyEntryFormSheetState extends State<MoneyEntryFormSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionTitle(title: S().moneyNewEntry),
-          AppTextField(controller: _descriptionController, hint: S().moneyDescriptionHint),
+          AppTextField(
+            controller: _descriptionController,
+            hint: S().moneyDescriptionHint,
+          ),
           SectionTitle(title: S().moneyAmountLabel),
-          AppTextField(controller: _amountController, hint: S().moneyAmountHint, isNumber: true),
+          AppTextField(
+            controller: _amountController,
+            hint: S().moneyAmountHint,
+            isNumber: true,
+          ),
           SectionTitle(title: S().moneyDirectionLabel),
           Row(
             children: [
@@ -101,13 +108,18 @@ class _MoneyEntryFormSheetState extends State<MoneyEntryFormSheet> {
                   label: S().moneyDirectionSubtract,
                   icon: Icons.remove,
                   selected: _direction == MoneyDirection.subtract,
-                  onTap: () => setState(() => _direction = MoneyDirection.subtract),
+                  onTap: () =>
+                      setState(() => _direction = MoneyDirection.subtract),
                 ),
               ),
             ],
           ),
           SizedBox(height: 16.h),
-          PrimaryCtaButton(label: S().add, isLoading: _submitting, onPressed: _submit),
+          PrimaryCtaButton(
+            label: S().add,
+            isLoading: _submitting,
+            onPressed: _submit,
+          ),
         ],
       ),
     );

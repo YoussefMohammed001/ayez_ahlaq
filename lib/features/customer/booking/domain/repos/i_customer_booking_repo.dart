@@ -34,6 +34,12 @@ abstract class ICustomerBookingRepo {
 
   Future<Either<Failure, CustomerBooking>> cancelBooking(int id);
 
+  Future<Either<Failure, (CustomerBooking, String)>> rescheduleBooking({
+    required int bookingId,
+    required String date,
+    required String slotTime,
+  });
+
   Future<Either<Failure, Unit>> rateBooking({
     required int bookingId,
     required RatingTarget target,

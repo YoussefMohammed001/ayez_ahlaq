@@ -94,7 +94,11 @@ class _FakeHistoryRepo implements IBarberAttendanceRepo {
     int size = 20,
     DateTime? from,
   }) async => Right(
-    AttendanceHistoryPage(shifts: [_shift(1), _shift(2)], page: 0, totalPages: 1),
+    AttendanceHistoryPage(
+      shifts: [_shift(1), _shift(2)],
+      page: 0,
+      totalPages: 1,
+    ),
   );
 
   @override
@@ -113,8 +117,7 @@ class _FakeHistoryRepo implements IBarberAttendanceRepo {
     double? lat,
     double? lng,
     AttendanceMethod method = AttendanceMethod.manual,
-  }) =>
-      throw UnimplementedError();
+  }) => throw UnimplementedError();
 }
 
 void main() {

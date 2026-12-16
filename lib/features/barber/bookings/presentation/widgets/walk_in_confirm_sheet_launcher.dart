@@ -18,8 +18,9 @@ Future<void> showWalkInConfirmSheet(
   required void Function(BuildContext sheetContext) onConfirm,
 }) {
   final bookingsCubit = context.read<BookingsCubit>();
-  final barberOption =
-      option?.barbers.where((b) => b.barberId == barberId).firstOrNull;
+  final barberOption = option?.barbers
+      .where((b) => b.barberId == barberId)
+      .firstOrNull;
 
   return showModalBottomSheet(
     context: context,

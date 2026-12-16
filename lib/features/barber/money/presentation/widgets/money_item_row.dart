@@ -43,7 +43,10 @@ class MoneyItemRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.description, style: TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  item.description,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
                 SizedBox(height: 4.h),
                 Text(
                   '${item.amount} · ${_frequencyLabel()}',
@@ -64,7 +67,10 @@ class MoneyItemRow extends StatelessWidget {
           else ...[
             ToggleSwitch(value: item.active, onTap: onToggleActive),
             IconButton(
-              icon: Icon(Icons.delete_outline, color: context.colorScheme.error),
+              icon: Icon(
+                Icons.delete_outline,
+                color: context.colorScheme.error,
+              ),
               onPressed: onDelete,
             ),
           ],

@@ -12,6 +12,10 @@ class ConfirmOccurrenceUseCase {
     String? description,
     int? amount,
   }) {
-    return _repo.confirmOccurrence(id: id, description: description, amount: amount);
+    return _repo.confirmOccurrence(
+      id: id,
+      description: description,
+      amount: amount,
+    );
   }
 }

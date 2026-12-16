@@ -30,7 +30,12 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
     final result = await _getCart();
     result.fold(
       (failure) => emit(state.copyWith(errorMessage: failure.message)),
-      (cart) => emit(state.copyWith(cart: cart, fulfillmentType: state.resolvedFulfillmentType(cart))),
+      (cart) => emit(
+        state.copyWith(
+          cart: cart,
+          fulfillmentType: state.resolvedFulfillmentType(cart),
+        ),
+      ),
     );
     await _refreshQuote();
   }
@@ -59,17 +64,29 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
   Future<void> openMerchant(StoreMerchant merchant) async {
     if (state.merchant?.id == merchant.id && state.products.isNotEmpty) return;
 
-    emit(BarberStoreCartState(
-      status: BarberStoreCartStatus.loading,
-      merchant: merchant,
-      cart: state.cart,
-    ));
+    emit(
+      BarberStoreCartState(
+        status: BarberStoreCartStatus.loading,
+        merchant: merchant,
+        cart: state.cart,
+      ),
+    );
 
     final result = await _getProducts(merchant.id);
 
     result.fold(
-      (failure) => emit(state.copyWith(status: BarberStoreCartStatus.failure, errorMessage: failure.message)),
-      (products) => emit(state.copyWith(status: BarberStoreCartStatus.success, products: products)),
+      (failure) => emit(
+        state.copyWith(
+          status: BarberStoreCartStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (products) => emit(
+        state.copyWith(
+          status: BarberStoreCartStatus.success,
+          products: products,
+        ),
+      ),
     );
 
     await loadCart();
@@ -96,12 +113,16 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
     final result = await _putCart(quantities);
 
     result.fold(
-      (failure) => emit(state.copyWith(isUpdatingCart: false, errorMessage: failure.message)),
-      (cart) => emit(state.copyWith(
-        isUpdatingCart: false,
-        cart: cart,
-        fulfillmentType: state.resolvedFulfillmentType(cart),
-      )),
+      (failure) => emit(
+        state.copyWith(isUpdatingCart: false, errorMessage: failure.message),
+      ),
+      (cart) => emit(
+        state.copyWith(
+          isUpdatingCart: false,
+          cart: cart,
+          fulfillmentType: state.resolvedFulfillmentType(cart),
+        ),
+      ),
     );
 
     await _refreshQuote();
@@ -115,12 +136,16 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
     final result = await _putCart(const {});
 
     result.fold(
-      (failure) => emit(state.copyWith(isUpdatingCart: false, errorMessage: failure.message)),
-      (cart) => emit(state.copyWith(
-        isUpdatingCart: false,
-        cart: cart,
-        fulfillmentType: state.resolvedFulfillmentType(cart),
-      )),
+      (failure) => emit(
+        state.copyWith(isUpdatingCart: false, errorMessage: failure.message),
+      ),
+      (cart) => emit(
+        state.copyWith(
+          isUpdatingCart: false,
+          cart: cart,
+          fulfillmentType: state.resolvedFulfillmentType(cart),
+        ),
+      ),
     );
 
     await _refreshQuote();
@@ -128,18 +153,22 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
 
   Future<void> setFulfillmentType(FulfillmentType? type) async {
     if (type == FulfillmentType.delivery && !state.cart.deliveryOffered) return;
-    emit(state.copyWith(fulfillmentType: type, clearFulfillmentType: type == null));
+    emit(
+      state.copyWith(fulfillmentType: type, clearFulfillmentType: type == null),
+    );
     await _refreshQuote();
   }
 
   void setNote(String note) => emit(state.copyWith(note: note));
 
   void setDeliveryLocation({String? address, double? lat, double? lng}) {
-    emit(state.copyWith(
-      deliveryAddress: address ?? state.deliveryAddress,
-      deliveryLat: lat ?? state.deliveryLat,
-      deliveryLng: lng ?? state.deliveryLng,
-    ));
+    emit(
+      state.copyWith(
+        deliveryAddress: address ?? state.deliveryAddress,
+        deliveryLat: lat ?? state.deliveryLat,
+        deliveryLng: lng ?? state.deliveryLng,
+      ),
+    );
   }
 
   Future<(StoreOrder, String)?> submitOrder() async {
@@ -157,11 +186,19 @@ class BarberStoreCartCubit extends Cubit<BarberStoreCartState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return null;
       },
       (result) {
-        emit(state.copyWith(isSubmitting: false, cart: Cart.empty, quote: StoreQuote.empty));
+        emit(
+          state.copyWith(
+            isSubmitting: false,
+            cart: Cart.empty,
+            quote: StoreQuote.empty,
+          ),
+        );
         return result;
       },
     );

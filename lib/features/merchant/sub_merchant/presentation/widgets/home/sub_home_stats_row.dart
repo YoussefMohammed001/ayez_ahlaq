@@ -18,8 +18,8 @@ class SubHomeStatsRow extends StatelessWidget {
       builder: (context, state) {
         final loaded =
             state.status != OrdersStatus.initial &&
-            !(state.status == OrdersStatus.loading && state.orders.isEmpty);
-        final summary = SubHomeSummary.ordersOf(state.orders);
+            !(state.status == OrdersStatus.loading && state.allOrders.isEmpty);
+        final summary = SubHomeSummary.ordersOf(state.allOrders);
 
         return Padding(
           padding: EdgeInsets.only(bottom: 12.h),

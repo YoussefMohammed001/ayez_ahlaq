@@ -20,7 +20,11 @@ class StoreOrderItemsCard extends StatelessWidget {
         children: [
           for (final item in order.items) _buildItemRow(context, item),
           if (order.fulfillmentType == StoreFulfillmentType.delivery)
-            _buildTotalRow(context, S().deliveryFeeOrderLabel, S().currencyEgp(order.deliveryFee)),
+            _buildTotalRow(
+              context,
+              S().deliveryFeeOrderLabel,
+              S().currencyEgp(order.deliveryFee),
+            ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12.h),
             child: Row(
@@ -62,12 +66,18 @@ class StoreOrderItemsCard extends StatelessWidget {
             child: Text(
               item.productName,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 13.sp, color: context.colorScheme.onSurface),
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: context.colorScheme.onSurface,
+              ),
             ),
           ),
           Text(
             '${item.quantity} ×',
-            style: TextStyle(fontSize: 12.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
           SizedBox(width: 10.w),
           Text(
@@ -94,11 +104,18 @@ class StoreOrderItemsCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 12.5.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 12.5.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
           Text(
             value,
-            style: TextStyle(fontSize: 13.sp, color: context.semantic.success, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              fontSize: 13.sp,
+              color: context.semantic.success,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),

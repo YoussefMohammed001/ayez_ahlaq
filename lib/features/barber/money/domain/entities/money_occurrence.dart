@@ -17,5 +17,11 @@ class MoneyOccurrence extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, description, amount, direction, occurrenceDate];
+  List<Object?> get props => [
+    id,
+    description,
+    amount,
+    direction,
+    occurrenceDate,
+  ];
 }

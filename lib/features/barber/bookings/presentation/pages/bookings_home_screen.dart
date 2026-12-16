@@ -5,6 +5,8 @@ import '../../../../../core/widgets/app_top_bar.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../home_service_requests/presentation/widgets/home_service_requests_tab_view.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../home_service_requests/presentation/manager/home_service_requests_cubit.dart';
+import '../manager/bookings_cubit.dart';
 import '../manager/unresolved_bookings_cubit.dart';
 import '../manager/unresolved_bookings_state.dart';
 import '../widgets/walk_in_sheet_launcher.dart';
@@ -25,8 +27,34 @@ class _BookingsHomeScreenState extends State<BookingsHomeScreen>
   static const _unresolvedTab = 2;
 
   late final _controller = TabController(length: 5, vsync: this)
-    ..addListener(() => setState(() {}));
+    ..addListener(_onTabChanged);
   final _unresolved = sl<UnresolvedBookingsCubit>();
+  int _lastIndex = 0;
+
+  void _onTabChanged() {
+    setState(() {});
+    if (_controller.index == _lastIndex) return;
+    _lastIndex = _controller.index;
+    _reloadSelectedTab();
+  }
+
+  void _reloadSelectedTab() {
+    final bookings = context.read<BookingsCubit>();
+    switch (_lastIndex) {
+      case 0:
+        bookings.loadPending(reset: true);
+      case 1:
+        bookings.loadQueue(reset: true);
+      case _unresolvedTab:
+        if (_unresolved.state.status != UnresolvedBookingsStatus.loading) {
+          _unresolved.load(reset: true);
+        }
+      case 3:
+        bookings.loadHistory(reset: true);
+      case 4:
+        context.read<HomeServiceRequestsCubit>().loadPending(reset: true);
+    }
+  }
 
   @override
   void dispose() {

@@ -17,7 +17,9 @@ class HomeServiceRequestsState extends Equatable {
   });
 
   bool get isFirstLoad =>
-      requests.isEmpty && (status == HomeServiceRequestsStatus.initial || status == HomeServiceRequestsStatus.loading);
+      requests.isEmpty &&
+      (status == HomeServiceRequestsStatus.initial ||
+          status == HomeServiceRequestsStatus.loading);
 
   HomeServiceRequestsState copyWith({
     HomeServiceRequestsStatus? status,
@@ -37,5 +39,10 @@ class HomeServiceRequestsState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, requests, errorMessage, updatingRequestId];
+  List<Object?> get props => [
+    status,
+    requests,
+    errorMessage,
+    updatingRequestId,
+  ];
 }

@@ -88,8 +88,7 @@ class _AttendanceRepo implements IBarberAttendanceRepo {
     double? lat,
     double? lng,
     AttendanceMethod method = AttendanceMethod.manual,
-  }) async =>
-      const Right(unit);
+  }) async => const Right(unit);
 
   @override
   Future<Either<Failure, AttendanceHistoryPage>> getHistory({
@@ -103,6 +102,7 @@ class _LocationRepo implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async => const DeviceLocationResult(LocationAvailability.unavailable);
 
   @override
@@ -170,38 +170,44 @@ void main() {
     expect(attendance.currentCalls, 0);
   });
 
-  test('the feature ending between two calls locks the screen quietly', () async {
-    attendance.currentResult = Left(_featureRequired);
-    final feature = _FeatureRepo([
-      Right(_status(enabled: true, state: 'ACTIVE')),
-      Right(_status(enabled: false, state: 'EXPIRED')),
-    ]);
-    final cubit = build(feature);
+  test(
+    'the feature ending between two calls locks the screen quietly',
+    () async {
+      attendance.currentResult = Left(_featureRequired);
+      final feature = _FeatureRepo([
+        Right(_status(enabled: true, state: 'ACTIVE')),
+        Right(_status(enabled: false, state: 'EXPIRED')),
+      ]);
+      final cubit = build(feature);
 
-    await cubit.load();
+      await cubit.load();
 
-    expect(cubit.state.isLocked, true);
-    expect(cubit.state.feature.isExpired, true);
-    expect(cubit.state.errorMessage, isNull);
-    expect(cubit.state.status, BarberAttendanceStatus.success);
-  });
+      expect(cubit.state.isLocked, true);
+      expect(cubit.state.feature.isExpired, true);
+      expect(cubit.state.errorMessage, isNull);
+      expect(cubit.state.status, BarberAttendanceStatus.success);
+    },
+  );
 
-  test('a check in refused for the feature turns into the locked view', () async {
-    final feature = _FeatureRepo([
-      Right(_status(enabled: true, state: 'ACTIVE')),
-      Right(_status(enabled: false, state: 'EXPIRED')),
-    ]);
-    final cubit = build(feature);
-    await cubit.load();
-    attendance.checkInResult = Left(_featureRequired);
+  test(
+    'a check in refused for the feature turns into the locked view',
+    () async {
+      final feature = _FeatureRepo([
+        Right(_status(enabled: true, state: 'ACTIVE')),
+        Right(_status(enabled: false, state: 'EXPIRED')),
+      ]);
+      final cubit = build(feature);
+      await cubit.load();
+      attendance.checkInResult = Left(_featureRequired);
 
-    final done = await cubit.checkIn();
+      final done = await cubit.checkIn();
 
-    expect(done, false);
-    expect(cubit.state.isLocked, true);
-    expect(cubit.state.errorMessage, isNull);
-    expect(cubit.state.isSubmitting, false);
-  });
+      expect(done, false);
+      expect(cubit.state.isLocked, true);
+      expect(cubit.state.errorMessage, isNull);
+      expect(cubit.state.isSubmitting, false);
+    },
+  );
 
   test('another check in failure keeps the message and the screen', () async {
     final cubit = build(
@@ -219,7 +225,9 @@ void main() {
 
   test('any attendance feature code locks the screen quietly', () async {
     attendance.currentResult = Left(
-      Failure('انتهى الاشتراك', 403, const {'code': 'ATTENDANCE_FEATURE_EXPIRED'}),
+      Failure('انتهى الاشتراك', 403, const {
+        'code': 'ATTENDANCE_FEATURE_EXPIRED',
+      }),
     );
     final cubit = build(
       _FeatureRepo([

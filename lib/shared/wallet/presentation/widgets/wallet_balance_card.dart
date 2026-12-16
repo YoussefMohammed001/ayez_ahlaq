@@ -19,7 +19,10 @@ class WalletBalanceCard extends StatelessWidget {
         children: [
           Text(
             S().walletBalanceLabel,
-            style: TextStyle(fontSize: 12.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
           SizedBox(height: 8.h),
           Text(
@@ -34,7 +37,10 @@ class WalletBalanceCard extends StatelessWidget {
             SizedBox(height: 10.h),
             Text(
               S().walletAvailableLabel(available!),
-              style: TextStyle(fontSize: 11.5.sp, color: context.colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: 11.5.sp,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ],

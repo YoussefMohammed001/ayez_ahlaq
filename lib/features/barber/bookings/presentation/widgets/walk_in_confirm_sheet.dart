@@ -50,20 +50,30 @@ class WalkInConfirmSheet extends StatelessWidget {
         children: [
           Text(
             S().walkInConfirmTitle,
-            style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+            style: TextStyle(
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w700,
+              color: scheme.onSurface,
+            ),
           ),
           SizedBox(height: 12.h),
           _row(context, serviceName, 1, servicePrice),
           if (styleName != null) _row(context, styleName!, 1, styleDelta),
-          for (final drink in drinks) _row(context, drink.name ?? '', drink.quantity, drink.price ?? 0),
-          for (final addon in addons) _row(context, addon.name ?? '', addon.quantity, addon.price ?? 0),
+          for (final drink in drinks)
+            _row(context, drink.name ?? '', drink.quantity, drink.price ?? 0),
+          for (final addon in addons)
+            _row(context, addon.name ?? '', addon.quantity, addon.price ?? 0),
           Divider(height: 24.h, color: scheme.outline),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 S().walkInConfirmTotalLabel,
-                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSurface,
+                ),
               ),
               Text(
                 S().currencyEgp(_total),
@@ -80,7 +90,9 @@ class WalkInConfirmSheet extends StatelessWidget {
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: isLoading ? null : () => Navigator.of(context).pop(),
+                  onPressed: isLoading
+                      ? null
+                      : () => Navigator.of(context).pop(),
                   child: Text(S().walkInConfirmEdit),
                 ),
               ),

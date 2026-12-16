@@ -18,11 +18,11 @@ class DashboardOrdersBreakdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<MerchantOrdersCubit, MerchantOrdersState>(
       builder: (context, state) {
-        final statuses = state.orders.presentStatuses;
+        final statuses = state.allOrders.presentStatuses;
 
         if (statuses.isEmpty) return const SizedBox.shrink();
 
-        final counts = state.orders.countByStatus;
+        final counts = state.allOrders.countByStatus;
 
         return AppCard(
           margin: EdgeInsets.only(bottom: 10.h),

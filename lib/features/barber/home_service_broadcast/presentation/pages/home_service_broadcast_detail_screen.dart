@@ -56,7 +56,10 @@ class _HomeServiceBroadcastDetailScreenState
 
   @override
   Widget build(BuildContext context) {
-    return BusyErrorListener<HomeServiceBroadcastCubit, HomeServiceBroadcastState>(
+    return BusyErrorListener<
+      HomeServiceBroadcastCubit,
+      HomeServiceBroadcastState
+    >(
       isBusy: (state) => state.updatingBroadcastId != null,
       errorMessage: (state) => state.errorMessage,
       child: BlocBuilder<HomeServiceBroadcastCubit, HomeServiceBroadcastState>(
@@ -90,7 +93,9 @@ class _HomeServiceBroadcastDetailScreenState
                 HomeServiceBroadcastInfoCard(broadcast: broadcast),
                 if (broadcast.isPending) ...[
                   SizedBox(height: 20.h),
-                  HomeServiceBroadcastActions(candidateId: broadcast.candidateId),
+                  HomeServiceBroadcastActions(
+                    candidateId: broadcast.candidateId,
+                  ),
                 ],
               ],
             ),

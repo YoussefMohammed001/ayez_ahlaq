@@ -42,10 +42,7 @@ class ProductSelector extends StatelessWidget {
             for (final product in products)
               DropdownMenuItem(
                 value: product.id,
-                child: Text(
-                  product.name,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                child: Text(product.name, overflow: TextOverflow.ellipsis),
               ),
           ],
           validator: (v) => v == null ? S().productRequired : null,

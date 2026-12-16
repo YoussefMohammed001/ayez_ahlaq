@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/error/failure.dart';
 import '../../../shops/domain/entities/shop_addon.dart';
 import '../../../shops/domain/entities/shop_drink.dart';
 import '../../../shops/domain/entities/shop_detail.dart';
@@ -10,16 +12,21 @@ import 'booking_flow_extras.dart';
 import 'booking_flow_selection_mixin.dart';
 import 'booking_flow_state.dart';
 import 'same_day_booking_checker.dart';
+import 'booking_creation_probe.dart';
 
 class BookingFlowCubit extends Cubit<BookingFlowState>
     with BookingFlowSelectionMixin {
   @override
   final GetBookingSlotsUseCase getSlots;
   final CreateBookingUseCase _createBooking;
-  final GetBookingsUseCase _getBookings;
+  final BookingCreationProbe _probe;
 
-  BookingFlowCubit(this.getSlots, this._createBooking, this._getBookings)
-    : super(const BookingFlowState());
+  BookingFlowCubit(
+    this.getSlots,
+    this._createBooking,
+    GetBookingsUseCase getBookings,
+  ) : _probe = BookingCreationProbe(getBookings),
+      super(const BookingFlowState());
 
   void startFlow(ShopDetail shopDetail) {
     emit(BookingFlowState(shopDetail: shopDetail));
@@ -58,11 +65,7 @@ class BookingFlowCubit extends Cubit<BookingFlowState>
     if (date == null) return false;
     if (loaded != null) return SameDayBookingChecker.hasConflict(loaded, date);
 
-    final result = await _getBookings();
-    return result.fold(
-      (_) => false,
-      (bookings) => SameDayBookingChecker.hasConflict(bookings, date),
-    );
+    return _probe.hasSameDayBooking(date);
   }
 
   Future<void> submit({bool useLoyaltyReward = false}) async {
@@ -88,19 +91,46 @@ class BookingFlowCubit extends Cubit<BookingFlowState>
       useLoyaltyReward: useLoyaltyReward && state.barberId != null,
     );
 
-    result.fold(
-      (failure) => emit(
-        state.copyWith(
-          status: BookingFlowStatus.failure,
-          errorMessage: failure.message,
-        ),
-      ),
-      (result) => emit(
+    await result.fold((failure) => _failSubmit(failure, date, slotTime), (
+      created,
+    ) async {
+      emit(
         state.copyWith(
           status: BookingFlowStatus.success,
-          createdBooking: result.$1,
-          successMessage: result.$2,
+          createdBooking: created.$1,
+          successMessage: created.$2,
         ),
+      );
+    });
+  }
+
+  Future<void> _failSubmit(
+    Failure failure,
+    String date,
+    String slotTime,
+  ) async {
+    final existing = failure.retryable
+        ? await _probe.findCreated(
+            shopId: state.shopDetail!.shop.id,
+            date: date,
+            slotTime: slotTime,
+          )
+        : null;
+    if (existing != null) {
+      emit(
+        state.copyWith(
+          status: BookingFlowStatus.success,
+          createdBooking: existing,
+        ),
+      );
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        status: BookingFlowStatus.failure,
+        errorMessage: failure.message,
+        errorRetryable: failure.retryable,
       ),
     );
   }

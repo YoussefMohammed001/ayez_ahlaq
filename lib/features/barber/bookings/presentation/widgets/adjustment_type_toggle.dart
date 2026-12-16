@@ -41,7 +41,9 @@ class AdjustmentTypeToggle extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected
-                ? (value ? context.semantic.success : context.colorScheme.primary)
+                ? (value
+                      ? context.semantic.success
+                      : context.colorScheme.primary)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(8.r),
           ),

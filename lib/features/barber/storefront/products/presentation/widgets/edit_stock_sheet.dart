@@ -25,10 +25,8 @@ class EditStockSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => EditStockSheet(
-        currentStock: currentStock,
-        onSubmit: onSubmit,
-      ),
+      builder: (_) =>
+          EditStockSheet(currentStock: currentStock, onSubmit: onSubmit),
     );
   }
 
@@ -65,7 +63,9 @@ class _EditStockSheetState extends State<EditStockSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
         decoration: BoxDecoration(
@@ -84,10 +84,9 @@ class _EditStockSheetState extends State<EditStockSheet> {
                   controller: _quantityController,
                   hint: S().stockQuantityHint,
                   isNumber: true,
-                  validator: (v) =>
-                      int.tryParse((v ?? '').trim()) == null
-                          ? S().invalidNumber
-                          : null,
+                  validator: (v) => int.tryParse((v ?? '').trim()) == null
+                      ? S().invalidNumber
+                      : null,
                 ),
                 SizedBox(height: 20.h),
                 PrimaryCtaButton(

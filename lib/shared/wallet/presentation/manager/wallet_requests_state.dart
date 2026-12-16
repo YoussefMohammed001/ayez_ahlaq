@@ -1,7 +1,13 @@
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/wallet_request.dart';
 
-enum WalletRequestsListStatus { initial, loading, loadingMore, success, failure }
+enum WalletRequestsListStatus {
+  initial,
+  loading,
+  loadingMore,
+  success,
+  failure,
+}
 
 class WalletRequestsState extends Equatable {
   final WalletRequestsListStatus status;

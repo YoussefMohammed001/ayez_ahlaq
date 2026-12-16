@@ -79,8 +79,9 @@ class MerchantAuthCubit extends Cubit<MerchantAuthState> {
 
     result.fold(
       _emitFailure,
-      (message) =>
-          emit(state.copyWith(status: AuthStatus.otpResent, infoMessage: message)),
+      (message) => emit(
+        state.copyWith(status: AuthStatus.otpResent, infoMessage: message),
+      ),
     );
   }
 

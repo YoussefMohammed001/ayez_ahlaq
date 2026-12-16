@@ -18,7 +18,7 @@ class DashboardLoadStatus {
   }) =>
       (dashboard.dashboard == null &&
           dashboard.status != DashboardStatus.failure) ||
-      (orders.orders.isEmpty &&
+      (orders.allOrders.isEmpty &&
           (orders.status == OrdersStatus.initial ||
               orders.status == OrdersStatus.loading)) ||
       (products.products.isEmpty &&

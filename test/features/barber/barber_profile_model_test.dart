@@ -2,7 +2,10 @@ import 'package:ayez_ahlaq/features/barber/profile/data/models/barber_profile_mo
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  Map<String, dynamic> json({required bool owner, Map<String, dynamic>? permissions}) => {
+  Map<String, dynamic> json({
+    required bool owner,
+    Map<String, dynamic>? permissions,
+  }) => {
     'id': 1,
     'name': 'x',
     'owner': owner,

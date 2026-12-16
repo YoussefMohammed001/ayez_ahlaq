@@ -18,6 +18,9 @@ class CustomerBookingModel extends CustomerBooking {
     required super.paymentMethod,
     required super.ratedBarber,
     required super.ratedShop,
+    super.serviceTypeId,
+    super.autoSelect,
+    super.canReschedule,
     super.styleName,
     super.basePrice,
     super.styleDelta,
@@ -29,6 +32,18 @@ class CustomerBookingModel extends CustomerBooking {
     super.addons,
   });
 
+  static List<CustomerBookingModel> listFrom(dynamic data) {
+    final items = switch (data) {
+      List<dynamic>() => data,
+      Map<String, dynamic>() => data['content'] as List<dynamic>? ?? [],
+      _ => const [],
+    };
+
+    return items
+        .map((e) => CustomerBookingModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
   factory CustomerBookingModel.fromJson(Map<String, dynamic> json) {
     return CustomerBookingModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
@@ -38,6 +53,9 @@ class CustomerBookingModel extends CustomerBooking {
       shopName: json['shopName'] as String? ?? '',
       barberId: (json['barberId'] as num?)?.toInt() ?? 0,
       barberName: json['barberName'] as String? ?? '',
+      serviceTypeId: (json['serviceTypeId'] as num?)?.toInt() ?? 0,
+      autoSelect: json['autoSelect'] as bool? ?? false,
+      canReschedule: json['canReschedule'] as bool? ?? false,
       serviceLabel: json['serviceLabel'] as String? ?? '',
       styleName: json['styleName'] as String?,
       basePrice: (json['basePrice'] as num?)?.toInt() ?? 0,

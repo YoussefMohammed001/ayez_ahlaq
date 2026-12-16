@@ -139,11 +139,8 @@ class _BarberStoreCartScreenState extends State<BarberStoreCartScreen> {
           CartLineRow(
             line: line,
             disabled: state.isUpdatingCart,
-            onQuantityChanged: (quantity) => cubit.setQuantity(
-              line.productId,
-              line.minOrderQty,
-              quantity,
-            ),
+            onQuantityChanged: (quantity) =>
+                cubit.setQuantity(line.productId, line.minOrderQty, quantity),
           ),
         if (state.quote.lines.any((line) => line.gift)) ...[
           SectionTitle(title: S().quoteGift),

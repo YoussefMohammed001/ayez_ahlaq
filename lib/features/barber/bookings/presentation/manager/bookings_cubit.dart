@@ -39,8 +39,13 @@ class BookingsCubit extends Cubit<BookingsState> {
     this._updateBilling,
   ) : super(const BookingsState());
 
-  Future<void> loadPending() async {
-    emit(state.copyWith(pendingStatus: BookingsStatus.loading));
+  Future<void> loadPending({bool reset = false}) async {
+    emit(
+      state.copyWith(
+        pendingStatus: BookingsStatus.loading,
+        pending: reset ? const [] : null,
+      ),
+    );
 
     final result = await _getPending();
 
@@ -57,8 +62,13 @@ class BookingsCubit extends Cubit<BookingsState> {
     );
   }
 
-  Future<void> loadQueue() async {
-    emit(state.copyWith(queueStatus: BookingsStatus.loading));
+  Future<void> loadQueue({bool reset = false}) async {
+    emit(
+      state.copyWith(
+        queueStatus: BookingsStatus.loading,
+        queue: reset ? const [] : null,
+      ),
+    );
 
     final today = AppDateTime.formatDateForApi(DateTime.now());
     final result = await _getQueue(today);
@@ -70,13 +80,19 @@ class BookingsCubit extends Cubit<BookingsState> {
           errorMessage: failure.message,
         ),
       ),
-      (queue) =>
-          emit(state.copyWith(queueStatus: BookingsStatus.success, queue: queue)),
+      (queue) => emit(
+        state.copyWith(queueStatus: BookingsStatus.success, queue: queue),
+      ),
     );
   }
 
-  Future<void> loadHistory() async {
-    emit(state.copyWith(historyStatus: BookingsStatus.loading));
+  Future<void> loadHistory({bool reset = false}) async {
+    emit(
+      state.copyWith(
+        historyStatus: BookingsStatus.loading,
+        history: reset ? const [] : null,
+      ),
+    );
 
     final result = await _getBookings();
 
@@ -88,10 +104,18 @@ class BookingsCubit extends Cubit<BookingsState> {
         ),
       ),
       (history) {
-        final sorted = [...history]..sort(
-          (a, b) => (b.createdAt ?? DateTime(0)).compareTo(a.createdAt ?? DateTime(0)),
+        final sorted = [...history]
+          ..sort(
+            (a, b) => (b.createdAt ?? DateTime(0)).compareTo(
+              a.createdAt ?? DateTime(0),
+            ),
+          );
+        emit(
+          state.copyWith(
+            historyStatus: BookingsStatus.success,
+            history: sorted,
+          ),
         );
-        emit(state.copyWith(historyStatus: BookingsStatus.success, history: sorted));
       },
     );
   }
@@ -105,6 +129,7 @@ class BookingsCubit extends Cubit<BookingsState> {
           pending: _replace(state.pending, booking),
           queue: _replace(state.queue, booking),
           history: _replace(state.history, booking),
+          fresh: {...state.fresh, booking.id: booking},
         ),
       );
       return booking;
@@ -207,35 +232,49 @@ class BookingsCubit extends Cubit<BookingsState> {
     );
   }
 
+  Future<void> Function()? _lastMutation;
+
+  Future<void> retryLastMutation() => _lastMutation?.call() ?? Future.value();
+
   Future<void> _mutate(int id, Future<dynamic> Function() action) async {
+    _lastMutation = () => _mutate(id, action);
     emit(state.copyWith(updatingBookingId: id));
 
     final result = await action();
 
-    result.fold(
-      (failure) => emit(
-        state.copyWith(
-          clearUpdatingBookingId: true,
-          errorMessage: failure.message,
-        ),
-      ),
-      (booking) {
-        final leftPending =
-            state.pending.any((b) => b.id == booking.id) &&
-            !booking.status.needsDecision;
-        emit(
-          state.copyWith(
-            clearUpdatingBookingId: true,
-            pending: leftPending
-                ? state.pending.where((b) => b.id != booking.id).toList()
-                : _replace(state.pending, booking),
-            queue: _replace(state.queue, booking),
-            history: _replace(state.history, booking),
-          ),
-        );
-        if (leftPending) loadQueue();
-      },
+    await result.fold(
+      (failure) => _failWithFreshBooking(id, failure.message),
+      (booking) async => _applyUpdated(booking),
     );
+  }
+
+  Future<void> _failWithFreshBooking(int id, String message) async {
+    final fresh = await _getBooking(id);
+    fresh.fold(
+      (_) => emit(
+        state.copyWith(clearUpdatingBookingId: true, errorMessage: message),
+      ),
+      (booking) => _applyUpdated(booking, errorMessage: message),
+    );
+  }
+
+  void _applyUpdated(Booking booking, {String? errorMessage}) {
+    final leftPending =
+        state.pending.any((b) => b.id == booking.id) &&
+        !booking.status.needsDecision;
+    emit(
+      state.copyWith(
+        clearUpdatingBookingId: true,
+        errorMessage: errorMessage,
+        pending: leftPending
+            ? state.pending.where((b) => b.id != booking.id).toList()
+            : _replace(state.pending, booking),
+        queue: _replace(state.queue, booking),
+        history: _replace(state.history, booking),
+        fresh: {...state.fresh, booking.id: booking},
+      ),
+    );
+    if (leftPending) loadQueue();
   }
 
   List<Booking> _replace(List<Booking> bookings, Booking updated) {

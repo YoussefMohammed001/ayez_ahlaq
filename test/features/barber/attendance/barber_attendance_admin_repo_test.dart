@@ -55,24 +55,27 @@ class _CapturingApi implements BarberAttendanceAdminApi {
 }
 
 void main() {
-  test('a correction goes out as local date time without zone or fraction', () async {
-    final api = _CapturingApi();
-    final repo = BarberAttendanceAdminRepo(api);
+  test(
+    'a correction goes out as local date time without zone or fraction',
+    () async {
+      final api = _CapturingApi();
+      final repo = BarberAttendanceAdminRepo(api);
 
-    final result = await repo.correctRecord(
-      id: 2,
-      checkInAt: DateTime(2026, 11, 2, 9, 5, 7, 123),
-      checkOutAt: DateTime(2026, 11, 2, 17),
-      note: 'forgot to check out',
-    );
+      final result = await repo.correctRecord(
+        id: 2,
+        checkInAt: DateTime(2026, 11, 2, 9, 5, 7, 123),
+        checkOutAt: DateTime(2026, 11, 2, 17),
+        note: 'forgot to check out',
+      );
 
-    expect(api.checkInAt, '2026-11-02T09:05:07');
-    expect(api.checkOutAt, '2026-11-02T17:00:00');
-    expect(api.note, 'forgot to check out');
-    final shift = result.getOrElse(() => throw StateError('failed'));
-    expect(shift.durationMinutes, 480);
-    expect(shift.adjustNote, 'forgot to check out');
-  });
+      expect(api.checkInAt, '2026-11-02T09:05:07');
+      expect(api.checkOutAt, '2026-11-02T17:00:00');
+      expect(api.note, 'forgot to check out');
+      final shift = result.getOrElse(() => throw StateError('failed'));
+      expect(shift.durationMinutes, 480);
+      expect(shift.adjustNote, 'forgot to check out');
+    },
+  );
 
   test('settings are sent with the enforce flag and the range', () async {
     final api = _CapturingApi();

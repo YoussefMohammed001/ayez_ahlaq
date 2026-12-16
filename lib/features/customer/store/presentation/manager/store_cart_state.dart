@@ -49,8 +49,10 @@ class StoreCartState extends Equatable {
   List<StoreProduct> get filteredProducts {
     final products = storefront?.products ?? const [];
     return products.where((product) {
-      final matchesCategory = categoryId == null || product.categoryId == categoryId;
-      final matchesSearch = search.isEmpty ||
+      final matchesCategory =
+          categoryId == null || product.categoryId == categoryId;
+      final matchesSearch =
+          search.isEmpty ||
           product.name.toLowerCase().contains(search.toLowerCase()) ||
           (product.brand ?? '').toLowerCase().contains(search.toLowerCase());
       return matchesCategory && matchesSearch;

@@ -4,7 +4,8 @@ class Routes {
   static const String loginScreen = '/login';
   static const String registerScreen = '/register';
   static const String merchantVerifyOtpScreen = '/merchant/register/verify';
-  static const String merchantForgotPasswordScreen = '/merchant/password/forgot';
+  static const String merchantForgotPasswordScreen =
+      '/merchant/password/forgot';
   static const String merchantResetPasswordOtpScreen =
       '/merchant/password/verify';
   static const String merchantResetPasswordScreen = '/merchant/password/reset';
@@ -12,7 +13,8 @@ class Routes {
   static const String customerLoginScreen = '/customer/login';
   static const String customerRegisterScreen = '/customer/register';
   static const String customerVerifyOtpScreen = '/customer/register/verify';
-  static const String customerForgotPasswordScreen = '/customer/password/forgot';
+  static const String customerForgotPasswordScreen =
+      '/customer/password/forgot';
   static const String customerResetPasswordOtpScreen =
       '/customer/password/verify';
   static const String customerResetPasswordScreen = '/customer/password/reset';
@@ -25,9 +27,12 @@ class Routes {
   static const String customerChooseStyleScreen = '/customer/booking/style';
   static const String customerChooseBarberScreen = '/customer/booking/barber';
   static const String customerChooseTimeScreen = '/customer/booking/time';
-  static const String customerBookingSummaryScreen = '/customer/booking/summary';
+  static const String customerBookingSummaryScreen =
+      '/customer/booking/summary';
   static const String customerBookingsScreen = '/customer/bookings';
   static const String customerBookingDetailScreen = '/customer/bookings/detail';
+  static const String customerRescheduleBookingScreen =
+      '/customer/bookings/reschedule';
   static const String customerHomeServiceDateTimeScreen =
       '/customer/homeService/dateTime';
   static const String customerHomeServiceShopListScreen =
@@ -47,12 +52,15 @@ class Routes {
   static const String customerStoreOrdersScreen = '/customer/store/orders';
   static const String customerStoreOrderDetailScreen = '/customer/store/order';
   static const String customerFavoritesScreen = '/customer/favorites';
-  static const String customerEnterInviteCodeScreen = '/customer/favorites/invite';
-  static const String customerInvitePreviewScreen = '/customer/favorites/invite/preview';
+  static const String customerEnterInviteCodeScreen =
+      '/customer/favorites/invite';
+  static const String customerInvitePreviewScreen =
+      '/customer/favorites/invite/preview';
   static const String customerNotificationsScreen = '/customer/notifications';
   static const String customerBrowseShopsScreen = '/customer/shops';
   static const String customerWalletScreen = '/customer/wallet';
-  static const String customerWalletRequestsScreen = '/customer/wallet/requests';
+  static const String customerWalletRequestsScreen =
+      '/customer/wallet/requests';
   static const String createCustomerWalletRequestScreen =
       '/customer/wallet/requests/create';
   static const String customerWalletRequestDetailScreen =
@@ -62,12 +70,14 @@ class Routes {
   static const String customerRatingsScreen = '/customer/ratings';
   static const String customerLoyaltyScreen = '/customer/loyalty';
   static const String barberLoyaltyScreen = '/barber/loyalty';
-  static const String customerAccountMenuScreen = '/customer/profile/menu/account';
+  static const String customerAccountMenuScreen =
+      '/customer/profile/menu/account';
   static const String customerBookingsAndServicesMenuScreen =
       '/customer/profile/menu/bookings-and-services';
   static const String customerAppSettingsMenuScreen =
       '/customer/profile/menu/settings';
-  static const String customerSupportMenuScreen = '/customer/profile/menu/support';
+  static const String customerSupportMenuScreen =
+      '/customer/profile/menu/support';
 
   static const String barberRoleScreen = '/barber/role';
   static const String barberLoginScreen = '/barber/login';
@@ -79,8 +89,7 @@ class Routes {
   static const String barberDeleteAccountScreen = '/barber/profile/delete';
   static const String barberShell = '/barber';
   static const String barberHoursScreen = '/barber/hours';
-  static const String barberHomeServiceSettingsScreen =
-      '/barber/homeService';
+  static const String barberHomeServiceSettingsScreen = '/barber/homeService';
   static const String barberHomeServiceHoursScreen =
       '/barber/homeService/hours';
   static const String barberHomeServiceRequestsScreen =
@@ -95,8 +104,7 @@ class Routes {
       '/barber/homeService/broadcast/requestDetail';
   static const String barberDrinksScreen = '/barber/drinks';
   static const String barberLocationScreen = '/barber/profile/location';
-  static const String barberChangePasswordScreen =
-      '/barber/profile/password';
+  static const String barberChangePasswordScreen = '/barber/profile/password';
   static const String barberDocumentsScreen = '/barber/profile/documents';
   static const String barberServicesScreen = '/barber/profile/services';
   static const String barberHaircutStylePricingScreen =
@@ -115,10 +123,10 @@ class Routes {
   static const String barberSupportMenuScreen = '/barber/profile/menu/support';
   static const String barberHelpScreen = '/barber/help';
   static const String barberAccountMenuScreen = '/barber/profile/menu/account';
-  static const String barberProfileDetailsScreen =
-      '/barber/profile/details';
+  static const String barberProfileDetailsScreen = '/barber/profile/details';
   static const String barberStoreMerchantsScreen = '/barber/store';
-  static const String barberStoreMerchantsBrowseScreen = '/barber/store/merchants';
+  static const String barberStoreMerchantsBrowseScreen =
+      '/barber/store/merchants';
   static const String barberStoreFeedProductDetailsScreen =
       '/barber/store/feed/product';
   static const String barberStoreProductsScreen = '/barber/store/products';
@@ -178,14 +186,14 @@ class Routes {
       '/barber/storefront/order';
   static const String successScreen = '/success';
   static const String aboutScreen = '/about';
+  static const String photoCropScreen = '/photo-crop';
 
   static const String merchantShell = '/merchant';
   static const String subMerchantShell = '/merchant/sub';
   static const String memberAttendanceScreen = '/merchant/sub/attendance';
   static const String memberAttendanceHistoryScreen =
       '/merchant/sub/attendance/history';
-  static const String memberChangePasswordScreen =
-      '/merchant/sub/password';
+  static const String memberChangePasswordScreen = '/merchant/sub/password';
   static const String merchantTeamAttendanceScreen =
       '/merchant/team/attendance';
   static const String merchantAttendanceSettingsScreen =
@@ -200,7 +208,8 @@ class Routes {
   static const String merchantTeamScreen = '/merchant/team';
   static const String merchantTeamMemberScreen = '/merchant/team/member';
   static const String merchantProductFormScreen = '/merchant/product/form';
-  static const String merchantProductDetailsScreen = '/merchant/product/details';
+  static const String merchantProductDetailsScreen =
+      '/merchant/product/details';
   static const String merchantCategoriesScreen = '/merchant/categories';
   static const String barberDiscountsScreen = '/barber/discounts';
   static const String barberDiscountFormScreen = '/barber/discounts/form';
@@ -209,7 +218,8 @@ class Routes {
   static const String merchantDiscountFormScreen = '/merchant/discounts/form';
   static const String merchantDiscountQuoteScreen = '/merchant/discounts/quote';
   static const String merchantEditProfileScreen = '/merchant/profile/edit';
-  static const String merchantChangePasswordScreen = '/merchant/profile/password';
+  static const String merchantChangePasswordScreen =
+      '/merchant/profile/password';
   static const String merchantPhonesScreen = '/merchant/profile/phones';
   static const String merchantLocationScreen = '/merchant/profile/location';
   static const String merchantDocumentsScreen = '/merchant/profile/documents';
@@ -226,7 +236,8 @@ class Routes {
   static const String merchantBroadcastListScreen = '/merchant/broadcast/list';
 
   static const String merchantWalletScreen = '/merchant/wallet';
-  static const String merchantWalletRequestsScreen = '/merchant/wallet/requests';
+  static const String merchantWalletRequestsScreen =
+      '/merchant/wallet/requests';
   static const String createMerchantWalletRequestScreen =
       '/merchant/wallet/requests/create';
   static const String merchantWalletRequestDetailScreen =

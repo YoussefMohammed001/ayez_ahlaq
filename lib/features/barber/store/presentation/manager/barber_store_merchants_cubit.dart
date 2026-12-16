@@ -6,7 +6,7 @@ class BarberStoreMerchantsCubit extends Cubit<BarberStoreMerchantsState> {
   final GetStoreMerchantsUseCase _getMerchants;
 
   BarberStoreMerchantsCubit(this._getMerchants)
-      : super(const BarberStoreMerchantsState());
+    : super(const BarberStoreMerchantsState());
 
   Future<void> loadMerchants({bool force = false}) async {
     if (!force && state.status == BarberStoreMerchantsStatus.success) return;

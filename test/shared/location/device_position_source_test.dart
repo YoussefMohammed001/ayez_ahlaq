@@ -6,11 +6,16 @@ import 'package:ayez_ahlaq/shared/location/data/position_gateway.dart';
 
 final _now = DateTime(2026, 11, 9, 12);
 
-Position _position(double lat, double lng, {DateTime? at}) => Position(
+Position _position(
+  double lat,
+  double lng, {
+  DateTime? at,
+  double accuracy = 5,
+}) => Position(
   latitude: lat,
   longitude: lng,
   timestamp: at ?? _now,
-  accuracy: 5,
+  accuracy: accuracy,
   altitude: 0,
   altitudeAccuracy: 0,
   heading: 0,
@@ -23,6 +28,7 @@ class _Gateway implements PositionGateway {
   Position? fresh;
   Object? freshError;
   Position? last;
+  List<Position> fixes = [];
   bool hang = false;
   int freshCalls = 0;
 
@@ -36,6 +42,9 @@ class _Gateway implements PositionGateway {
 
   @override
   Future<Position?> lastKnown() async => last;
+
+  @override
+  Stream<Position> stream() => Stream.fromIterable(fixes);
 }
 
 void main() {
@@ -82,7 +91,7 @@ void main() {
         ..last = _position(
           30.2,
           31.2,
-          at: _now.subtract(const Duration(seconds: 90)),
+          at: _now.subtract(const Duration(seconds: 20)),
         );
 
       final point = await build().resolve();
@@ -100,7 +109,7 @@ void main() {
         ..last = _position(
           30.2,
           31.2,
-          at: _now.subtract(const Duration(minutes: 3)),
+          at: _now.subtract(const Duration(seconds: 40)),
         );
 
       expect(await build().resolve(), isNull);
@@ -128,5 +137,53 @@ void main() {
     final point = await build().resolve().timeout(const Duration(seconds: 15));
 
     expect(point, isNull);
+  });
+
+  group('resolvePrecise', () {
+    test('picks the most accurate of the fixes', () async {
+      gateway.fixes = [
+        _position(30.1, 31.1, accuracy: 25),
+        _position(30.2, 31.2, accuracy: 14),
+        _position(30.3, 31.3, accuracy: 20),
+      ];
+
+      final point = await build().resolvePrecise();
+
+      expect(point?.latitude, 30.2);
+    });
+
+    test('stops at the first fix that is accurate enough', () async {
+      gateway.fixes = [
+        _position(30.1, 31.1, accuracy: 25),
+        _position(30.2, 31.2, accuracy: 8),
+        _position(30.3, 31.3, accuracy: 3),
+      ];
+
+      final point = await build().resolvePrecise();
+
+      expect(point?.latitude, 30.2);
+    });
+
+    test('ignores fixes older than fifteen seconds', () async {
+      gateway.fixes = [
+        _position(
+          30.1,
+          31.1,
+          accuracy: 2,
+          at: _now.subtract(const Duration(seconds: 40)),
+        ),
+        _position(30.2, 31.2, accuracy: 20),
+      ];
+
+      final point = await build().resolvePrecise();
+
+      expect(point?.latitude, 30.2);
+    });
+
+    test('never falls back to a last known position', () async {
+      gateway.last = _position(30.2, 31.2);
+
+      expect(await build().resolvePrecise(), isNull);
+    });
   });
 }

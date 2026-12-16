@@ -32,8 +32,6 @@ class BarberDrinksApi {
   }
 
   Future<Either<Failure, dynamic>> deleteDrink(int id) {
-    return _networkService.deleteData(
-      endPoint: EndPoints.barberDrinkById(id),
-    );
+    return _networkService.deleteData(endPoint: EndPoints.barberDrinkById(id));
   }
 }

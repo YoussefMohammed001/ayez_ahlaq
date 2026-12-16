@@ -33,7 +33,6 @@ enum OrderStatus {
     OrderStatus.cancelled => 'CANCELLED',
   };
 
-
   bool get isTerminal =>
       this == OrderStatus.delivered ||
       this == OrderStatus.rejected ||

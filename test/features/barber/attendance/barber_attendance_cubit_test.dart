@@ -108,6 +108,7 @@ class _FakeLocationRepo implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async => result;
 
   @override
@@ -172,20 +173,23 @@ void main() {
     expect(cubit.state.current.onShift, false);
   });
 
-  test('range off and no location still checks in without coordinates', () async {
-    location = _FakeLocationRepo(
-      const DeviceLocationResult(LocationAvailability.permissionDenied),
-    );
-    final cubit = build();
-    await cubit.load();
+  test(
+    'range off and no location still checks in without coordinates',
+    () async {
+      location = _FakeLocationRepo(
+        const DeviceLocationResult(LocationAvailability.permissionDenied),
+      );
+      final cubit = build();
+      await cubit.load();
 
-    final done = await cubit.checkIn();
+      final done = await cubit.checkIn();
 
-    expect(done, true);
-    expect(repo.checkInCalls, 1);
-    expect(repo.lastLat, isNull);
-    expect(repo.lastLng, isNull);
-  });
+      expect(done, true);
+      expect(repo.checkInCalls, 1);
+      expect(repo.lastLat, isNull);
+      expect(repo.lastLng, isNull);
+    },
+  );
 
   test('a server rejection keeps the message and the old state', () async {
     repo.checkInResult = Left(

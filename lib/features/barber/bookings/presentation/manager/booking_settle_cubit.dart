@@ -34,7 +34,8 @@ class BookingSettleCubit extends Cubit<BookingSettleState> {
           errorMessage: failure.message,
         ),
       ),
-      (_) => emit(const BookingSettleState(status: BookingSettleStatus.success)),
+      (_) =>
+          emit(const BookingSettleState(status: BookingSettleStatus.success)),
     );
   }
 }

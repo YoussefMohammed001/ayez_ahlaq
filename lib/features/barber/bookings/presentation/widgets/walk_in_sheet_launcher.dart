@@ -21,10 +21,16 @@ Future<void> showAddWalkInSheet(BuildContext context) {
     builder: (_) => MultiBlocProvider(
       providers: [
         BlocProvider.value(value: context.read<BookingsCubit>()),
-        BlocProvider.value(value: context.read<BarberStorefrontProductsCubit>()),
-        BlocProvider.value(value: SessionScope.cubit<BarberDrinksCubit>()..loadDrinks()),
+        BlocProvider.value(
+          value: context.read<BarberStorefrontProductsCubit>(),
+        ),
+        BlocProvider.value(
+          value: SessionScope.cubit<BarberDrinksCubit>()..loadDrinks(),
+        ),
         BlocProvider(create: (_) => sl<WalkInOptionsCubit>()..loadOptions()),
-        BlocProvider(create: (_) => sl<ShopHaircutStylesCubit>()..loadHaircutStyles()),
+        BlocProvider(
+          create: (_) => sl<ShopHaircutStylesCubit>()..loadHaircutStyles(),
+        ),
       ],
       child: AddWalkInSheet(isOwner: isOwner, ownBarberId: profile?.id),
     ),

@@ -10,6 +10,7 @@ import '../models/discount_model.dart';
 import '../models/discount_quote_model.dart';
 import '../models/discount_shop_model.dart';
 import '../requests/discount_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantDiscountsRepo implements IMerchantDiscountsRepo {
   final MerchantDiscountsApi _api;
@@ -19,19 +20,19 @@ class MerchantDiscountsRepo implements IMerchantDiscountsRepo {
   @override
   Future<Either<Failure, List<Discount>>> getDiscounts() async {
     final result = await _api.getDiscounts();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, Discount>> getDiscountById(int id) async {
     final result = await _api.getDiscountById(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, List<DiscountShop>>> getShops() async {
     final result = await _api.getShops();
-    return result.map((response) {
+    return result.mapSafe((response) {
       final data = response['data'] as List? ?? const [];
       return data
           .map<DiscountShop>(
@@ -46,7 +47,7 @@ class MerchantDiscountsRepo implements IMerchantDiscountsRepo {
     DiscountRequest request,
   ) async {
     final result = await _api.createDiscount(request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -55,13 +56,13 @@ class MerchantDiscountsRepo implements IMerchantDiscountsRepo {
     DiscountRequest request,
   ) async {
     final result = await _api.updateDiscount(id, request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> closeDiscount(int id) async {
     final result = await _api.closeDiscount(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<Discount> _mapList(dynamic response) {
@@ -87,7 +88,7 @@ class MerchantDiscountsRepo implements IMerchantDiscountsRepo {
           .toList(),
     );
 
-    return result.map(
+    return result.mapSafe(
       (response) => DiscountQuoteModel.fromJson(
         response['data'] as Map<String, dynamic>? ?? const {},
       ),

@@ -6,6 +6,7 @@ import '../../domain/entities/storefront_order_status.dart';
 import '../../domain/repos/i_barber_storefront_orders_repo.dart';
 import '../apis/barber_storefront_orders_api.dart';
 import '../models/storefront_order_model.dart';
+import '../../../../../../core/error/safe_either.dart';
 
 class BarberStorefrontOrdersRepo implements IBarberStorefrontOrdersRepo {
   final BarberStorefrontOrdersApi _api;
@@ -15,19 +16,19 @@ class BarberStorefrontOrdersRepo implements IBarberStorefrontOrdersRepo {
   @override
   Future<Either<Failure, List<StorefrontOrder>>> getOrders() async {
     final result = await _api.getOrders();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, StorefrontOrder>> getOrder(int id) async {
     final result = await _api.getOrder(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, StorefrontOrder>> acceptOrder(int id) async {
     final result = await _api.acceptOrder(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -36,7 +37,7 @@ class BarberStorefrontOrdersRepo implements IBarberStorefrontOrdersRepo {
     String reason,
   ) async {
     final result = await _api.rejectOrder(id, reason);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -45,7 +46,7 @@ class BarberStorefrontOrdersRepo implements IBarberStorefrontOrdersRepo {
     StorefrontOrderStatus status,
   ) async {
     final result = await _api.advanceStatus(id, status);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   List<StorefrontOrder> _mapList(dynamic response) {

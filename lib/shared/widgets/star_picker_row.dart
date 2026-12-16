@@ -6,7 +6,11 @@ class StarPickerRow extends StatelessWidget {
   final int stars;
   final ValueChanged<int> onChanged;
 
-  const StarPickerRow({super.key, required this.stars, required this.onChanged});
+  const StarPickerRow({
+    super.key,
+    required this.stars,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {

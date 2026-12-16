@@ -16,8 +16,7 @@ class BarberDrinksState extends Equatable {
     this.isSubmitting = false,
   });
 
-  bool get isEmpty =>
-      status == BarberDrinksStatus.success && drinks.isEmpty;
+  bool get isEmpty => status == BarberDrinksStatus.success && drinks.isEmpty;
 
   BarberDrinksState copyWith({
     BarberDrinksStatus? status,

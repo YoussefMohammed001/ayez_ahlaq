@@ -18,5 +18,12 @@ class BarberReview extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, stars, note, customerName, bookingId, createdAt];
+  List<Object?> get props => [
+    id,
+    stars,
+    note,
+    customerName,
+    bookingId,
+    createdAt,
+  ];
 }

@@ -12,6 +12,7 @@ import '../../../../../shared/user_type.dart';
 import '../../domain/repos/i_barber_auth_repo.dart';
 import '../apis/barber_auth_api.dart';
 import '../requests/barber_register_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberAuthRepo implements IBarberAuthRepo {
   final BarberAuthApi _api;
@@ -58,7 +59,7 @@ class BarberAuthRepo implements IBarberAuthRepo {
   @override
   Future<Either<Failure, String>> resendRegisterOtp(String phone) async {
     final result = await _api.resendRegisterOtp(phone);
-    return result.map(
+    return result.mapSafe(
       (response) => response['message'] as String? ?? S().otpResentMessage,
     );
   }
@@ -66,7 +67,7 @@ class BarberAuthRepo implements IBarberAuthRepo {
   @override
   Future<Either<Failure, Unit>> forgotPassword(String phone) async {
     final result = await _api.forgotPassword(phone);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -75,7 +76,7 @@ class BarberAuthRepo implements IBarberAuthRepo {
     String code,
   ) async {
     final result = await _api.verifyPasswordOtp(phone, code);
-    return result.map(
+    return result.mapSafe(
       (response) => PasswordResetTicket(
         resetToken: response['data']?['resetToken'] as String? ?? '',
       ),
@@ -88,7 +89,7 @@ class BarberAuthRepo implements IBarberAuthRepo {
     String newPassword,
   ) async {
     final result = await _api.resetPassword(resetToken, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -98,7 +99,7 @@ class BarberAuthRepo implements IBarberAuthRepo {
     Either<Failure, dynamic> result,
     String phone,
   ) async {
-    final session = result.flatMap(
+    final session = result.flatMapSafe(
       (response) => requireDataMap(response).map(AuthSessionModel.fromJson),
     );
 

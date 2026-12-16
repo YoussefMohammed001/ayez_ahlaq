@@ -9,9 +9,7 @@ class BarberHomeServiceHoursApi {
   BarberHomeServiceHoursApi(this._networkService);
 
   Future<Either<Failure, dynamic>> getHours() {
-    return _networkService.getData(
-      endPoint: EndPoints.barberHomeServiceHours,
-    );
+    return _networkService.getData(endPoint: EndPoints.barberHomeServiceHours);
   }
 
   Future<Either<Failure, dynamic>> updateHours(

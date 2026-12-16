@@ -72,7 +72,10 @@ class MerchantCategoriesScreen extends StatelessWidget {
                     ),
                   ),
                   SectionTitle(
-                    title: S().myCategoriesCount(state.own.length, categoryLimit),
+                    title: S().myCategoriesCount(
+                      state.own.length,
+                      categoryLimit,
+                    ),
                     actionLabel: state.own.length < categoryLimit
                         ? S().addAction
                         : null,

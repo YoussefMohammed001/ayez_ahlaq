@@ -23,7 +23,11 @@ class QuantityPickerTrigger extends StatelessWidget {
   final List<QuantityPickerChip> chips;
   final VoidCallback onTap;
 
-  const QuantityPickerTrigger({super.key, required this.chips, required this.onTap});
+  const QuantityPickerTrigger({
+    super.key,
+    required this.chips,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,10 @@ class QuantityPickerTrigger extends StatelessWidget {
                           key: ValueKey(chip.id),
                           label: Text(
                             '${chip.quantity}× ${chip.label} · ${S().currencyEgp(chip.price * chip.quantity)}',
-                            style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurface),
+                            style: TextStyle(
+                              fontSize: 11.5.sp,
+                              color: scheme.onSurface,
+                            ),
                           ),
                           onDeleted: chip.onRemove,
                           backgroundColor: scheme.surfaceContainerHighest,
@@ -73,11 +80,20 @@ class QuantityPickerTrigger extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    chips.isEmpty ? S().walkInPickerNoneSelected : S().walkInPickerAddMore,
-                    style: TextStyle(fontSize: 13.sp, color: scheme.onSurfaceVariant),
+                    chips.isEmpty
+                        ? S().walkInPickerNoneSelected
+                        : S().walkInPickerAddMore,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
-                Icon(Icons.chevron_right, size: 20.r, color: scheme.onSurfaceVariant),
+                Icon(
+                  Icons.chevron_right,
+                  size: 20.r,
+                  color: scheme.onSurfaceVariant,
+                ),
               ],
             ),
           ),

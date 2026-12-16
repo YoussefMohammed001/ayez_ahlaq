@@ -23,7 +23,9 @@ class OrderItemsCard extends StatelessWidget {
             _buildTotalRow(
               context,
               order.orderDiscountPercent != null
-                  ? S().orderDiscountWithPercentLabel(order.orderDiscountPercent!)
+                  ? S().orderDiscountWithPercentLabel(
+                      order.orderDiscountPercent!,
+                    )
                   : S().orderDiscountLabel,
               S().currencyEgp(order.orderDiscount),
               isNegative: true,

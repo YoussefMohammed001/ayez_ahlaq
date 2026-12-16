@@ -48,7 +48,10 @@ class ShopHaircutStyleRow extends StatelessWidget {
                       : S().haircutStylePriceDeltaLine(style.priceDelta),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -61,7 +64,10 @@ class ShopHaircutStyleRow extends StatelessWidget {
               color: scheme.onSurfaceVariant,
             ),
           ),
-          ToggleSwitch(value: style.active, onTap: () => onToggleActive(!style.active)),
+          ToggleSwitch(
+            value: style.active,
+            onTap: () => onToggleActive(!style.active),
+          ),
         ],
       ),
     );

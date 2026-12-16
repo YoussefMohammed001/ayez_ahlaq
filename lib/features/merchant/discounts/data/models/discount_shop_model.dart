@@ -1,11 +1,7 @@
 import '../../domain/entities/discount_shop.dart';
 
 class DiscountShopModel extends DiscountShop {
-  const DiscountShopModel({
-    required super.id,
-    required super.name,
-    super.area,
-  });
+  const DiscountShopModel({required super.id, required super.name, super.area});
 
   factory DiscountShopModel.fromJson(Map<String, dynamic> json) {
     return DiscountShopModel(

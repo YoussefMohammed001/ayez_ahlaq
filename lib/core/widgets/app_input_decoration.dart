@@ -8,10 +8,7 @@ class AppInputDecoration {
 
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(
-        color: Theme.of(context).hintColor,
-        fontSize: 13.sp,
-      ),
+      hintStyle: TextStyle(color: Theme.of(context).hintColor, fontSize: 13.sp),
       filled: true,
       fillColor: scheme.surfaceContainer,
       border: _border(scheme.outline),

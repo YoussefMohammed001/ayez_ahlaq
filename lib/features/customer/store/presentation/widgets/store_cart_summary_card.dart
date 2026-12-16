@@ -9,7 +9,11 @@ class StoreCartSummaryCard extends StatelessWidget {
   final StoreCart cart;
   final bool isUpdating;
 
-  const StoreCartSummaryCard({super.key, required this.cart, this.isUpdating = false});
+  const StoreCartSummaryCard({
+    super.key,
+    required this.cart,
+    this.isUpdating = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +26,16 @@ class StoreCartSummaryCard extends StatelessWidget {
         child: Column(
           children: [
             if (hasDelivery) ...[
-              _buildRow(context, S().orderTotal, S().currencyEgp(cart.subtotal)),
-              _buildRow(context, S().deliveryFeeOrderLabel, S().currencyEgp(cart.deliveryFee)),
+              _buildRow(
+                context,
+                S().orderTotal,
+                S().currencyEgp(cart.subtotal),
+              ),
+              _buildRow(
+                context,
+                S().deliveryFeeOrderLabel,
+                S().currencyEgp(cart.deliveryFee),
+              ),
               SizedBox(height: 6.h),
             ],
             _buildRow(
@@ -38,7 +50,12 @@ class StoreCartSummaryCard extends StatelessWidget {
     );
   }
 
-  Widget _buildRow(BuildContext context, String label, String value, {bool emphasize = false}) {
+  Widget _buildRow(
+    BuildContext context,
+    String label,
+    String value, {
+    bool emphasize = false,
+  }) {
     final scheme = context.colorScheme;
 
     return Padding(

@@ -19,8 +19,7 @@ class DashboardDocumentsAlert extends StatelessWidget {
           previous.missingRequiredCount != current.missingRequiredCount ||
           previous.missingOptionalCount != current.missingOptionalCount,
       builder: (context, state) {
-        final missing =
-            state.missingRequiredCount + state.missingOptionalCount;
+        final missing = state.missingRequiredCount + state.missingOptionalCount;
 
         if (missing <= 0) {
           return showAllClear

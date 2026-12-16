@@ -28,10 +28,7 @@ class BarberDocumentsCubit extends Cubit<BarberDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return null;
       },
@@ -57,10 +54,7 @@ class BarberDocumentsCubit extends Cubit<BarberDocumentsState> {
         ),
       ),
       (documents) => emit(
-        state.copyWith(
-          status: DocumentsStatus.success,
-          documents: documents,
-        ),
+        state.copyWith(status: DocumentsStatus.success, documents: documents),
       ),
     );
   }
@@ -73,19 +67,13 @@ class BarberDocumentsCubit extends Cubit<BarberDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return false;
       },
       (document) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            documents: _replace(document),
-          ),
+          state.copyWith(busyIds: _without(id), documents: _replace(document)),
         );
         return true;
       },
@@ -100,17 +88,12 @@ class BarberDocumentsCubit extends Cubit<BarberDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return false;
       },
       (_) {
-        emit(
-          state.copyWith(busyIds: _without(id), documents: _clearFile(id)),
-        );
+        emit(state.copyWith(busyIds: _without(id), documents: _clearFile(id)));
         return true;
       },
     );

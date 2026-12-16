@@ -5,6 +5,7 @@ import '../../domain/entities/purchase_order.dart';
 import '../../domain/repos/i_merchant_orders_repo.dart';
 import '../apis/merchant_orders_api.dart';
 import '../models/purchase_order_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantOrdersRepo implements IMerchantOrdersRepo {
   final MerchantOrdersApi _api;
@@ -16,19 +17,19 @@ class MerchantOrdersRepo implements IMerchantOrdersRepo {
     OrderStatus? status,
   }) async {
     final result = await _api.getOrders(status: status);
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, PurchaseOrder>> getOrder(int id) async {
     final result = await _api.getOrder(id);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, PurchaseOrder>> acceptOrder(int id) async {
     final result = await _api.acceptOrder(id);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
@@ -37,7 +38,7 @@ class MerchantOrdersRepo implements IMerchantOrdersRepo {
     String reason,
   ) async {
     final result = await _api.rejectOrder(id, reason);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
@@ -46,13 +47,15 @@ class MerchantOrdersRepo implements IMerchantOrdersRepo {
     OrderStatus status,
   ) async {
     final result = await _api.advanceStatus(id, status);
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   List<PurchaseOrder> _mapList(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map<PurchaseOrder>((e) => PurchaseOrderModel.fromJson(e as Map<String, dynamic>))
+        .map<PurchaseOrder>(
+          (e) => PurchaseOrderModel.fromJson(e as Map<String, dynamic>),
+        )
         .toList();
   }
 

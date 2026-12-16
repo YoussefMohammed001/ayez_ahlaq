@@ -16,8 +16,14 @@ import 'package:ayez_ahlaq/firebase_options_dev.dart';
 import 'package:ayez_ahlaq/shared/user_type.dart';
 
 const _prefix = String.fromEnvironment('SHOT_PREFIX', defaultValue: 'shot');
-const _phone = String.fromEnvironment('BARBER_PHONE', defaultValue: '01008451421');
-const _password = String.fromEnvironment('BARBER_PASSWORD', defaultValue: '1234567');
+const _phone = String.fromEnvironment(
+  'BARBER_PHONE',
+  defaultValue: '01008451421',
+);
+const _password = String.fromEnvironment(
+  'BARBER_PASSWORD',
+  defaultValue: '1234567',
+);
 
 const _screens = <(String, String)>[
   ('shop_menu', Routes.barberShopMenuScreen),
@@ -64,8 +70,14 @@ void main() {
 
     await UserHelpers.setUserType(UserType.barber);
     final prefs = sl<PreferencesStorage>();
-    await prefs.putBoolean(key: PreferencesKeys.barberOwnerTourSeen, value: true);
-    await prefs.putBoolean(key: PreferencesKeys.barberTeamTourSeen, value: true);
+    await prefs.putBoolean(
+      key: PreferencesKeys.barberOwnerTourSeen,
+      value: true,
+    );
+    await prefs.putBoolean(
+      key: PreferencesKeys.barberTeamTourSeen,
+      value: true,
+    );
 
     await binding.convertFlutterSurfaceToImage();
 

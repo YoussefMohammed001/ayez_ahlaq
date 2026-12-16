@@ -31,7 +31,11 @@ class MoneyPinResetBanner extends StatelessWidget {
             _isRejected
                 ? S().moneyPinResetRejectedTitle
                 : S().moneyPinResetPendingTitle,
-            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5.sp, color: color),
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 13.5.sp,
+              color: color,
+            ),
           ),
           SizedBox(height: 6.h),
           Text(

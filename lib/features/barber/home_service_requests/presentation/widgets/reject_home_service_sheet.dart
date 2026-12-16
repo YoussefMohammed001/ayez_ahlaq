@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../../../../shared/widgets/reject_reason_field.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/widgets/app_input_decoration.dart';
 import '../../../../../core/widgets/primary_cta_button.dart';
 import '../../../../../core/widgets/section_title.dart';
-import '../../../../../core/extensions/ext_theme.dart';
 import '../../../../../generated/l10n.dart';
 import '../manager/home_service_requests_cubit.dart';
 
@@ -31,6 +30,7 @@ class RejectHomeServiceSheet extends StatefulWidget {
 class _RejectHomeServiceSheetState extends State<RejectHomeServiceSheet> {
   final _controller = TextEditingController();
   bool _submitting = false;
+  bool _showRequired = false;
 
   @override
   void dispose() {
@@ -40,13 +40,18 @@ class _RejectHomeServiceSheetState extends State<RejectHomeServiceSheet> {
 
   Future<void> _submit() async {
     final reason = _controller.text.trim();
-    if (_submitting || reason.isEmpty) return;
+    if (_submitting) return;
+    if (reason.isEmpty) {
+      setState(() => _showRequired = true);
+      return;
+    }
 
     setState(() => _submitting = true);
 
-    final rejected = await context
-        .read<HomeServiceRequestsCubit>()
-        .reject(widget.requestId, reason);
+    final rejected = await context.read<HomeServiceRequestsCubit>().reject(
+      widget.requestId,
+      reason,
+    );
 
     if (!mounted) return;
     if (rejected) {
@@ -70,14 +75,12 @@ class _RejectHomeServiceSheetState extends State<RejectHomeServiceSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionTitle(title: S().rejectReason),
-          TextField(
+          RejectReasonField(
             controller: _controller,
-            maxLines: 3,
-            style: TextStyle(
-              color: context.colorScheme.onSurface,
-              fontSize: 13.5.sp,
-            ),
-            decoration: AppInputDecoration.build(context, S().rejectReasonHint),
+            showRequired: _showRequired,
+            onEdited: () {
+              if (_showRequired) setState(() => _showRequired = false);
+            },
           ),
           SizedBox(height: 16.h),
           PrimaryCtaButton(

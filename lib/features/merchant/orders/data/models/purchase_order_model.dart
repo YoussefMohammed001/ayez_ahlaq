@@ -31,6 +31,10 @@ class PurchaseOrderModel extends PurchaseOrder {
     super.deliveryAddress,
     super.deliveryLat,
     super.deliveryLng,
+    super.shopPhone,
+    super.barberPhone,
+    super.shopAddress,
+    super.shopArea,
   });
 
   factory PurchaseOrderModel.fromJson(Map<String, dynamic> json) {
@@ -42,9 +46,12 @@ class PurchaseOrderModel extends PurchaseOrder {
     return PurchaseOrderModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
       code: json['code'] as String? ?? '#${json['id'] ?? ''}',
-      shopName: json['shopName'] as String? ?? json['shop']?['name'] as String? ?? '',
+      shopName:
+          json['shopName'] as String? ?? json['shop']?['name'] as String? ?? '',
       barberName:
-          json['barberName'] as String? ?? json['barber']?['name'] as String? ?? '',
+          json['barberName'] as String? ??
+          json['barber']?['name'] as String? ??
+          '',
       items: items
           .map((e) => OrderItemModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -52,12 +59,12 @@ class PurchaseOrderModel extends PurchaseOrder {
       orderDiscount: (json['orderDiscount'] as num?)?.toInt() ?? 0,
       total: total,
       deliveryFee: deliveryFee,
-      grandTotal:
-          (json['grandTotal'] as num?)?.toInt() ?? total + deliveryFee,
+      grandTotal: (json['grandTotal'] as num?)?.toInt() ?? total + deliveryFee,
       status: OrderStatus.fromApi(json['status'] as String?),
-      fulfilmentType: FulfilmentType.fromApi(json['fulfillmentType'] as String?),
-      nextStatuses:
-          next.map((e) => OrderStatus.fromApi(e as String?)).toList(),
+      fulfilmentType: FulfilmentType.fromApi(
+        json['fulfillmentType'] as String?,
+      ),
+      nextStatuses: next.map((e) => OrderStatus.fromApi(e as String?)).toList(),
       createdAt: DateTime.tryParse(json['createdAt'] as String? ?? ''),
       orderDate: DateTime.tryParse(json['orderDate'] as String? ?? ''),
       acceptedAt: DateTime.tryParse(json['acceptedAt'] as String? ?? ''),
@@ -71,6 +78,10 @@ class PurchaseOrderModel extends PurchaseOrder {
       deliveryAddress: json['deliveryAddress'] as String?,
       deliveryLat: (json['deliveryLat'] as num?)?.toDouble(),
       deliveryLng: (json['deliveryLng'] as num?)?.toDouble(),
+      shopPhone: json['shopPhone'] as String?,
+      barberPhone: json['barberPhone'] as String?,
+      shopAddress: json['shopAddress'] as String?,
+      shopArea: json['shopArea'] as String?,
     );
   }
 }

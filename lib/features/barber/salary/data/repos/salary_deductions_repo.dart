@@ -8,6 +8,7 @@ import '../../domain/repos/i_salary_deductions_repo.dart';
 import '../apis/salary_deductions_api.dart';
 import '../models/salary_deduction_model.dart';
 import '../models/salary_deductions_page_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class SalaryDeductionsRepo implements ISalaryDeductionsRepo {
   static const _pageSize = 20;
@@ -19,19 +20,19 @@ class SalaryDeductionsRepo implements ISalaryDeductionsRepo {
   @override
   Future<Either<Failure, int>> pendingCount() async {
     final result = await _api.pendingCount();
-    return result.flatMap((response) => _intOf(response, 'pending'));
+    return result.flatMapSafe((response) => _intOf(response, 'pending'));
   }
 
   @override
   Future<Either<Failure, int>> getGraceMinutes() async {
     final result = await _api.getSetting();
-    return result.flatMap((response) => _intOf(response, 'graceMinutes'));
+    return result.flatMapSafe((response) => _intOf(response, 'graceMinutes'));
   }
 
   @override
   Future<Either<Failure, int>> setGraceMinutes(int minutes) async {
     final result = await _api.setSetting(minutes);
-    return result.flatMap((response) => _intOf(response, 'graceMinutes'));
+    return result.flatMapSafe((response) => _intOf(response, 'graceMinutes'));
   }
 
   @override
@@ -48,7 +49,7 @@ class SalaryDeductionsRepo implements ISalaryDeductionsRepo {
       barberId: barberId,
       month: month,
     );
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           requireDataMap(response).map(SalaryDeductionsPageModel.fromJson),
     );
@@ -61,7 +62,7 @@ class SalaryDeductionsRepo implements ISalaryDeductionsRepo {
     String? note,
   }) async {
     final result = await _api.decide(id, waive: waive, note: note);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(SalaryDeductionModel.fromJson),
     );
   }

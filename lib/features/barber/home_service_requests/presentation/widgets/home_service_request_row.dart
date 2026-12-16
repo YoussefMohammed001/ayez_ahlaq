@@ -84,7 +84,10 @@ class HomeServiceRequestRow extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              StatusBadge(label: request.status.label, tone: request.status.tone),
+              StatusBadge(
+                label: request.status.label,
+                tone: request.status.tone,
+              ),
               Text(
                 S().currencyEgp(total),
                 style: TextStyle(

@@ -47,7 +47,9 @@ class DiscountCard extends StatelessWidget {
                   ),
                 ),
                 StatusBadge(
-                  label: discount.liveNow ? S().discountLive : S().discountClosed,
+                  label: discount.liveNow
+                      ? S().discountLive
+                      : S().discountClosed,
                   tone: discount.liveNow ? BadgeTone.open : BadgeTone.muted,
                 ),
               ],
@@ -74,7 +76,9 @@ class DiscountCard extends StatelessWidget {
                   child: Text(
                     discount.isAllShops
                         ? S().allShops
-                        : discount.shops.map((s) => s.name).join(S().listSeparator),
+                        : discount.shops
+                              .map((s) => s.name)
+                              .join(S().listSeparator),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

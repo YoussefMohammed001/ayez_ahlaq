@@ -95,7 +95,10 @@ class BarberStoreFeedCubit extends Cubit<BarberStoreFeedState> {
 
   void filterByCategory(int? categoryId) {
     emit(
-      state.copyWith(categoryId: categoryId, clearCategoryId: categoryId == null),
+      state.copyWith(
+        categoryId: categoryId,
+        clearCategoryId: categoryId == null,
+      ),
     );
     load(force: true);
   }

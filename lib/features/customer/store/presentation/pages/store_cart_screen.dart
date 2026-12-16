@@ -59,7 +59,9 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
       context.go(
         Routes.successScreen,
         extra: SuccessScreenArgs(
-          message: (message == null || message.isEmpty) ? S().orderPlaced : message,
+          message: (message == null || message.isEmpty)
+              ? S().orderPlaced
+              : message,
           doneRoute: Routes.customerShell,
         ),
       );
@@ -74,13 +76,17 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
       appBar: AppTopBar(title: S().cartTitle),
       body: BlocConsumer<StoreCartCubit, StoreCartState>(
         listenWhen: (previous, current) =>
-            current.errorMessage != null && current.errorMessage != previous.errorMessage,
+            current.errorMessage != null &&
+            current.errorMessage != previous.errorMessage,
         listener: (context, state) => showError(state.errorMessage!),
         builder: (context, state) {
           final cubit = context.read<StoreCartCubit>();
 
           if (state.isEmpty) {
-            return AppEmptyState(icon: Icons.shopping_cart_outlined, title: S().cartEmpty);
+            return AppEmptyState(
+              icon: Icons.shopping_cart_outlined,
+              title: S().cartEmpty,
+            );
           }
 
           return ListView(
@@ -89,8 +95,11 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
               for (final line in state.cart.lines)
                 StoreCartLineRow(
                   line: line,
-                  onQuantityChanged: (quantity) =>
-                      cubit.setQuantity(line.productId, line.minOrderQty, quantity),
+                  onQuantityChanged: (quantity) => cubit.setQuantity(
+                    line.productId,
+                    line.minOrderQty,
+                    quantity,
+                  ),
                 ),
               StoreFulfillmentSection(
                 cart: state.cart,
@@ -107,7 +116,11 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
                 onChanged: cubit.setPaymentMethod,
               ),
               SectionTitle(title: S().orderNoteTitle),
-              AppTextField(controller: _noteController, hint: S().orderNoteHint, maxLines: 3),
+              AppTextField(
+                controller: _noteController,
+                hint: S().orderNoteHint,
+                maxLines: 3,
+              ),
               SizedBox(height: 12.h),
               StoreCartSummaryCard(
                 cart: state.cart,

@@ -41,8 +41,15 @@ class StorefrontProductThumbnail extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: corner),
-      child: Icon(Icons.inventory_2_outlined, size: size * 0.4, color: scheme.onSurfaceVariant),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest,
+        borderRadius: corner,
+      ),
+      child: Icon(
+        Icons.inventory_2_outlined,
+        size: size * 0.4,
+        color: scheme.onSurfaceVariant,
+      ),
     );
   }
 }

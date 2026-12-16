@@ -7,6 +7,7 @@ import '../../domain/repos/i_barber_earnings_repo.dart';
 import '../apis/barber_earnings_api.dart';
 import '../models/earnings_model.dart';
 import '../models/member_client_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberEarningsRepo implements IBarberEarningsRepo {
   final BarberEarningsApi _api;
@@ -16,13 +17,13 @@ class BarberEarningsRepo implements IBarberEarningsRepo {
   @override
   Future<Either<Failure, Earnings>> getEarnings() async {
     final result = await _api.getEarnings();
-    return result.flatMap(_mapEarnings);
+    return result.flatMapSafe(_mapEarnings);
   }
 
   @override
   Future<Either<Failure, Earnings>> getMemberEarnings(int memberId) async {
     final result = await _api.getMemberEarnings(memberId);
-    return result.flatMap(_mapEarnings);
+    return result.flatMapSafe(_mapEarnings);
   }
 
   Either<Failure, Earnings> _mapEarnings(dynamic response) {
@@ -36,7 +37,7 @@ class BarberEarningsRepo implements IBarberEarningsRepo {
     required String to,
   }) async {
     final result = await _api.getMemberClients(memberId, from: from, to: to);
-    return result.map((response) {
+    return result.mapSafe((response) {
       final data = response['data'] as List? ?? const [];
       return data
           .map((e) => MemberClientModel.fromJson(e as Map<String, dynamic>))

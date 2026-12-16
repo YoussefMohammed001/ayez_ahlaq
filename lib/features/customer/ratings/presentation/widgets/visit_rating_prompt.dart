@@ -21,10 +21,8 @@ class VisitRatingPrompt {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => BlocProvider.value(
-        value: cubit,
-        child: const VisitRatingSheet(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: cubit, child: const VisitRatingSheet()),
     );
 
     final submitted = cubit.state.status == PendingVisitRatingStatus.submitted;

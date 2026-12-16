@@ -16,7 +16,9 @@ class MoneyOccurrenceModel extends MoneyOccurrence {
       description: json['description'] as String? ?? '',
       amount: (json['amount'] as num?)?.toInt() ?? 0,
       direction: MoneyDirection.fromApi(json['direction'] as String?),
-      occurrenceDate: DateTime.tryParse(json['occurrenceDate'] as String? ?? ''),
+      occurrenceDate: DateTime.tryParse(
+        json['occurrenceDate'] as String? ?? '',
+      ),
     );
   }
 }

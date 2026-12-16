@@ -32,8 +32,7 @@ class HaircutStylePriceSheet extends StatefulWidget {
   }
 
   @override
-  State<HaircutStylePriceSheet> createState() =>
-      _HaircutStylePriceSheetState();
+  State<HaircutStylePriceSheet> createState() => _HaircutStylePriceSheetState();
 }
 
 class _HaircutStylePriceSheetState extends State<HaircutStylePriceSheet> {
@@ -66,7 +65,9 @@ class _HaircutStylePriceSheetState extends State<HaircutStylePriceSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
         decoration: BoxDecoration(
@@ -85,10 +86,9 @@ class _HaircutStylePriceSheetState extends State<HaircutStylePriceSheet> {
                 AppTextField(
                   controller: _priceDeltaController,
                   hint: S().haircutStylePriceDeltaHint,
-                  validator: (v) =>
-                      int.tryParse((v ?? '').trim()) == null
-                          ? S().haircutStylePriceDeltaInvalid
-                          : null,
+                  validator: (v) => int.tryParse((v ?? '').trim()) == null
+                      ? S().haircutStylePriceDeltaInvalid
+                      : null,
                 ),
                 SizedBox(height: 12.h),
                 Row(

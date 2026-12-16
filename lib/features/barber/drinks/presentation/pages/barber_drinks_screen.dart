@@ -78,7 +78,8 @@ class BarberDrinksScreen extends StatelessWidget {
                     for (final drink in state.drinks)
                       DrinkRow(
                         drink: drink,
-                        onEdit: () => DrinkFormSheet.show(context, drink: drink),
+                        onEdit: () =>
+                            DrinkFormSheet.show(context, drink: drink),
                         onRemove: () => _confirmRemove(context, drink),
                       ),
                 ],

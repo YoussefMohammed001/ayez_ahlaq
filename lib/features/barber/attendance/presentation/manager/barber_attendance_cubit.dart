@@ -58,7 +58,7 @@ class BarberAttendanceCubit extends Cubit<BarberAttendanceState> {
   Future<bool> checkIn() async {
     emit(state.copyWith(isSubmitting: true));
 
-    final location = await _getLocation();
+    final location = await _getLocation(precise: true);
     final point = location.point;
 
     if (point == null && state.current.config.enforced) {

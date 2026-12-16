@@ -20,7 +20,10 @@ class StoreProductThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NetworkImageWithAppIconFallback(
-      endPoint: EndPoints.customerShopStorefrontProductImage(shopId, product.id),
+      endPoint: EndPoints.customerShopStorefrontProductImage(
+        shopId,
+        product.id,
+      ),
       hasImage: product.hasImage,
       width: size,
       height: size,

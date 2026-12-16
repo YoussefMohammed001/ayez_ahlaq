@@ -8,9 +8,7 @@ class StoreFeedPageModel extends StoreFeedPage {
     final items = json['items'] as List? ?? const [];
     return StoreFeedPageModel(
       items: items
-          .map(
-            (e) => StoreFeedProductModel.fromJson(e as Map<String, dynamic>),
-          )
+          .map((e) => StoreFeedProductModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       nextCursor: json['nextCursor'] as String?,
     );

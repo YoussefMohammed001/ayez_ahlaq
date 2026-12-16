@@ -24,11 +24,11 @@ class SubHomeLatestOrders extends StatelessWidget {
     return BlocBuilder<MerchantOrdersCubit, MerchantOrdersState>(
       builder: (context, state) {
         if (state.status == OrdersStatus.initial ||
-            (state.status == OrdersStatus.loading && state.orders.isEmpty)) {
+            (state.status == OrdersStatus.loading && state.allOrders.isEmpty)) {
           return const SizedBox.shrink();
         }
 
-        final latest = SubHomeSummary.latestOrdersOf(state.orders, _shown);
+        final latest = SubHomeSummary.latestOrdersOf(state.allOrders, _shown);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

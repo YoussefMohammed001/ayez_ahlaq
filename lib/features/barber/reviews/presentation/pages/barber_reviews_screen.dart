@@ -31,7 +31,10 @@ class BarberReviewsScreen extends StatelessWidget {
           if (state.status == BarberReviewsStatus.failure && summary == null) {
             return RefreshableStateView(
               onRefresh: cubit.loadReviews,
-              child: AppErrorState(message: state.errorMessage, onRetry: cubit.loadReviews),
+              child: AppErrorState(
+                message: state.errorMessage,
+                onRetry: cubit.loadReviews,
+              ),
             );
           }
 
@@ -42,7 +45,10 @@ class BarberReviewsScreen extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
               children: [
-                ReviewsSummaryCard(average: summary.average, count: summary.count),
+                ReviewsSummaryCard(
+                  average: summary.average,
+                  count: summary.count,
+                ),
                 SizedBox(height: 18.h),
                 if (summary.reviews.isEmpty)
                   Padding(
@@ -54,7 +60,8 @@ class BarberReviewsScreen extends StatelessWidget {
                     ),
                   )
                 else
-                  for (final review in summary.reviews) ReviewRow(review: review),
+                  for (final review in summary.reviews)
+                    ReviewRow(review: review),
               ],
             ),
           );

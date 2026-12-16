@@ -60,7 +60,11 @@ AttendanceFeatureStatus _feature({
   'pendingRequest': pending,
 });
 
-Widget _host(FakeFeatureRepo repo, AttendanceFeatureStatus feature, VoidCallback onChanged) {
+Widget _host(
+  FakeFeatureRepo repo,
+  AttendanceFeatureStatus feature,
+  VoidCallback onChanged,
+) {
   final cubit = AttendanceFeatureRequestCubit(
     RequestAttendanceFeatureUseCase(repo),
     CancelAttendanceFeatureRequestUseCase(repo),
@@ -92,15 +96,23 @@ Future<void> _tall(WidgetTester tester) async {
   addTearDown(tester.view.reset);
 }
 
-Finder _inDialog(String label) =>
-    find.descendant(of: find.byType(AppConfirmDialog), matching: find.text(label));
+Finder _inDialog(String label) => find.descendant(
+  of: find.byType(AppConfirmDialog),
+  matching: find.text(label),
+);
 
 void main() {
   testWidgets('a team member only reads the message and has no action', (
     tester,
   ) async {
     await _tall(tester);
-    await tester.pumpWidget(_host(FakeFeatureRepo(), _feature(owner: false, canRequest: false), () {}));
+    await tester.pumpWidget(
+      _host(
+        FakeFeatureRepo(),
+        _feature(owner: false, canRequest: false),
+        () {},
+      ),
+    );
 
     expect(find.text(S().attendanceFeatureLockedTitle), findsOneWidget);
     expect(find.text('رسالة الخادم'), findsOneWidget);
@@ -141,7 +153,9 @@ void main() {
 
   testWidgets('a price of zero is not shown', (tester) async {
     await _tall(tester);
-    await tester.pumpWidget(_host(FakeFeatureRepo(), _feature(price: 0), () {}));
+    await tester.pumpWidget(
+      _host(FakeFeatureRepo(), _feature(price: 0), () {}),
+    );
 
     expect(find.textContaining(S().attendanceFeaturePrice('0')), findsNothing);
     expect(find.byType(PrimaryCtaButton), findsOneWidget);
@@ -159,7 +173,11 @@ void main() {
         _feature(
           state: 'PENDING',
           canRequest: false,
-          pending: {'id': 2, 'status': 'PENDING', 'createdAt': '2026-11-04T08:07:45'},
+          pending: {
+            'id': 2,
+            'status': 'PENDING',
+            'createdAt': '2026-11-04T08:07:45',
+          },
         ),
         () => changed++,
       ),
@@ -226,7 +244,9 @@ void main() {
 
   testWidgets('an expired subscription offers a renewal', (tester) async {
     await _tall(tester);
-    await tester.pumpWidget(_host(FakeFeatureRepo(), _feature(state: 'EXPIRED'), () {}));
+    await tester.pumpWidget(
+      _host(FakeFeatureRepo(), _feature(state: 'EXPIRED'), () {}),
+    );
 
     expect(find.text(S().attendanceFeatureExpiredTitle), findsOneWidget);
     expect(find.text(S().attendanceFeatureRenewAction), findsOneWidget);
@@ -237,7 +257,9 @@ void main() {
     tester,
   ) async {
     await _tall(tester);
-    await tester.pumpWidget(_host(FakeFeatureRepo(), _feature(canRequest: false), () {}));
+    await tester.pumpWidget(
+      _host(FakeFeatureRepo(), _feature(canRequest: false), () {}),
+    );
 
     expect(find.byType(PrimaryCtaButton), findsNothing);
     expect(find.text(S().attendanceFeatureRequestsLink), findsOneWidget);

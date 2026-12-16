@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/helpers/alerts.dart';
 import '../../../../../core/routes/route_paths.dart';
 import '../../../../../core/routes/scoped_cubits/customer_scoped_cubits.dart';
 import '../../../../../core/widgets/app_top_bar.dart';
@@ -16,6 +15,7 @@ import '../manager/booking_flow_cubit.dart';
 import '../manager/booking_flow_state.dart';
 import '../manager/my_bookings_state.dart';
 import '../widgets/booking_confirm_dialog.dart';
+import '../widgets/booking_submit_failure_handler.dart';
 import '../widgets/booking_summary_card.dart';
 import '../widgets/booking_summary_options.dart';
 
@@ -100,10 +100,11 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         ),
       );
     }
-    if (state.status == BookingFlowStatus.failure &&
-        state.errorMessage != null) {
-      showError(state.errorMessage!);
-    }
+    BookingSubmitFailureHandler.handle(
+      context,
+      state,
+      useLoyaltyReward: _rewardApplies(context, state),
+    );
   }
 
   Widget _content(BuildContext context, BookingFlowState state) {

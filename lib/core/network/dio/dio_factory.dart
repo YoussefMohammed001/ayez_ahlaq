@@ -14,13 +14,14 @@ import '../interceptors/authorization_interceptor.dart';
 class DioFactory {
   static Dio createBare(
     AuthorizationInterceptor authInterceptor, {
-    Duration timeout = const Duration(seconds: 60),
+    Duration timeout = const Duration(seconds: 45),
   }) {
     final dio = Dio(
       BaseOptions(
         baseUrl: AppStrings.baseUrl,
         connectTimeout: timeout,
         receiveTimeout: timeout,
+        sendTimeout: timeout,
       ),
     );
 

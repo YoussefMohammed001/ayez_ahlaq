@@ -40,8 +40,9 @@ class _BarberStorefrontDeliveryScreenState
     _hydrated = true;
     _offered = settings.offered;
     _feeController.text = settings.fee > 0 ? '${settings.fee}' : '';
-    _freeOverController.text =
-        settings.hasFreeThreshold ? '${settings.freeOver}' : '';
+    _freeOverController.text = settings.hasFreeThreshold
+        ? '${settings.freeOver}'
+        : '';
   }
 
   Future<void> _submit() async {
@@ -71,7 +72,10 @@ class _BarberStorefrontDeliveryScreenState
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<BarberStorefrontDeliveryCubit, BarberStorefrontDeliveryState>(
+    return BlocBuilder<
+      BarberStorefrontDeliveryCubit,
+      BarberStorefrontDeliveryState
+    >(
       builder: (context, state) {
         if (state.status == StorefrontDeliveryStatus.loading) {
           return const Center(child: CircularProgressIndicator());

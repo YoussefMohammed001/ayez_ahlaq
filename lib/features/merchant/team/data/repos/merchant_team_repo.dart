@@ -8,6 +8,7 @@ import '../../domain/repos/i_merchant_team_repo.dart';
 import '../apis/merchant_team_api.dart';
 import '../models/merchant_member_model.dart';
 import '../models/merchant_members_page_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantTeamRepo implements IMerchantTeamRepo {
   final MerchantTeamApi _api;
@@ -20,7 +21,7 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
     required int size,
   }) async {
     final result = await _api.getMembers(page: page, size: size);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           requireDataMap(response).map(MerchantMembersPageModel.fromJson),
     );
@@ -29,7 +30,7 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
   @override
   Future<Either<Failure, MerchantMember>> getMember(int id) async {
     final result = await _api.getMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -48,7 +49,7 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
       'canManageProducts': permissions.canManageProducts,
       'canSell': permissions.canSell,
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -63,7 +64,7 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
       'phoneNumber': ?phoneNumber,
       'salary': ?salary,
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -72,7 +73,7 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
     double salary,
   ) async {
     final result = await _api.setSalary(id, salary);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -84,31 +85,31 @@ class MerchantTeamRepo implements IMerchantTeamRepo {
       'canManageProducts': permissions.canManageProducts,
       'canSell': permissions.canSell,
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, MerchantMember>> blockMember(int id) async {
     final result = await _api.blockMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, MerchantMember>> activateMember(int id) async {
     final result = await _api.activateMember(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> resetPassword(int id) async {
     final result = await _api.resetPassword(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteMember(int id) async {
     final result = await _api.deleteMember(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   Either<Failure, MerchantMember> _mapOne(dynamic response) {

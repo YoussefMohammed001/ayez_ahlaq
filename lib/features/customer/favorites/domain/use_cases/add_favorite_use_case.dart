@@ -7,5 +7,6 @@ class AddFavoriteUseCase {
 
   AddFavoriteUseCase(this._repo);
 
-  Future<Either<Failure, Unit>> call(int barberId) => _repo.addFavorite(barberId);
+  Future<Either<Failure, Unit>> call(int barberId) =>
+      _repo.addFavorite(barberId);
 }

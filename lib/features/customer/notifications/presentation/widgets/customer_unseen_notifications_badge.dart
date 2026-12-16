@@ -10,7 +10,8 @@ class CustomerUnseenNotificationsBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CustomerNotificationsCubit, CustomerNotificationsState>(
-      buildWhen: (previous, current) => previous.unseenCount != current.unseenCount,
+      buildWhen: (previous, current) =>
+          previous.unseenCount != current.unseenCount,
       builder: (context, state) => CountBadge(count: state.unseenCount),
     );
   }

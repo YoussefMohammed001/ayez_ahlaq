@@ -63,16 +63,19 @@ void main() {
   );
 
   group('request and cancel', () {
-    test('a request that goes through is reported and stops the busy state', () async {
-      final cubit = requestCubit();
+    test(
+      'a request that goes through is reported and stops the busy state',
+      () async {
+        final cubit = requestCubit();
 
-      final done = await cubit.requestFeature();
+        final done = await cubit.requestFeature();
 
-      expect(done, true);
-      expect(repo.requestCalls, 1);
-      expect(cubit.state.isSubmitting, false);
-      expect(cubit.state.errorMessage, isNull);
-    });
+        expect(done, true);
+        expect(repo.requestCalls, 1);
+        expect(cubit.state.isSubmitting, false);
+        expect(cubit.state.errorMessage, isNull);
+      },
+    );
 
     test('a refused request keeps the server message', () async {
       repo.requestResult = Left(

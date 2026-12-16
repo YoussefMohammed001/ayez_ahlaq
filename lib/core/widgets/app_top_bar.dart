@@ -15,14 +15,18 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   final PreferredSizeWidget? bottom;
   final VoidCallback? onBack;
 
-  const AppTopBar({super.key, required this.title, this.trailing,
-  this.viewLeading = true,
-  this.bottom,
-  this.onBack,
+  const AppTopBar({
+    super.key,
+    required this.title,
+    this.trailing,
+    this.viewLeading = true,
+    this.bottom,
+    this.onBack,
   });
 
   @override
-  Size get preferredSize => Size.fromHeight(56.h + (bottom?.preferredSize.height ?? 0));
+  Size get preferredSize =>
+      Size.fromHeight(56.h + (bottom?.preferredSize.height ?? 0));
 
   String get _homeShellRoute => switch (UserHelpers.userType) {
     UserType.customer => Routes.customerShell,
@@ -33,21 +37,23 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      leading:
-      viewLeading ?
-      IconButton(
-        icon: Icon(
-          Icons.arrow_back_ios,
-          color: context.colorScheme.onSurface,
-        ),
-        onPressed: onBack ?? () {
-          if (context.canPop()) {
-            context.pop();
-          } else {
-            context.go(_homeShellRoute);
-          }
-        },
-      ) : SizedBox(),
+      leading: viewLeading
+          ? IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: context.colorScheme.onSurface,
+              ),
+              onPressed:
+                  onBack ??
+                  () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(_homeShellRoute);
+                    }
+                  },
+            )
+          : SizedBox(),
       title: Text(title, style: HeadingStyles.h4),
       actions: trailing == null ? null : [trailing!, SizedBox(width: 8.w)],
       bottom: bottom,

@@ -19,7 +19,7 @@ class SubHomeLoadStatus {
               member.status == MyMemberStatus.loading)) ||
       (!attendance.hasLoaded &&
           attendance.status != MemberAttendanceStatus.failure) ||
-      (orders.orders.isEmpty &&
+      (orders.allOrders.isEmpty &&
           (orders.status == OrdersStatus.initial ||
               orders.status == OrdersStatus.loading)) ||
       (products.products.isEmpty &&

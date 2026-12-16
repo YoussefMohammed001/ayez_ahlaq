@@ -41,7 +41,8 @@ class StorefrontProductModel extends StorefrontProduct {
           : null,
       imageSource: ProductImageSource.fromApi(json['imageSource'] as String?),
       imageIds:
-          (json['imageIds'] as List?)?.map((e) => e as int).toList() ?? const [],
+          (json['imageIds'] as List?)?.map((e) => e as int).toList() ??
+          const [],
     );
   }
 }

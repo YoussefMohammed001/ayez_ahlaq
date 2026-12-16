@@ -1,7 +1,14 @@
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/pending_merchant_rating.dart';
 
-enum PendingMerchantRatingStatus { initial, checking, ready, submitting, submitted, failure }
+enum PendingMerchantRatingStatus {
+  initial,
+  checking,
+  ready,
+  submitting,
+  submitted,
+  failure,
+}
 
 class PendingMerchantRatingState extends Equatable {
   final PendingMerchantRatingStatus status;

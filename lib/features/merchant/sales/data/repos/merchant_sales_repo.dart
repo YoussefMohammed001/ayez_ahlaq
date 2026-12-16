@@ -10,6 +10,7 @@ import '../../domain/repos/i_merchant_sales_repo.dart';
 import '../apis/merchant_sales_api.dart';
 import '../models/sale_model.dart';
 import '../models/sales_page_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantSalesRepo implements IMerchantSalesRepo {
   final MerchantSalesApi _api;
@@ -29,7 +30,7 @@ class MerchantSalesRepo implements IMerchantSalesRepo {
           {'productId': line.productId, 'quantity': line.quantity},
       ],
     });
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -38,7 +39,7 @@ class MerchantSalesRepo implements IMerchantSalesRepo {
     required int size,
   }) async {
     final result = await _api.getSales(page: page, size: size);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(SalesPageModel.fromJson),
     );
   }
@@ -46,13 +47,13 @@ class MerchantSalesRepo implements IMerchantSalesRepo {
   @override
   Future<Either<Failure, Sale>> cancelSale(int id) async {
     final result = await _api.cancelSale(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, List<PaymentMethod>>> getPaymentMethods() async {
     final result = await _api.getPaymentMethods();
-    return result.map(_methodsFrom);
+    return result.mapSafe(_methodsFrom);
   }
 
   Either<Failure, Sale> _mapOne(dynamic response) =>

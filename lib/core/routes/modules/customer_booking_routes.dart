@@ -10,7 +10,11 @@ import '../../../features/customer/booking/presentation/pages/choose_barber_scre
 import '../../../features/customer/booking/presentation/pages/choose_service_screen.dart';
 import '../../../features/customer/booking/presentation/pages/choose_style_screen.dart';
 import '../../../features/customer/booking/presentation/pages/choose_time_screen.dart';
+import '../../../features/customer/booking/presentation/manager/reschedule_booking_cubit.dart';
 import '../../../features/customer/booking/presentation/pages/my_bookings_screen.dart';
+import '../../../features/customer/booking/presentation/pages/reschedule_booking_screen.dart';
+import '../../../features/customer/booking/domain/entities/customer_booking.dart';
+import '../../di/sl.dart';
 import '../route_paths.dart';
 import '../scoped_cubits/customer_scoped_cubits.dart';
 import '../route_guards.dart';
@@ -71,6 +75,15 @@ final List<RouteBase> customerBookingRoutes = [
           bookingId: state.extra as int,
         ),
       ),
+    ),
+  ),
+  GoRoute(
+    path: Routes.customerRescheduleBookingScreen,
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<CustomerBooking>(state),
+    builder: (_, state) => BlocProvider(
+      create: (_) => sl<RescheduleBookingCubit>(),
+      child: RescheduleBookingScreen(booking: state.extra as CustomerBooking),
     ),
   ),
 ];

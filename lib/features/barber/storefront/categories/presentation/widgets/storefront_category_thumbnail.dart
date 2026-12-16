@@ -42,8 +42,15 @@ class StorefrontCategoryThumbnail extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: corner),
-      child: Icon(Icons.category_outlined, size: size * 0.45, color: context.semantic.accentSoft),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: corner,
+      ),
+      child: Icon(
+        Icons.category_outlined,
+        size: size * 0.45,
+        color: context.semantic.accentSoft,
+      ),
     );
   }
 }

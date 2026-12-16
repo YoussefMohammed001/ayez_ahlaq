@@ -7,7 +7,8 @@ class AttendanceRangeValidator {
   static String? Function(String?) of({required bool Function() enforced}) =>
       (text) {
         final value = text?.trim() ?? '';
-        if (value.isEmpty) return enforced() ? S().attendanceRangeInvalid : null;
+        if (value.isEmpty)
+          return enforced() ? S().attendanceRangeInvalid : null;
 
         final meters = int.tryParse(value);
         final valid = meters != null && AttendanceRangeRules.isValid(meters);

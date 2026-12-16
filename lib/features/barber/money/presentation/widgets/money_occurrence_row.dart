@@ -32,11 +32,16 @@ class MoneyOccurrenceRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(occurrence.description, style: TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  occurrence.description,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
                 SizedBox(height: 4.h),
                 Text(
                   occurrence.amount.toString(),
-                  style: TextStyle(color: isAdd ? Colors.green : Colors.redAccent),
+                  style: TextStyle(
+                    color: isAdd ? Colors.green : Colors.redAccent,
+                  ),
                 ),
               ],
             ),

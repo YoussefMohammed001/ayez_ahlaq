@@ -46,8 +46,9 @@ class MemberPermissionsSection extends StatelessWidget {
                   BarberPermissions(
                     canViewRevenue: permissions.canViewRevenue,
                     canCloseBookings: !permissions.canCloseBookings,
-                    canMarkPaid:
-                        permissions.canCloseBookings ? false : permissions.canMarkPaid,
+                    canMarkPaid: permissions.canCloseBookings
+                        ? false
+                        : permissions.canMarkPaid,
                   ),
                 ),
               ),

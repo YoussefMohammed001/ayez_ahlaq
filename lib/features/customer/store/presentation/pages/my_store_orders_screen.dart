@@ -69,14 +69,20 @@ class _MyStoreOrdersScreenState extends State<MyStoreOrdersScreen> {
         if (state.status == StoreOrdersStatus.failure && state.orders.isEmpty) {
           return RefreshableStateView(
             onRefresh: cubit.loadOrders,
-            child: AppErrorState(message: state.errorMessage, onRetry: cubit.loadOrders),
+            child: AppErrorState(
+              message: state.errorMessage,
+              onRetry: cubit.loadOrders,
+            ),
           );
         }
 
         if (state.visibleOrders.isEmpty) {
           return RefreshableStateView(
             onRefresh: cubit.loadOrders,
-            child: AppEmptyState(icon: Icons.receipt_long_outlined, title: S().noOrdersYet),
+            child: AppEmptyState(
+              icon: Icons.receipt_long_outlined,
+              title: S().noOrdersYet,
+            ),
           );
         }
 
@@ -89,7 +95,10 @@ class _MyStoreOrdersScreenState extends State<MyStoreOrdersScreen> {
               final order = state.visibleOrders[index];
               return StoreOrderRow(
                 order: order,
-                onTap: () => context.push(Routes.customerStoreOrderDetailScreen, extra: order),
+                onTap: () => context.push(
+                  Routes.customerStoreOrderDetailScreen,
+                  extra: order,
+                ),
               );
             },
           ),

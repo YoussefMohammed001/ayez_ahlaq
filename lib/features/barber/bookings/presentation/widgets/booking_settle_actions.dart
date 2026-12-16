@@ -104,8 +104,10 @@ class _BookingSettleActionsState extends State<BookingSettleActions> {
                 ),
                 onPressed: state.isSubmitting
                     ? null
-                    : () =>
-                        _confirmAndSubmit(context, BookingSettleDecision.cancel),
+                    : () => _confirmAndSubmit(
+                        context,
+                        BookingSettleDecision.cancel,
+                      ),
                 child: Text(S().settleCancel),
               ),
             ],

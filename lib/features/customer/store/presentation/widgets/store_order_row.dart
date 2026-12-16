@@ -34,12 +34,19 @@ class StoreOrderRow extends StatelessWidget {
                 child: Text(
                   '${order.code} · ${order.shopName}',
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
               ),
               Text(
                 RelativeDateLabel.format(order.createdAt),
-                style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 10.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -63,7 +70,10 @@ class StoreOrderRow extends StatelessWidget {
               SizedBox(width: 4.w),
               Text(
                 order.fulfillmentType.label,
-                style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -74,7 +84,11 @@ class StoreOrderRow extends StatelessWidget {
               StatusBadge(label: order.status.label, tone: order.status.tone),
               Text(
                 S().currencyEgp(order.total),
-                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.semantic.accentSoft,
+                ),
               ),
             ],
           ),

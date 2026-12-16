@@ -22,7 +22,10 @@ class MoneyEntryRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(entry.description, style: TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  entry.description,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
                 if (date != null) ...[
                   SizedBox(height: 4.h),
                   Text(

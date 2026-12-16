@@ -35,17 +35,18 @@ void main() {
     expect(text.textDirection, TextDirection.ltr);
   });
 
-  testWidgets('without an override the value follows the surrounding direction', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      _host(
-        const InfoRow(icon: Icons.store, label: 'shop', value: 'Men Club'),
-      ),
-    );
+  testWidgets(
+    'without an override the value follows the surrounding direction',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          const InfoRow(icon: Icons.store, label: 'shop', value: 'Men Club'),
+        ),
+      );
 
-    final text = tester.widget<Text>(find.text('Men Club'));
+      final text = tester.widget<Text>(find.text('Men Club'));
 
-    expect(text.textDirection, isNull);
-  });
+      expect(text.textDirection, isNull);
+    },
+  );
 }

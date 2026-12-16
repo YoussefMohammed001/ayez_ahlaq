@@ -94,7 +94,10 @@ class WalletRequestFormBody extends StatelessWidget {
               showWithdrawMethodError: showWithdrawMethodError,
             ),
             SizedBox(height: 20.h),
-            WalletRequestSubmitButton(status: state.status, onPressed: onSubmit),
+            WalletRequestSubmitButton(
+              status: state.status,
+              onPressed: onSubmit,
+            ),
           ],
         );
       },

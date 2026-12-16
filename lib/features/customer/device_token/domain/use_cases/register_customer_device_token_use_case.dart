@@ -12,6 +12,5 @@ class RegisterCustomerDeviceTokenUseCase {
     String platform, {
     double? lat,
     double? lng,
-  }) =>
-      _repo.register(token, platform, lat: lat, lng: lng);
+  }) => _repo.register(token, platform, lat: lat, lng: lng);
 }

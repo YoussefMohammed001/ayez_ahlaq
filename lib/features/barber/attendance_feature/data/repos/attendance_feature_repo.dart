@@ -8,6 +8,7 @@ import '../../domain/repos/i_attendance_feature_repo.dart';
 import '../apis/attendance_feature_api.dart';
 import '../models/attendance_feature_requests_page_model.dart';
 import '../models/attendance_feature_status_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class AttendanceFeatureRepo implements IAttendanceFeatureRepo {
   static const _pageSize = 20;
@@ -33,13 +34,13 @@ class AttendanceFeatureRepo implements IAttendanceFeatureRepo {
   @override
   Future<Either<Failure, Unit>> requestFeature() async {
     final result = await _api.requestFeature();
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, Unit>> cancelRequest(int id) async {
     final result = await _api.cancelRequest(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -47,7 +48,7 @@ class AttendanceFeatureRepo implements IAttendanceFeatureRepo {
     required int page,
   }) async {
     final result = await _api.getRequests(page: page, size: _pageSize);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(
         response,
       ).map(AttendanceFeatureRequestsPageModel.fromJson),

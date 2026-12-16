@@ -17,7 +17,11 @@ class StoreProductPriceRow extends StatelessWidget {
     if (product.isOutOfStock) {
       return Text(
         S().outOfStock,
-        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: context.semantic.warning),
+        style: TextStyle(
+          fontSize: 18.sp,
+          fontWeight: FontWeight.w800,
+          color: context.semantic.warning,
+        ),
       );
     }
 
@@ -25,7 +29,11 @@ class StoreProductPriceRow extends StatelessWidget {
       children: [
         Text(
           S().currencyEgp(product.effectivePrice),
-          style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+          style: TextStyle(
+            fontSize: 20.sp,
+            fontWeight: FontWeight.w800,
+            color: context.semantic.accentSoft,
+          ),
         ),
         if (product.isDiscounted) ...[
           SizedBox(width: 8.w),

@@ -9,6 +9,7 @@ class BarberRegisterUseCase {
 
   BarberRegisterUseCase(this._repo);
 
-  Future<Either<Failure, RegisterOutcome>> call(BarberRegisterRequest request) =>
-      _repo.register(request);
+  Future<Either<Failure, RegisterOutcome>> call(
+    BarberRegisterRequest request,
+  ) => _repo.register(request);
 }

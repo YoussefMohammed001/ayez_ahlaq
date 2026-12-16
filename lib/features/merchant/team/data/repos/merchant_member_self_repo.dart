@@ -7,6 +7,7 @@ import '../../domain/entities/merchant_member.dart';
 import '../../domain/repos/i_merchant_member_self_repo.dart';
 import '../apis/merchant_member_self_api.dart';
 import '../models/merchant_member_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantMemberSelfRepo implements IMerchantMemberSelfRepo {
   final MerchantMemberSelfApi _api;
@@ -16,7 +17,7 @@ class MerchantMemberSelfRepo implements IMerchantMemberSelfRepo {
   @override
   Future<Either<Failure, MerchantMember>> getMe() async {
     final result = await _api.getMe();
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(MerchantMemberModel.fromJson),
     );
   }
@@ -24,7 +25,7 @@ class MerchantMemberSelfRepo implements IMerchantMemberSelfRepo {
   @override
   Future<Either<Failure, List<WorkingDay>>> getMyHours() async {
     final result = await _api.getMyHours();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
@@ -33,7 +34,7 @@ class MerchantMemberSelfRepo implements IMerchantMemberSelfRepo {
     String newPassword,
   ) async {
     final result = await _api.changePassword(currentPassword, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<WorkingDay> _mapMany(dynamic response) {

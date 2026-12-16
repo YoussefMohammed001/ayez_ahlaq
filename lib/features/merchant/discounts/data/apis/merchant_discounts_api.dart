@@ -14,7 +14,9 @@ class MerchantDiscountsApi {
   }
 
   Future<Either<Failure, dynamic>> getDiscountById(int id) {
-    return _networkService.getData(endPoint: EndPoints.merchantDiscountById(id));
+    return _networkService.getData(
+      endPoint: EndPoints.merchantDiscountById(id),
+    );
   }
 
   Future<Either<Failure, dynamic>> getShops() {

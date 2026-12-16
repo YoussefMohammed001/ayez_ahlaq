@@ -5,7 +5,11 @@ class MoneyPinLockOnExit extends StatefulWidget {
   final MoneyPinCubit pinCubit;
   final Widget child;
 
-  const MoneyPinLockOnExit({super.key, required this.pinCubit, required this.child});
+  const MoneyPinLockOnExit({
+    super.key,
+    required this.pinCubit,
+    required this.child,
+  });
 
   @override
   State<MoneyPinLockOnExit> createState() => _MoneyPinLockOnExitState();

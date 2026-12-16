@@ -7,24 +7,33 @@ class MerchantCustomersCubit extends Cubit<MerchantCustomersState> {
 
   final GetMerchantCustomersUseCase _getCustomers;
 
-  MerchantCustomersCubit(this._getCustomers) : super(const MerchantCustomersState());
+  MerchantCustomersCubit(this._getCustomers)
+    : super(const MerchantCustomersState());
 
   Future<void> loadCustomers() async {
     emit(state.copyWith(status: MerchantCustomersStatus.loading));
 
-    final result = await _getCustomers(page: 0, size: pageSize, query: state.query);
+    final result = await _getCustomers(
+      page: 0,
+      size: pageSize,
+      query: state.query,
+    );
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: MerchantCustomersStatus.failure,
-        errorMessage: failure.message,
-      )),
-      (page) => emit(state.copyWith(
-        status: MerchantCustomersStatus.success,
-        customers: page.content,
-        page: page.page,
-        hasMore: page.hasMore,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: MerchantCustomersStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (page) => emit(
+        state.copyWith(
+          status: MerchantCustomersStatus.success,
+          customers: page.content,
+          page: page.page,
+          hasMore: page.hasMore,
+        ),
+      ),
     );
   }
 
@@ -48,16 +57,20 @@ class MerchantCustomersCubit extends Cubit<MerchantCustomersState> {
     );
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: MerchantCustomersStatus.success,
-        errorMessage: failure.message,
-      )),
-      (page) => emit(state.copyWith(
-        status: MerchantCustomersStatus.success,
-        customers: [...state.customers, ...page.content],
-        page: page.page,
-        hasMore: page.hasMore,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: MerchantCustomersStatus.success,
+          errorMessage: failure.message,
+        ),
+      ),
+      (page) => emit(
+        state.copyWith(
+          status: MerchantCustomersStatus.success,
+          customers: [...state.customers, ...page.content],
+          page: page.page,
+          hasMore: page.hasMore,
+        ),
+      ),
     );
   }
 }

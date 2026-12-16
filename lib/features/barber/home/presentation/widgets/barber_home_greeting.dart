@@ -1,7 +1,8 @@
 import '../../../../../core/helpers/greeting_label.dart';
 import 'package:flutter/material.dart';
+import '../../../../../shared/widgets/greeting_avatar.dart';
+import '../../../../../shared/widgets/greeting_name_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/theme/heading_styles.dart';
 import '../../../../../core/theme/styles.dart';
 import '../../../../../shared/tour/tour_target.dart';
 import '../../../../../shared/widgets/notifications_icon_button.dart';
@@ -52,14 +53,7 @@ class BarberHomeGreeting extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 2.h),
-              Text(
-                shopName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: HeadingStyles.h4.copyWith(
-                  color: context.colorScheme.onSurface,
-                ),
-              ),
+              GreetingNameText(name: shopName),
             ],
           ),
         ),
@@ -73,12 +67,13 @@ class BarberHomeGreeting extends StatelessWidget {
         SizedBox(width: 14.w),
         GestureDetector(
           onTap: onAvatarTap,
-          child: BarberShopPhotoAvatar(
-            initials: shopName.isEmpty
-                ? S().avatarFallback
-                : shopName.substring(0, 1),
-            canEdit: false,
-            size: 44,
+          child: GreetingAvatar(
+            name: shopName,
+            builder: (initials, _) => BarberShopPhotoAvatar(
+              initials: initials,
+              canEdit: false,
+              size: 44,
+            ),
           ),
         ),
       ],

@@ -44,8 +44,11 @@ class _AuthorizedNetworkImageState extends State<AuthorizedNetworkImage> {
       });
 
   bool _requiresClientHeader() {
-    final userType = sl<PreferencesStorage>().getString(key: PreferencesKeys.userType);
-    return userType == UserType.barber.name || userType == UserType.customer.name;
+    final userType = sl<PreferencesStorage>().getString(
+      key: PreferencesKeys.userType,
+    );
+    return userType == UserType.barber.name ||
+        userType == UserType.customer.name;
   }
 
   @override

@@ -68,7 +68,9 @@ class _MapLocationPickerSheetState extends State<MapLocationPickerSheet> {
 
   Future<void> _goToMyLocation({bool silent = false}) async {
     final location = await _cubit.locateMe(silent: silent);
-    if (location != null) _mapController.animateTo(location);
+    if (location == null) return;
+    _center = location;
+    _mapController.animateTo(location);
   }
 
   Future<void> _confirm() async {
@@ -162,8 +164,7 @@ class _MapLocationPickerSheetState extends State<MapLocationPickerSheet> {
         initialZoom: _cubit.hasInitialLocation ? 16 : 14,
         controller: _mapController,
         onCameraMove: (point) {
-          _center = point;
-          _cubit.onCameraMove(point);
+          if (_cubit.onCameraMove(point)) _center = point;
         },
         onCameraIdle: () => _cubit.onCameraIdle(_center),
         onMyLocation: _goToMyLocation,

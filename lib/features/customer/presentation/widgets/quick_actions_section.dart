@@ -32,7 +32,8 @@ class QuickActionsSection extends StatelessWidget {
                   label: S().homeServiceShopListTitle,
                   onTap: () => GuestGuard.run(
                     context,
-                    () => context.push(Routes.customerHomeServiceDateTimeScreen),
+                    () =>
+                        context.push(Routes.customerHomeServiceDateTimeScreen),
                   ),
                 ),
               ),

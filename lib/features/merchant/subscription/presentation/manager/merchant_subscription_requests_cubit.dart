@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/use_cases/get_merchant_subscription_requests_use_case.dart';
 import 'merchant_subscription_requests_state.dart';
 
-class MerchantSubscriptionRequestsCubit extends Cubit<MerchantSubscriptionRequestsState> {
+class MerchantSubscriptionRequestsCubit
+    extends Cubit<MerchantSubscriptionRequestsState> {
   final GetMerchantSubscriptionRequestsUseCase _getRequests;
 
   MerchantSubscriptionRequestsCubit(this._getRequests)

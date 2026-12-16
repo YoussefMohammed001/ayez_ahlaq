@@ -76,7 +76,8 @@ void main() {
                 child: AttendanceSettingsForm(
                   settings: settings,
                   isSubmitting: false,
-                  onSave: (enforced, range) async => saved.add((enforced, range)),
+                  onSave: (enforced, range) async =>
+                      saved.add((enforced, range)),
                 ),
               ),
             ),

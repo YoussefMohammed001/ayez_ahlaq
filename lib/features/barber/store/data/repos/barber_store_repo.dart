@@ -14,6 +14,7 @@ import '../models/store_merchant_model.dart';
 import '../models/store_order_model.dart';
 import '../models/store_product_model.dart';
 import '../models/store_quote_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberStoreRepo implements IBarberStoreRepo {
   final BarberStoreApi _api;
@@ -23,7 +24,7 @@ class BarberStoreRepo implements IBarberStoreRepo {
   @override
   Future<Either<Failure, List<StoreMerchant>>> getMerchants() async {
     final result = await _api.getMerchants();
-    return result.map(_mapMerchants);
+    return result.mapSafe(_mapMerchants);
   }
 
   @override
@@ -31,13 +32,13 @@ class BarberStoreRepo implements IBarberStoreRepo {
     int merchantId,
   ) async {
     final result = await _api.getMerchantProducts(merchantId);
-    return result.map(_mapProducts);
+    return result.mapSafe(_mapProducts);
   }
 
   @override
   Future<Either<Failure, Cart>> getCart() async {
     final result = await _api.getCart();
-    return result.flatMap(_mapCart);
+    return result.flatMapSafe(_mapCart);
   }
 
   @override
@@ -49,7 +50,7 @@ class BarberStoreRepo implements IBarberStoreRepo {
           .map((e) => {'productId': e.key, 'quantity': e.value})
           .toList(),
     });
-    return result.flatMap(_mapCart);
+    return result.flatMapSafe(_mapCart);
   }
 
   @override
@@ -65,7 +66,7 @@ class BarberStoreRepo implements IBarberStoreRepo {
           .toList(),
       if (fulfillmentType != null) 'fulfillmentType': fulfillmentType.toApi(),
     });
-    return result.flatMap(_mapQuote);
+    return result.flatMapSafe(_mapQuote);
   }
 
   @override
@@ -93,25 +94,27 @@ class BarberStoreRepo implements IBarberStoreRepo {
   @override
   Future<Either<Failure, List<StoreOrder>>> getOrders() async {
     final result = await _api.getOrders();
-    return result.map(_mapOrders);
+    return result.mapSafe(_mapOrders);
   }
 
   @override
   Future<Either<Failure, StoreOrder>> getOrderById(int id) async {
     final result = await _api.getOrderById(id);
-    return result.flatMap(_mapOrder);
+    return result.flatMapSafe(_mapOrder);
   }
 
   @override
   Future<Either<Failure, Unit>> cancelOrder(int id) async {
     final result = await _api.cancelOrder(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<StoreMerchant> _mapMerchants(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => StoreMerchantModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) => StoreMerchantModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 
@@ -125,7 +128,9 @@ class BarberStoreRepo implements IBarberStoreRepo {
   List<StoreOrder> _mapOrders(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return List<StoreOrder>.of(
-      data.map((json) => StoreOrderModel.fromJson(json as Map<String, dynamic>)),
+      data.map(
+        (json) => StoreOrderModel.fromJson(json as Map<String, dynamic>),
+      ),
     );
   }
 

@@ -43,8 +43,14 @@ void main() {
       isOwner ? BarberAccountKind.owner : BarberAccountKind.teamMember,
     );
     final prefs = sl<PreferencesStorage>();
-    await prefs.putBoolean(key: PreferencesKeys.barberOwnerTourSeen, value: true);
-    await prefs.putBoolean(key: PreferencesKeys.barberTeamTourSeen, value: true);
+    await prefs.putBoolean(
+      key: PreferencesKeys.barberOwnerTourSeen,
+      value: true,
+    );
+    await prefs.putBoolean(
+      key: PreferencesKeys.barberTeamTourSeen,
+      value: true,
+    );
 
     await binding.convertFlutterSurfaceToImage();
 

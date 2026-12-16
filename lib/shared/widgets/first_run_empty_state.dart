@@ -61,9 +61,7 @@ class FirstRunEmptyState extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: AppButton(
-                  margin: EdgeInsets.symmetric(
-                    horizontal: 20.w
-                  ),
+                  margin: EdgeInsets.symmetric(horizontal: 20.w),
                   text: ctaLabel!,
                   onPressed: onCta,
                   prefixIcon: Icon(Icons.add, color: cs.onPrimary, size: 20.r),

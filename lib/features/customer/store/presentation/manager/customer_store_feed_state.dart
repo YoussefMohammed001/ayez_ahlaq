@@ -28,7 +28,8 @@ class CustomerStoreFeedState extends Equatable {
   List<StoreFeedProduct> get filteredItems => items.where((item) {
     final matchesCategory =
         categoryName == null || item.product.categoryName == categoryName;
-    final matchesSearch = search.isEmpty ||
+    final matchesSearch =
+        search.isEmpty ||
         item.product.name.toLowerCase().contains(search.toLowerCase()) ||
         (item.product.brand ?? '').toLowerCase().contains(search.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -46,11 +47,19 @@ class CustomerStoreFeedState extends Equatable {
       status: status ?? this.status,
       items: items ?? this.items,
       search: search ?? this.search,
-      categoryName: clearCategoryName ? null : (categoryName ?? this.categoryName),
+      categoryName: clearCategoryName
+          ? null
+          : (categoryName ?? this.categoryName),
       errorMessage: errorMessage,
     );
   }
 
   @override
-  List<Object?> get props => [status, items, search, categoryName, errorMessage];
+  List<Object?> get props => [
+    status,
+    items,
+    search,
+    categoryName,
+    errorMessage,
+  ];
 }

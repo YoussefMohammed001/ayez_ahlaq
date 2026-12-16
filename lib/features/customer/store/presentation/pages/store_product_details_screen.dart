@@ -62,8 +62,9 @@ class StoreProductDetailsScreen extends StatelessWidget {
           return Scaffold(appBar: AppTopBar(title: S().productDetails));
         }
 
-        final quantity =
-            state.cart.sellerId == args.shopId ? state.quantityFor(product.id) : 0;
+        final quantity = state.cart.sellerId == args.shopId
+            ? state.quantityFor(product.id)
+            : 0;
 
         return Scaffold(
           appBar: AppTopBar(
@@ -72,42 +73,67 @@ class StoreProductDetailsScreen extends StatelessWidget {
                 ? null
                 : CartIconButton(
                     itemCount: state.cart.itemCount,
-                    onPressed: () => context.push(Routes.customerStoreCartScreen),
+                    onPressed: () =>
+                        context.push(Routes.customerStoreCartScreen),
                   ),
           ),
           body: ListView(
             padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
             children: [
-              NetworkImageWithAppIconFallback(
-                endPoint: EndPoints.customerShopStorefrontProductImage(args.shopId, product.id),
-                hasImage: product.hasImage,
-                width: double.infinity,
-                height: 220.h,
-                borderRadius: BorderRadius.circular(18.r),
+              AspectRatio(
+                aspectRatio: 1,
+                child: NetworkImageWithAppIconFallback(
+                  endPoint: EndPoints.customerShopStorefrontProductImage(
+                    args.shopId,
+                    product.id,
+                  ),
+                  hasImage: product.hasImage,
+                  width: double.infinity,
+                  height: double.infinity,
+                  borderRadius: BorderRadius.circular(18.r),
+                ),
               ),
               SizedBox(height: 14.h),
               StoreEntityChip(name: state.storefront?.shopName ?? ''),
               SizedBox(height: 10.h),
               Text(
                 product.name,
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: scheme.onSurface),
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.onSurface,
+                ),
               ),
               if ((product.brand ?? '').isNotEmpty) ...[
                 SizedBox(height: 4.h),
-                Text(product.brand!, style: TextStyle(fontSize: 13.sp, color: scheme.onSurfaceVariant)),
+                Text(
+                  product.brand!,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               ],
               SizedBox(height: 10.h),
               if (product.isOutOfStock)
                 Text(
                   S().outOfStock,
-                  style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: context.semantic.warning),
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.semantic.warning,
+                  ),
                 )
               else
                 Row(
                   children: [
                     Text(
                       S().currencyEgp(product.effectivePrice),
-                      style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                      style: TextStyle(
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.semantic.accentSoft,
+                      ),
                     ),
                     if (product.isDiscounted) ...[
                       SizedBox(width: 8.w),
@@ -128,7 +154,10 @@ class StoreProductDetailsScreen extends StatelessWidget {
                 SizedBox(height: 8.h),
                 Text(
                   '${S().minOrderQty}: ${product.minOrderQty}',
-                  style: TextStyle(fontSize: 12.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 12.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
               if (!product.isOutOfStock) ...[

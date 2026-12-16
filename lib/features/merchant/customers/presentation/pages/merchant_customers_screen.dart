@@ -18,7 +18,8 @@ class MerchantCustomersScreen extends StatefulWidget {
   const MerchantCustomersScreen({super.key});
 
   @override
-  State<MerchantCustomersScreen> createState() => _MerchantCustomersScreenState();
+  State<MerchantCustomersScreen> createState() =>
+      _MerchantCustomersScreenState();
 }
 
 class _MerchantCustomersScreenState extends State<MerchantCustomersScreen> {
@@ -67,12 +68,23 @@ class _MerchantCustomersScreenState extends State<MerchantCustomersScreen> {
             padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 10.h),
             child: TextFormField(
               controller: _searchController,
-              style: TextStyle(color: context.colorScheme.onSurface, fontSize: 13.5.sp),
-              decoration: AppInputDecoration.build(context, S().customersSearchHint).copyWith(
-                prefixIcon: Icon(Icons.search_rounded, color: context.colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                color: context.colorScheme.onSurface,
+                fontSize: 13.5.sp,
               ),
+              decoration:
+                  AppInputDecoration.build(
+                    context,
+                    S().customersSearchHint,
+                  ).copyWith(
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
               onChanged: _onSearchChanged,
-              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
             ),
           ),
           Expanded(child: _buildBody()),
@@ -93,10 +105,12 @@ class _MerchantCustomersScreenState extends State<MerchantCustomersScreen> {
           return const ListSkeleton();
         }
 
-        if (state.status == MerchantCustomersStatus.failure && state.customers.isEmpty) {
+        if (state.status == MerchantCustomersStatus.failure &&
+            state.customers.isEmpty) {
           return AppErrorState(
             message: state.errorMessage,
-            onRetry: () => context.read<MerchantCustomersCubit>().loadCustomers(),
+            onRetry: () =>
+                context.read<MerchantCustomersCubit>().loadCustomers(),
           );
         }
 
@@ -109,17 +123,21 @@ class _MerchantCustomersScreenState extends State<MerchantCustomersScreen> {
         }
 
         return RefreshIndicator(
-          onRefresh: () => context.read<MerchantCustomersCubit>().loadCustomers(),
+          onRefresh: () =>
+              context.read<MerchantCustomersCubit>().loadCustomers(),
           child: ListView.builder(
             controller: _scrollController,
             padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 24.h),
-            itemCount: state.customers.length +
+            itemCount:
+                state.customers.length +
                 (state.status == MerchantCustomersStatus.loadingMore ? 1 : 0),
             itemBuilder: (_, index) {
               if (index >= state.customers.length) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                  child: const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                 );
               }
 

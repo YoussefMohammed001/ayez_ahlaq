@@ -15,6 +15,7 @@ import '../models/money_entry_page_model.dart';
 import '../models/money_item_model.dart';
 import '../models/money_occurrence_model.dart';
 import '../models/money_summary_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberMoneyRepo implements IBarberMoneyRepo {
   final BarberMoneyApi _api;
@@ -24,7 +25,7 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
   @override
   Future<Either<Failure, List<MoneyItem>>> getItems() async {
     final result = await _api.getItems();
-    return result.map((r) => _list(r, MoneyItemModel.fromJson));
+    return result.mapSafe((r) => _list(r, MoneyItemModel.fromJson));
   }
 
   @override
@@ -37,9 +38,18 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
     int? dayOfMonth,
   }) async {
     final result = await _api.createItem(
-      _itemBody(description, amount, direction, frequency, dayOfWeek, dayOfMonth),
+      _itemBody(
+        description,
+        amount,
+        direction,
+        frequency,
+        dayOfWeek,
+        dayOfMonth,
+      ),
     );
-    return result.flatMap((r) => requireDataMap(r).map(MoneyItemModel.fromJson));
+    return result.flatMapSafe(
+      (r) => requireDataMap(r).map(MoneyItemModel.fromJson),
+    );
   }
 
   @override
@@ -53,10 +63,18 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
     int? dayOfMonth,
     required bool active,
   }) async {
-    final body = _itemBody(description, amount, direction, frequency, dayOfWeek, dayOfMonth)
-      ..['active'] = active;
+    final body = _itemBody(
+      description,
+      amount,
+      direction,
+      frequency,
+      dayOfWeek,
+      dayOfMonth,
+    )..['active'] = active;
     final result = await _api.updateItem(id, body);
-    return result.flatMap((r) => requireDataMap(r).map(MoneyItemModel.fromJson));
+    return result.flatMapSafe(
+      (r) => requireDataMap(r).map(MoneyItemModel.fromJson),
+    );
   }
 
   @override
@@ -70,7 +88,9 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
     required int size,
   }) async {
     final result = await _api.getEntries(page: page, size: size);
-    return result.flatMap((r) => requireDataMap(r).map(MoneyEntryPageModel.fromJson));
+    return result.flatMapSafe(
+      (r) => requireDataMap(r).map(MoneyEntryPageModel.fromJson),
+    );
   }
 
   @override
@@ -87,19 +107,23 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
       if (entryDate != null)
         'entryDate': entryDate.toIso8601String().split('T').first,
     });
-    return result.flatMap((r) => requireDataMap(r).map(MoneyEntryModel.fromJson));
+    return result.flatMapSafe(
+      (r) => requireDataMap(r).map(MoneyEntryModel.fromJson),
+    );
   }
 
   @override
   Future<Either<Failure, MoneySummary>> getSummary() async {
     final result = await _api.getSummary();
-    return result.flatMap((r) => requireDataMap(r).map(MoneySummaryModel.fromJson));
+    return result.flatMapSafe(
+      (r) => requireDataMap(r).map(MoneySummaryModel.fromJson),
+    );
   }
 
   @override
   Future<Either<Failure, List<MoneyOccurrence>>> getPendingOccurrences() async {
     final result = await _api.getPendingOccurrences();
-    return result.map((r) => _list(r, MoneyOccurrenceModel.fromJson));
+    return result.mapSafe((r) => _list(r, MoneyOccurrenceModel.fromJson));
   }
 
   @override
@@ -112,7 +136,7 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
       if (description != null) 'description': description,
       if (amount != null) 'amount': amount,
     });
-    return result.map((_) {});
+    return result.mapSafe((_) {});
   }
 
   @override
@@ -138,7 +162,10 @@ class BarberMoneyRepo implements IBarberMoneyRepo {
     };
   }
 
-  List<T> _list<T>(dynamic response, T Function(Map<String, dynamic>) fromJson) {
+  List<T> _list<T>(
+    dynamic response,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
     final data = response['data'] as List? ?? const [];
     return data.map((e) => fromJson(e as Map<String, dynamic>)).toList();
   }

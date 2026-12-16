@@ -15,7 +15,9 @@ class MoneyPinResetStatusModel extends MoneyPinResetStatus {
       lastStatus: json['lastStatus'] as String?,
       lastResolution: json['lastResolution'] as String?,
       lastAdminNote: json['lastAdminNote'] as String?,
-      lastRequestedAt: DateTime.tryParse(json['lastRequestedAt'] as String? ?? ''),
+      lastRequestedAt: DateTime.tryParse(
+        json['lastRequestedAt'] as String? ?? '',
+      ),
     );
   }
 }

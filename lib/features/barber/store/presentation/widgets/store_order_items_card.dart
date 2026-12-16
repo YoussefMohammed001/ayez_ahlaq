@@ -30,7 +30,9 @@ class StoreOrderItemsCard extends StatelessWidget {
             _buildTotalRow(
               context,
               S().deliveryFeeOrderLabel,
-              order.hasDeliveryFee ? S().currencyEgp(order.deliveryFee) : S().freeDelivery,
+              order.hasDeliveryFee
+                  ? S().currencyEgp(order.deliveryFee)
+                  : S().freeDelivery,
             ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -77,7 +79,10 @@ class StoreOrderItemsCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 12.5.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 12.5.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
           Text(
             isNegative ? '- $value' : value,

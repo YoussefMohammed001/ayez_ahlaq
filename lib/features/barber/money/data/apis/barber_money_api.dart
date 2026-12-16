@@ -19,7 +19,10 @@ class BarberMoneyApi {
     );
   }
 
-  Future<Either<Failure, dynamic>> updateItem(int id, Map<String, dynamic> body) {
+  Future<Either<Failure, dynamic>> updateItem(
+    int id,
+    Map<String, dynamic> body,
+  ) {
     return _networkService.putData(
       endPoint: EndPoints.barberMoneyItemById(id),
       data: body,
@@ -27,7 +30,9 @@ class BarberMoneyApi {
   }
 
   Future<Either<Failure, dynamic>> deleteItem(int id) {
-    return _networkService.deleteData(endPoint: EndPoints.barberMoneyItemById(id));
+    return _networkService.deleteData(
+      endPoint: EndPoints.barberMoneyItemById(id),
+    );
   }
 
   Future<Either<Failure, dynamic>> getEntries({

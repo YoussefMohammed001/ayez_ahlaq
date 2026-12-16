@@ -11,6 +11,7 @@ import '../../../../../shared/user_type.dart';
 import '../../domain/repos/i_customer_auth_repo.dart';
 import '../apis/customer_auth_api.dart';
 import '../requests/customer_register_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerAuthRepo implements ICustomerAuthRepo {
   final CustomerAuthApi _api;
@@ -51,22 +52,21 @@ class CustomerAuthRepo implements ICustomerAuthRepo {
     String otp,
   ) async {
     final result = await _api.verifyRegisterOtp(phone, otp);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, String>> resendRegisterOtp(String phone) async {
     final result = await _api.resendRegisterOtp(phone);
-    return result.map(
-      (response) =>
-          response['message'] as String? ?? S().otpResentMessage,
+    return result.mapSafe(
+      (response) => response['message'] as String? ?? S().otpResentMessage,
     );
   }
 
   @override
   Future<Either<Failure, Unit>> forgotPassword(String phone) async {
     final result = await _api.forgotPassword(phone);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -75,7 +75,7 @@ class CustomerAuthRepo implements ICustomerAuthRepo {
     String code,
   ) async {
     final result = await _api.verifyPasswordOtp(phone, code);
-    return result.map(
+    return result.mapSafe(
       (response) => PasswordResetTicket(
         resetToken: response['data']?['resetToken'] as String? ?? '',
       ),
@@ -88,7 +88,7 @@ class CustomerAuthRepo implements ICustomerAuthRepo {
     String newPassword,
   ) async {
     final result = await _api.resetPassword(resetToken, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -98,7 +98,7 @@ class CustomerAuthRepo implements ICustomerAuthRepo {
     Either<Failure, dynamic> result,
     String phone,
   ) async {
-    final session = result.map(
+    final session = result.mapSafe(
       (response) =>
           AuthSessionModel.fromJson(response['data'] as Map<String, dynamic>),
     );

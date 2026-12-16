@@ -12,7 +12,7 @@ class BarberStoreOrdersCubit extends Cubit<BarberStoreOrdersState> {
   final CancelStoreOrderUseCase _cancelOrder;
 
   BarberStoreOrdersCubit(this._getOrders, this._getOrder, this._cancelOrder)
-      : super(const BarberStoreOrdersState());
+    : super(const BarberStoreOrdersState());
 
   Future<void> loadOrders() async {
     emit(state.copyWith(status: BarberStoreOrdersStatus.loading));
@@ -42,7 +42,16 @@ class BarberStoreOrdersCubit extends Cubit<BarberStoreOrdersState> {
   }
 
   void applyFilter(StoreOrderStatus? status) {
-    emit(state.copyWith(filter: status, clearFilter: status == null));
+    if (status == state.filter) return;
+    emit(
+      state.copyWith(
+        filter: status,
+        clearFilter: status == null,
+        status: BarberStoreOrdersStatus.loading,
+        orders: const [],
+      ),
+    );
+    loadOrders();
   }
 
   List<StoreOrder> _replace(StoreOrder order) {

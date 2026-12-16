@@ -27,7 +27,11 @@ class MerchantShell extends StatefulWidget {
   final Future<void> Function() onLogout;
   final int initialIndex;
 
-  const MerchantShell({super.key, required this.onLogout, this.initialIndex = 0});
+  const MerchantShell({
+    super.key,
+    required this.onLogout,
+    this.initialIndex = 0,
+  });
 
   @override
   State<MerchantShell> createState() => _MerchantShellState();

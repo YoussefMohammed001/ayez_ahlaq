@@ -45,7 +45,10 @@ class CatalogPickerField extends StatelessWidget {
           value: selected,
           hint: Text(
             S().chooseService,
-            style: TextStyle(fontSize: 13.5.sp, color: Theme.of(context).hintColor),
+            style: TextStyle(
+              fontSize: 13.5.sp,
+              color: Theme.of(context).hintColor,
+            ),
           ),
           items: [
             for (final item in items)

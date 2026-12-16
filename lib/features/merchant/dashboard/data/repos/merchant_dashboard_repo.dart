@@ -4,6 +4,7 @@ import '../../domain/entities/merchant_dashboard.dart';
 import '../../domain/repos/i_merchant_dashboard_repo.dart';
 import '../apis/merchant_dashboard_api.dart';
 import '../models/merchant_dashboard_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantDashboardRepo implements IMerchantDashboardRepo {
   final MerchantDashboardApi _api;
@@ -13,7 +14,7 @@ class MerchantDashboardRepo implements IMerchantDashboardRepo {
   @override
   Future<Either<Failure, MerchantDashboard>> getDashboard() async {
     final result = await _api.getDashboard();
-    return result.map(
+    return result.mapSafe(
       (response) => MerchantDashboardModel.fromJson(
         response['data'] as Map<String, dynamic>,
       ),

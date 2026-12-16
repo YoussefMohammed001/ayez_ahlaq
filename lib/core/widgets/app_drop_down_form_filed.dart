@@ -57,9 +57,7 @@ class AppDropdownField<T> extends StatelessWidget {
               hintText,
               style: font12w400.copyWith(color: Theme.of(context).hintColor),
             ),
-            labelStyle: font12w400.copyWith(
-              color: Theme.of(context).hintColor,
-            ),
+            labelStyle: font12w400.copyWith(color: Theme.of(context).hintColor),
             contentPadding:
                 contentPadding ??
                 EdgeInsets.symmetric(horizontal: 12.w, vertical: 15.h),

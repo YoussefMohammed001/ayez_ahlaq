@@ -34,9 +34,7 @@ class BarberBookingApi {
   }
 
   Future<Either<Failure, dynamic>> getBooking(int id) {
-    return _networkService.getData(
-      endPoint: EndPoints.barberBookingById(id),
-    );
+    return _networkService.getData(endPoint: EndPoints.barberBookingById(id));
   }
 
   Future<Either<Failure, dynamic>> confirmBooking(int id) {
@@ -68,11 +66,7 @@ class BarberBookingApi {
   }) {
     return _networkService.putData(
       endPoint: EndPoints.barberBookingBilling(id),
-      data: {
-        'drinks': drinks,
-        'addons': addons,
-        'adjustments': adjustments,
-      },
+      data: {'drinks': drinks, 'addons': addons, 'adjustments': adjustments},
     );
   }
 

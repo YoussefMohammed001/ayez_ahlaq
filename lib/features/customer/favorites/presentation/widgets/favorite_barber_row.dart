@@ -44,28 +44,45 @@ class FavoriteBarberRow extends StatelessWidget {
                 Text(
                   favorite.barberName,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   favorite.shopName,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 11.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 SizedBox(height: 4.h),
                 Row(
                   children: [
-                    Icon(Icons.star_rounded, size: 15.r, color: context.semantic.accentSoft),
+                    Icon(
+                      Icons.star_rounded,
+                      size: 15.r,
+                      color: context.semantic.accentSoft,
+                    ),
                     SizedBox(width: 3.w),
                     Text(
                       '${favorite.rating.toStringAsFixed(1)} (${favorite.ratingCount})',
-                      style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                      style: TextStyle(
+                        fontSize: 11.5.sp,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                     if (favorite.since != null) ...[
                       SizedBox(width: 10.w),
                       Text(
                         RelativeDateLabel.format(favorite.since),
-                        style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ],
@@ -97,7 +114,11 @@ class FavoriteBarberRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                   child: Padding(
                     padding: EdgeInsets.all(4.w),
-                    child: Icon(Icons.favorite_rounded, size: 20.r, color: context.semantic.warning),
+                    child: Icon(
+                      Icons.favorite_rounded,
+                      size: 20.r,
+                      color: context.semantic.warning,
+                    ),
                   ),
                 ),
         ],

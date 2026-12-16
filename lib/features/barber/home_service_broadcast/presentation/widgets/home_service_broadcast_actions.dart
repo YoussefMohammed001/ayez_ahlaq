@@ -49,7 +49,9 @@ class HomeServiceBroadcastActions extends StatelessWidget {
             backgroundColor: context.semantic.warning,
             foregroundColor: context.colorScheme.surfaceContainerLowest,
             minimumSize: Size.fromHeight(52.h),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14.r),
+            ),
           ),
           onPressed: () => _reject(context),
           child: Text(

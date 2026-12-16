@@ -8,6 +8,7 @@ class PutCartUseCase {
 
   PutCartUseCase(this._repo);
 
-  Future<Either<Failure, StoreCart>> call(Map<int, int> quantitiesByProductId) =>
-      _repo.putCart(quantitiesByProductId);
+  Future<Either<Failure, StoreCart>> call(
+    Map<int, int> quantitiesByProductId,
+  ) => _repo.putCart(quantitiesByProductId);
 }

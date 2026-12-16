@@ -84,7 +84,9 @@ class _AddTeamMemberSheetState extends State<AddTeamMemberSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
         decoration: BoxDecoration(

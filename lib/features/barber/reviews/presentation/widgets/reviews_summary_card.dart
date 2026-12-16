@@ -8,7 +8,11 @@ class ReviewsSummaryCard extends StatelessWidget {
   final double average;
   final int count;
 
-  const ReviewsSummaryCard({super.key, required this.average, required this.count});
+  const ReviewsSummaryCard({
+    super.key,
+    required this.average,
+    required this.count,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,11 @@ class ReviewsSummaryCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 20.h),
       child: Row(
         children: [
-          Icon(Icons.star_rounded, size: 32.r, color: context.semantic.accentStrong),
+          Icon(
+            Icons.star_rounded,
+            size: 32.r,
+            color: context.semantic.accentStrong,
+          ),
           SizedBox(width: 12.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,7 +40,10 @@ class ReviewsSummaryCard extends StatelessWidget {
               SizedBox(height: 2.h),
               Text(
                 S().reviewsCount(count),
-                style: TextStyle(fontSize: 11.5.sp, color: context.colorScheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 11.5.sp,
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),

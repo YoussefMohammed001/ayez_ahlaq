@@ -22,5 +22,13 @@ class StoreProduct extends Equatable {
   bool get isDiscounted => effectivePrice < price;
 
   @override
-  List<Object?> get props => [id, name, brand, categoryName, price, effectivePrice, minOrderQty];
+  List<Object?> get props => [
+    id,
+    name,
+    brand,
+    categoryName,
+    price,
+    effectivePrice,
+    minOrderQty,
+  ];
 }

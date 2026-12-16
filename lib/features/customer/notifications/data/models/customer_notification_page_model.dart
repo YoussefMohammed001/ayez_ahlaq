@@ -14,7 +14,10 @@ class CustomerNotificationPageModel extends CustomerNotificationPage {
     final content = (json['content'] as List?) ?? const [];
     return CustomerNotificationPageModel(
       content: content
-          .map((e) => CustomerNotificationModel.fromJson(e as Map<String, dynamic>))
+          .map(
+            (e) =>
+                CustomerNotificationModel.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
       page: (json['page'] as num?)?.toInt() ?? 0,
       size: (json['size'] as num?)?.toInt() ?? 0,

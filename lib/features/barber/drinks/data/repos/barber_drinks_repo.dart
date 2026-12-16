@@ -5,6 +5,7 @@ import '../../domain/entities/drink.dart';
 import '../../domain/repos/i_barber_drinks_repo.dart';
 import '../apis/barber_drinks_api.dart';
 import '../models/drink_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberDrinksRepo implements IBarberDrinksRepo {
   final BarberDrinksApi _api;
@@ -14,13 +15,13 @@ class BarberDrinksRepo implements IBarberDrinksRepo {
   @override
   Future<Either<Failure, List<Drink>>> getDrinks() async {
     final result = await _api.getDrinks();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, Drink>> createDrink(String name, int price) async {
     final result = await _api.createDrink(name, price);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -31,13 +32,13 @@ class BarberDrinksRepo implements IBarberDrinksRepo {
     bool active,
   ) async {
     final result = await _api.updateDrink(id, name, price, active);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteDrink(int id) async {
     final result = await _api.deleteDrink(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<Drink> _mapList(dynamic response) {

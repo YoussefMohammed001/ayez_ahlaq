@@ -43,8 +43,15 @@ class NetworkImageWithAppIconFallback extends StatelessWidget {
       width: width,
       height: height,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: corner),
-      child: Icon(Icons.inventory_2_outlined, size: 32, color: scheme.onSurfaceVariant),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest,
+        borderRadius: corner,
+      ),
+      child: Icon(
+        Icons.inventory_2_outlined,
+        size: 32,
+        color: scheme.onSurfaceVariant,
+      ),
     );
   }
 }

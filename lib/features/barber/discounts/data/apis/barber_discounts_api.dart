@@ -17,7 +17,9 @@ class BarberDiscountsApi {
     return _networkService.getData(endPoint: EndPoints.barberDiscountById(id));
   }
 
-  Future<Either<Failure, dynamic>> createDiscount(BarberDiscountRequest request) {
+  Future<Either<Failure, dynamic>> createDiscount(
+    BarberDiscountRequest request,
+  ) {
     return _networkService.postData(
       endPoint: EndPoints.barberDiscount,
       data: request.toJson(),

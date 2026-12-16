@@ -97,8 +97,6 @@ class AppCubit extends Cubit<AppState> {
     emit(LanguageChangedState(language));
   }
 
-
-
   @override
   Future<void> close() {
     _subscription?.cancel();

@@ -1,7 +1,13 @@
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/customer_notification.dart';
 
-enum CustomerNotificationsStatus { initial, loading, loadingMore, success, failure }
+enum CustomerNotificationsStatus {
+  initial,
+  loading,
+  loadingMore,
+  success,
+  failure,
+}
 
 class CustomerNotificationsState extends Equatable {
   final CustomerNotificationsStatus status;

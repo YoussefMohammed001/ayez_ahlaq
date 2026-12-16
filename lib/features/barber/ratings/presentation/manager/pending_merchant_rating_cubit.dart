@@ -47,7 +47,8 @@ class PendingMerchantRatingCubit extends Cubit<PendingMerchantRatingState> {
           errorMessage: failure.message,
         ),
       ),
-      (_) => emit(state.copyWith(status: PendingMerchantRatingStatus.submitted)),
+      (_) =>
+          emit(state.copyWith(status: PendingMerchantRatingStatus.submitted)),
     );
   }
 }

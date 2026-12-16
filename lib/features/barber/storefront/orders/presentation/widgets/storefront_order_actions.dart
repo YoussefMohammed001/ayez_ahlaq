@@ -23,7 +23,10 @@ class StorefrontOrderActions extends StatelessWidget {
       return _buildTerminalNote(context);
     }
 
-    return BlocBuilder<BarberStorefrontOrdersCubit, BarberStorefrontOrdersState>(
+    return BlocBuilder<
+      BarberStorefrontOrdersCubit,
+      BarberStorefrontOrdersState
+    >(
       buildWhen: (previous, current) =>
           previous.updatingOrderId != current.updatingOrderId,
       builder: (context, state) {
@@ -49,7 +52,10 @@ class StorefrontOrderActions extends StatelessWidget {
   }
 
   Widget _buildDecisionButtons(BuildContext context) {
-    return BlocBuilder<BarberStorefrontOrdersCubit, BarberStorefrontOrdersState>(
+    return BlocBuilder<
+      BarberStorefrontOrdersCubit,
+      BarberStorefrontOrdersState
+    >(
       buildWhen: (previous, current) =>
           previous.updatingOrderId != current.updatingOrderId,
       builder: (context, state) {

@@ -49,7 +49,9 @@ class BarberTeamApi {
   }
 
   Future<Either<Failure, dynamic>> deleteMemberPermanently(int id) {
-    return _networkService.deleteData(endPoint: EndPoints.barberTeamPermanent(id));
+    return _networkService.deleteData(
+      endPoint: EndPoints.barberTeamPermanent(id),
+    );
   }
 
   Future<Either<Failure, dynamic>> updatePermissions(

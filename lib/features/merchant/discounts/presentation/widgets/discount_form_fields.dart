@@ -125,7 +125,8 @@ class DiscountFormFields extends StatelessWidget {
     final id = controllers.targetProductId;
     if (id == null) return null;
 
-    for (final product in context.read<MerchantProductsCubit>().state.products) {
+    for (final product
+        in context.read<MerchantProductsCubit>().state.products) {
       if (product.id == id) return product.price;
     }
 

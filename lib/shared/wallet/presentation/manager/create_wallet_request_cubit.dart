@@ -17,7 +17,9 @@ class CreateWalletRequestCubit extends Cubit<CreateWalletRequestState> {
   ) : super(const CreateWalletRequestState());
 
   Future<void> loadTransferAccounts() async {
-    emit(state.copyWith(transferAccountsStatus: TransferAccountsStatus.loading));
+    emit(
+      state.copyWith(transferAccountsStatus: TransferAccountsStatus.loading),
+    );
 
     final result = await _getTransferAccounts();
 

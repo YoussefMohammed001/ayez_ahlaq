@@ -9,6 +9,7 @@ import '../../domain/repos/i_customer_booking_repo.dart';
 import '../apis/customer_booking_api.dart';
 import '../models/booking_slots_model.dart';
 import '../models/customer_booking_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerBookingRepo implements ICustomerBookingRepo {
   final CustomerBookingApi _api;
@@ -27,7 +28,7 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
       date: date,
     );
 
-    return result.map(
+    return result.mapSafe(
       (response) =>
           BookingSlotsModel.fromJson(response['data'] as Map<String, dynamic>),
     );
@@ -79,10 +80,8 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
   Future<Either<Failure, List<CustomerBooking>>> getBookings() async {
     final result = await _api.getBookings();
 
-    return result.map(
-      (response) => (response['data'] as List<dynamic>? ?? [])
-          .map((e) => CustomerBookingModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+    return result.mapSafe(
+      (response) => CustomerBookingModel.listFrom(response['data']),
     );
   }
 
@@ -90,7 +89,7 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
   Future<Either<Failure, CustomerBooking>> getBooking(int id) async {
     final result = await _api.getBooking(id);
 
-    return result.map(
+    return result.mapSafe(
       (response) => CustomerBookingModel.fromJson(
         response['data'] as Map<String, dynamic>,
       ),
@@ -101,9 +100,28 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
   Future<Either<Failure, CustomerBooking>> cancelBooking(int id) async {
     final result = await _api.cancelBooking(id);
 
-    return result.map(
+    return result.mapSafe(
       (response) => CustomerBookingModel.fromJson(
         response['data'] as Map<String, dynamic>,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, (CustomerBooking, String)>> rescheduleBooking({
+    required int bookingId,
+    required String date,
+    required String slotTime,
+  }) async {
+    final result = await _api.rescheduleBooking(bookingId, {
+      'date': date,
+      'slotTime': slotTime,
+    });
+
+    return result.map<(CustomerBooking, String)>(
+      (response) => (
+        CustomerBookingModel.fromJson(response['data'] as Map<String, dynamic>),
+        response['message'] as String? ?? '',
       ),
     );
   }
@@ -122,6 +140,6 @@ class CustomerBookingRepo implements ICustomerBookingRepo {
       'note': note,
     });
 
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 }

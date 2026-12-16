@@ -68,8 +68,9 @@ class _BarberChangePasswordScreenState
               AppPasswordField(
                 controller: _currentController,
                 hint: '••••••',
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? S().currentPasswordRequired : null,
+                validator: (v) => (v == null || v.isEmpty)
+                    ? S().currentPasswordRequired
+                    : null,
               ),
               SectionTitle(title: S().newPassword),
               AppPasswordField(

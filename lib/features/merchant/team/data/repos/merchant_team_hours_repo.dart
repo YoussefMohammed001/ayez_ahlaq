@@ -4,6 +4,7 @@ import '../../../../barber/hours/data/models/working_day_model.dart';
 import '../../../../barber/hours/domain/entities/working_day.dart';
 import '../../domain/repos/i_merchant_team_hours_repo.dart';
 import '../apis/merchant_team_hours_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantTeamHoursRepo implements IMerchantTeamHoursRepo {
   final MerchantTeamHoursApi _api;
@@ -13,7 +14,7 @@ class MerchantTeamHoursRepo implements IMerchantTeamHoursRepo {
   @override
   Future<Either<Failure, List<WorkingDay>>> getHours(int memberId) async {
     final result = await _api.getHours(memberId);
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
@@ -25,7 +26,7 @@ class MerchantTeamHoursRepo implements IMerchantTeamHoursRepo {
       memberId,
       days.map(WorkingDayModel.toJson).toList(),
     );
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   List<WorkingDay> _mapMany(dynamic response) {

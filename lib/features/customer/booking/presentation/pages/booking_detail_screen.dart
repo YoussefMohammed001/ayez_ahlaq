@@ -11,6 +11,7 @@ import '../../../../../generated/l10n.dart';
 import '../../domain/entities/customer_booking_status.dart';
 import '../manager/booking_detail_cubit.dart';
 import '../manager/booking_detail_state.dart';
+import '../widgets/booking_reschedule_button.dart';
 import '../widgets/customer_booking_detail_card.dart';
 import '../widgets/rate_booking_sheet.dart';
 
@@ -86,6 +87,11 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                   ),
                 ],
+                if (booking.canReschedule && !booking.hasStarted)
+                  BookingRescheduleButton(
+                    booking: booking,
+                    onRescheduled: cubit.applyBooking,
+                  ),
                 if (booking.canCancel) ...[
                   SizedBox(height: 20.h),
                   ElevatedButton(

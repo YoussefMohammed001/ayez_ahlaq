@@ -20,7 +20,10 @@ class StoreProductThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NetworkImageWithAppIconFallback(
-      endPoint: EndPoints.barberStoreMerchantProductImage(merchantId, product.id),
+      endPoint: EndPoints.barberStoreMerchantProductImage(
+        merchantId,
+        product.id,
+      ),
       width: size,
       height: size,
       borderRadius: BorderRadius.circular(radius ?? 10),

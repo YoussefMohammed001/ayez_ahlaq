@@ -8,5 +8,6 @@ class GetWithdrawMethodsUseCase {
 
   GetWithdrawMethodsUseCase(this._repo);
 
-  Future<Either<Failure, List<WithdrawMethod>>> call() => _repo.getWithdrawMethods();
+  Future<Either<Failure, List<WithdrawMethod>>> call() =>
+      _repo.getWithdrawMethods();
 }

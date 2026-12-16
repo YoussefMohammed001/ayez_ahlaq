@@ -47,11 +47,18 @@ class StoreMerchantDetailCard extends StatelessWidget {
                     SizedBox(height: 4.h),
                     Row(
                       children: [
-                        Icon(Icons.star_rounded, size: 15.r, color: context.semantic.accentSoft),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 15.r,
+                          color: context.semantic.accentSoft,
+                        ),
                         SizedBox(width: 3.w),
                         Text(
                           '${merchant.rating.toStringAsFixed(1)} (${merchant.ratingCount})',
-                          style: TextStyle(fontSize: 12.sp, color: scheme.onSurfaceVariant),
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                       ],
                     ),

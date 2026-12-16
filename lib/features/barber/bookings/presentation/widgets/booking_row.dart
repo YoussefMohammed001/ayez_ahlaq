@@ -66,7 +66,10 @@ class BookingRow extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              StatusBadge(label: booking.status.label, tone: booking.status.tone),
+              StatusBadge(
+                label: booking.status.label,
+                tone: booking.status.tone,
+              ),
               Text(
                 S().currencyEgp(booking.totalPrice),
                 style: TextStyle(

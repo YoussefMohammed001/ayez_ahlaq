@@ -45,7 +45,10 @@ class WalkInDropdownField<T> extends StatelessWidget {
                   value: value,
                   hint: Text(
                     hint,
-                    style: TextStyle(fontSize: 13.5.sp, color: Theme.of(context).hintColor),
+                    style: TextStyle(
+                      fontSize: 13.5.sp,
+                      color: Theme.of(context).hintColor,
+                    ),
                   ),
                   items: items,
                   onChanged: (v) {

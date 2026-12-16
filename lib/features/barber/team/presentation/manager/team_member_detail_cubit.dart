@@ -64,11 +64,17 @@ class TeamMemberDetailCubit extends Cubit<TeamMemberDetailState> {
 
     emit(state.copyWith(isSubmitting: true));
 
-    final result = await _updateMember(id: member.id, name: name, tagline: tagline);
+    final result = await _updateMember(
+      id: member.id,
+      name: name,
+      tagline: tagline,
+    );
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (updated) {
@@ -112,7 +118,9 @@ class TeamMemberDetailCubit extends Cubit<TeamMemberDetailState> {
     final result = await _blockMember(member.id);
 
     result.fold(
-      (failure) => emit(state.copyWith(isSubmitting: false, errorMessage: failure.message)),
+      (failure) => emit(
+        state.copyWith(isSubmitting: false, errorMessage: failure.message),
+      ),
       (updated) => emit(state.copyWith(isSubmitting: false, member: updated)),
     );
   }
@@ -126,7 +134,9 @@ class TeamMemberDetailCubit extends Cubit<TeamMemberDetailState> {
     final result = await _activateMember(member.id);
 
     result.fold(
-      (failure) => emit(state.copyWith(isSubmitting: false, errorMessage: failure.message)),
+      (failure) => emit(
+        state.copyWith(isSubmitting: false, errorMessage: failure.message),
+      ),
       (updated) => emit(state.copyWith(isSubmitting: false, member: updated)),
     );
   }
@@ -162,7 +172,9 @@ class TeamMemberDetailCubit extends Cubit<TeamMemberDetailState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (_) {
@@ -182,7 +194,9 @@ class TeamMemberDetailCubit extends Cubit<TeamMemberDetailState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (_) {

@@ -74,7 +74,8 @@ class _BroadcastListScreenState extends State<BroadcastListScreen> {
           if (state.status == BroadcastListStatus.failure) {
             return AppErrorState(
               message: state.errorMessage,
-              onRetry: () => context.read<BroadcastListCubit>().loadBroadcasts(),
+              onRetry: () =>
+                  context.read<BroadcastListCubit>().loadBroadcasts(),
             );
           }
 
@@ -87,11 +88,13 @@ class _BroadcastListScreenState extends State<BroadcastListScreen> {
           }
 
           return RefreshIndicator(
-            onRefresh: () => context.read<BroadcastListCubit>().loadBroadcasts(),
+            onRefresh: () =>
+                context.read<BroadcastListCubit>().loadBroadcasts(),
             child: ListView.builder(
               controller: _scrollController,
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
-              itemCount: state.broadcasts.length +
+              itemCount:
+                  state.broadcasts.length +
                   (state.status == BroadcastListStatus.loadingMore ? 1 : 0),
               itemBuilder: (_, index) {
                 if (index >= state.broadcasts.length) {

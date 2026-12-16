@@ -7,6 +7,7 @@ import '../../domain/entities/home_service_shop.dart';
 import '../../domain/repos/i_customer_home_service_repo.dart';
 import '../apis/customer_home_service_api.dart';
 import 'customer_home_service_mappers.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerHomeServiceRepo implements ICustomerHomeServiceRepo {
   final CustomerHomeServiceApi _api;
@@ -26,13 +27,13 @@ class CustomerHomeServiceRepo implements ICustomerHomeServiceRepo {
       lat: lat,
       lng: lng,
     );
-    return result.map(CustomerHomeServiceMappers.shops);
+    return result.mapSafe(CustomerHomeServiceMappers.shops);
   }
 
   @override
   Future<Either<Failure, List<WorkingDay>>> getHours(int shopId) async {
     final result = await _api.getHours(shopId);
-    return result.map(CustomerHomeServiceMappers.hours);
+    return result.mapSafe(CustomerHomeServiceMappers.hours);
   }
 
   @override
@@ -56,7 +57,7 @@ class CustomerHomeServiceRepo implements ICustomerHomeServiceRepo {
       date: date,
       time: time,
     );
-    return result.flatMap(CustomerHomeServiceMappers.request);
+    return result.flatMapSafe(CustomerHomeServiceMappers.request);
   }
 
   @override
@@ -82,31 +83,31 @@ class CustomerHomeServiceRepo implements ICustomerHomeServiceRepo {
       date: date,
       time: time,
     );
-    return result.flatMap(CustomerHomeServiceMappers.request);
+    return result.flatMapSafe(CustomerHomeServiceMappers.request);
   }
 
   @override
   Future<Either<Failure, List<HomeServiceRequest>>> getMyRequests() async {
     final result = await _api.getMyRequests();
-    return result.map(CustomerHomeServiceMappers.requests);
+    return result.mapSafe(CustomerHomeServiceMappers.requests);
   }
 
   @override
   Future<Either<Failure, HomeServiceRequest>> getRequest(int id) async {
     final result = await _api.getRequest(id);
-    return result.flatMap(CustomerHomeServiceMappers.request);
+    return result.flatMapSafe(CustomerHomeServiceMappers.request);
   }
 
   @override
   Future<Either<Failure, HomeServiceRequest>> confirmPrice(int id) async {
     final result = await _api.confirmPrice(id);
-    return result.flatMap(CustomerHomeServiceMappers.request);
+    return result.flatMapSafe(CustomerHomeServiceMappers.request);
   }
 
   @override
   Future<Either<Failure, HomeServiceRequest>> cancel(int id) async {
     final result = await _api.cancel(id);
-    return result.flatMap(CustomerHomeServiceMappers.request);
+    return result.flatMapSafe(CustomerHomeServiceMappers.request);
   }
 
   @override
@@ -122,6 +123,6 @@ class CustomerHomeServiceRepo implements ICustomerHomeServiceRepo {
       'stars': stars,
       'note': note,
     });
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 }

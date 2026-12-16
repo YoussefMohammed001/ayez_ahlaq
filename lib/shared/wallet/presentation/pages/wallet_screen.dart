@@ -26,7 +26,10 @@ class WalletScreen extends StatelessWidget {
       appBar: AppTopBar(
         title: S().walletTitle,
         trailing: IconButton(
-          icon: Icon(Icons.receipt_long_outlined, color: context.colorScheme.onSurface),
+          icon: Icon(
+            Icons.receipt_long_outlined,
+            color: context.colorScheme.onSurface,
+          ),
           onPressed: () => context.push(routes.requests),
         ),
       ),
@@ -42,7 +45,10 @@ class WalletScreen extends StatelessWidget {
           if (state.status == WalletStatus.failure && wallet == null) {
             return RefreshableStateView(
               onRefresh: cubit.loadWallet,
-              child: AppErrorState(message: state.errorMessage, onRetry: cubit.loadWallet),
+              child: AppErrorState(
+                message: state.errorMessage,
+                onRetry: cubit.loadWallet,
+              ),
             );
           }
 
@@ -53,7 +59,10 @@ class WalletScreen extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
               children: [
-                WalletBalanceCard(balance: wallet.balance, available: wallet.available),
+                WalletBalanceCard(
+                  balance: wallet.balance,
+                  available: wallet.available,
+                ),
                 SizedBox(height: 18.h),
                 if (wallet.transactions.isEmpty)
                   Padding(

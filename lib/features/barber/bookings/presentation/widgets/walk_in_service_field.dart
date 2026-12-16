@@ -21,14 +21,16 @@ class WalkInServiceField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final selected =
-        options.any((o) => o.serviceTypeId == value) ? value : null;
+    final selected = options.any((o) => o.serviceTypeId == value)
+        ? value
+        : null;
 
     return WalkInDropdownField<int>(
       value: selected,
       hint: S().chooseService,
       onChanged: onChanged,
-      validator: (v) => Validators.validateDropdown(v, S().chooseServiceRequired),
+      validator: (v) =>
+          Validators.validateDropdown(v, S().chooseServiceRequired),
       items: [
         for (final option in options)
           DropdownMenuItem(

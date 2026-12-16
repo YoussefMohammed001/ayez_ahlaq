@@ -29,9 +29,7 @@ class WalletRequestsApi {
   }
 
   Future<Either<Failure, dynamic>> getWalletRequestDetail(int id) {
-    return _networkService.getData(
-      endPoint: _endpoints.requestById(id),
-    );
+    return _networkService.getData(endPoint: _endpoints.requestById(id));
   }
 
   Future<Either<Failure, dynamic>> createWalletRequest({

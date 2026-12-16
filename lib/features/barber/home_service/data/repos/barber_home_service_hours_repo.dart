@@ -4,6 +4,7 @@ import '../../../hours/data/models/working_day_model.dart';
 import '../../../hours/domain/entities/working_day.dart';
 import '../../domain/repos/i_barber_home_service_hours_repo.dart';
 import '../apis/barber_home_service_hours_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberHomeServiceHoursRepo implements IBarberHomeServiceHoursRepo {
   final BarberHomeServiceHoursApi _api;
@@ -13,7 +14,7 @@ class BarberHomeServiceHoursRepo implements IBarberHomeServiceHoursRepo {
   @override
   Future<Either<Failure, List<WorkingDay>>> getHours() async {
     final result = await _api.getHours();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
@@ -23,7 +24,7 @@ class BarberHomeServiceHoursRepo implements IBarberHomeServiceHoursRepo {
     final result = await _api.updateHours(
       days.map(WorkingDayModel.toJson).toList(),
     );
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   List<WorkingDay> _mapMany(dynamic response) {

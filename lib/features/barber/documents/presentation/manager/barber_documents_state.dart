@@ -24,8 +24,7 @@ class BarberDocumentsState extends Equatable {
 
   int get uploadedCount => documents.where((d) => d.hasFile).length;
 
-  bool get isComplete =>
-      documents.isNotEmpty && missingRequiredCount == 0;
+  bool get isComplete => documents.isNotEmpty && missingRequiredCount == 0;
 
   bool isBusy(int id) => busyIds.contains(id);
 

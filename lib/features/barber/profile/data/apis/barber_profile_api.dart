@@ -54,9 +54,7 @@ class BarberProfileApi {
   }
 
   Future<Either<Failure, dynamic>> getProfileImage() {
-    return _networkService.getImageData(
-      endPoint: EndPoints.barberProfileImage,
-    );
+    return _networkService.getImageData(endPoint: EndPoints.barberProfileImage);
   }
 
   Future<Either<Failure, dynamic>> deleteProfileImage() {

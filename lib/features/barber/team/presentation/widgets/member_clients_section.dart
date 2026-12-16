@@ -13,7 +13,10 @@ import 'member_client_row.dart';
 class MemberClientsSection extends StatelessWidget {
   const MemberClientsSection({super.key});
 
-  Future<void> _pickDateRange(BuildContext context, MemberClientsState state) async {
+  Future<void> _pickDateRange(
+    BuildContext context,
+    MemberClientsState state,
+  ) async {
     final range = await showDateRangePicker(
       context: context,
       firstDate: DateTime.now().subtract(const Duration(days: 365)),
@@ -64,7 +67,8 @@ class MemberClientsSection extends StatelessWidget {
                 compact: true,
               )
             else
-              for (final client in state.clients) MemberClientRow(client: client),
+              for (final client in state.clients)
+                MemberClientRow(client: client),
           ],
         );
       },

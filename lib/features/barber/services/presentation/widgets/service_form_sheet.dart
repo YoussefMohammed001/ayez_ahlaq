@@ -70,7 +70,9 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
   }
 
   Future<void> _submit() async {
-    if (_submitting || _catalogId == null || !_formKey.currentState!.validate()) {
+    if (_submitting ||
+        _catalogId == null ||
+        !_formKey.currentState!.validate()) {
       return;
     }
 

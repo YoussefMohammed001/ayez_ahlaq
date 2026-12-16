@@ -48,13 +48,17 @@ class WalletRequestsCubit extends Cubit<WalletRequestsState> {
   }
 
   Future<void> loadMore() async {
-    if (!state.hasMore || state.status == WalletRequestsListStatus.loadingMore) {
+    if (!state.hasMore ||
+        state.status == WalletRequestsListStatus.loadingMore) {
       return;
     }
 
     emit(state.copyWith(status: WalletRequestsListStatus.loadingMore));
 
-    final result = await _getWalletRequests(page: state.page + 1, size: pageSize);
+    final result = await _getWalletRequests(
+      page: state.page + 1,
+      size: pageSize,
+    );
 
     result.fold(
       (failure) => emit(

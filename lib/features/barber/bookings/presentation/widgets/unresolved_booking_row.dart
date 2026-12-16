@@ -70,7 +70,10 @@ class _UnresolvedBookingRowState extends State<UnresolvedBookingRow> {
               ),
               Text(
                 AppDateTime.formatHour(booking.slotTime),
-                style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 10.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -95,7 +98,8 @@ class _UnresolvedBookingRowState extends State<UnresolvedBookingRow> {
               Expanded(
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: widget.decision == BookingSettleDecision.approve
+                    backgroundColor:
+                        widget.decision == BookingSettleDecision.approve
                         ? context.semantic.success.withValues(alpha: 0.12)
                         : null,
                     side: BorderSide(
@@ -109,14 +113,18 @@ class _UnresolvedBookingRowState extends State<UnresolvedBookingRow> {
                         ? null
                         : BookingSettleDecision.approve,
                   ),
-                  child: Text(S().settleApprove, style: TextStyle(color: context.semantic.success)),
+                  child: Text(
+                    S().settleApprove,
+                    style: TextStyle(color: context.semantic.success),
+                  ),
                 ),
               ),
               SizedBox(width: 10.w),
               Expanded(
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: widget.decision == BookingSettleDecision.cancel
+                    backgroundColor:
+                        widget.decision == BookingSettleDecision.cancel
                         ? context.semantic.warning.withValues(alpha: 0.12)
                         : null,
                     side: BorderSide(
@@ -130,7 +138,10 @@ class _UnresolvedBookingRowState extends State<UnresolvedBookingRow> {
                         ? null
                         : BookingSettleDecision.cancel,
                   ),
-                  child: Text(S().settleCancel, style: TextStyle(color: context.semantic.warning)),
+                  child: Text(
+                    S().settleCancel,
+                    style: TextStyle(color: context.semantic.warning),
+                  ),
                 ),
               ),
             ],

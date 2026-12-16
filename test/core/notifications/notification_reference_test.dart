@@ -20,7 +20,10 @@ void main() {
     cases.forEach((referenceType, expected) {
       test('$referenceType -> $expected', () {
         expect(
-          NotificationReference.canonical(type: 'x', referenceType: referenceType),
+          NotificationReference.canonical(
+            type: 'x',
+            referenceType: referenceType,
+          ),
           expected,
         );
       });
@@ -137,10 +140,7 @@ void main() {
       final payload = NotificationPayload.fromMap({});
 
       expect(payload.type, '');
-      expect(
-        NotificationReference.canonical(type: payload.type),
-        '',
-      );
+      expect(NotificationReference.canonical(type: payload.type), '');
     });
   });
 }

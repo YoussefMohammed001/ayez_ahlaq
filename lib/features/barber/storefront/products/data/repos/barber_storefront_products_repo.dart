@@ -7,6 +7,7 @@ import '../../domain/repos/i_barber_storefront_products_repo.dart';
 import '../apis/barber_storefront_products_api.dart';
 import '../models/storefront_product_model.dart';
 import '../requests/storefront_product_form_request.dart';
+import '../../../../../../core/error/safe_either.dart';
 
 class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
   final BarberStorefrontProductsApi _api;
@@ -16,7 +17,7 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
   @override
   Future<Either<Failure, List<StorefrontProduct>>> getProducts() async {
     final result = await _api.getProducts();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
@@ -24,7 +25,7 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
     StorefrontProductFormRequest request,
   ) async {
     final result = await _api.createProduct(request);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           _mapOne(response).map((product) => (product, _message(response))),
     );
@@ -36,13 +37,13 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
     StorefrontProductFormRequest request,
   ) async {
     final result = await _api.updateProduct(id, request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteProduct(int id) async {
     final result = await _api.deleteProduct(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -51,7 +52,7 @@ class BarberStorefrontProductsRepo implements IBarberStorefrontProductsRepo {
     int quantity,
   ) async {
     final result = await _api.setStock(id, quantity);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   List<StorefrontProduct> _mapList(dynamic response) {

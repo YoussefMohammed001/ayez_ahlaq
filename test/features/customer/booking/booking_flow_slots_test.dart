@@ -37,13 +37,19 @@ class FakeBookingRepo extends Fake implements ICustomerBookingRepo {
 
 BookingFlowCubit startedCubit(FakeBookingRepo repo) {
   return BookingFlowCubit(
-    GetBookingSlotsUseCase(repo),
-    CreateBookingUseCase(repo),
-    GetBookingsUseCase(repo),
-  )
+      GetBookingSlotsUseCase(repo),
+      CreateBookingUseCase(repo),
+      GetBookingsUseCase(repo),
+    )
     ..startFlow(
       const ShopDetail(
-        shop: Shop(id: 1, name: 'shop', favorite: false, rating: 0, ratingCount: 0),
+        shop: Shop(
+          id: 1,
+          name: 'shop',
+          favorite: false,
+          rating: 0,
+          ratingCount: 0,
+        ),
         barbers: [],
         haircutStyles: [],
         paymentMethods: [],

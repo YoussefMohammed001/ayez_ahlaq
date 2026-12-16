@@ -36,7 +36,8 @@ class CreateWalletRequestState extends Equatable {
       status: status ?? this.status,
       created: created ?? this.created,
       errorMessage: errorMessage,
-      transferAccountsStatus: transferAccountsStatus ?? this.transferAccountsStatus,
+      transferAccountsStatus:
+          transferAccountsStatus ?? this.transferAccountsStatus,
       transferAccounts: transferAccounts ?? this.transferAccounts,
       withdrawMethods: withdrawMethods ?? this.withdrawMethods,
     );

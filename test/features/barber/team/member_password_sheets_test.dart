@@ -140,7 +140,9 @@ void main() {
       expect(sent, isEmpty);
     });
 
-    testWidgets('the sheet passes the chosen permissions along', (tester) async {
+    testWidgets('the sheet passes the chosen permissions along', (
+      tester,
+    ) async {
       BarberPermissions? received;
       await _tallScreen(tester);
       await tester.pumpWidget(

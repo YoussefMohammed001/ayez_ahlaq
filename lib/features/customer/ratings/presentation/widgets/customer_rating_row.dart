@@ -42,7 +42,10 @@ class CustomerRatingRow extends StatelessWidget {
                     SizedBox(height: 2.h),
                     Text(
                       label,
-                      style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -51,7 +54,9 @@ class CustomerRatingRow extends StatelessWidget {
                 children: [
                   for (var i = 0; i < 5; i++)
                     Icon(
-                      i < rating.stars ? Icons.star_rounded : Icons.star_border_rounded,
+                      i < rating.stars
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
                       size: 14.r,
                       color: context.semantic.accentStrong,
                     ),
@@ -63,7 +68,11 @@ class CustomerRatingRow extends StatelessWidget {
             SizedBox(height: 6.h),
             Text(
               rating.note!,
-              style: TextStyle(fontSize: 12.sp, color: scheme.onSurfaceVariant, height: 1.6),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: scheme.onSurfaceVariant,
+                height: 1.6,
+              ),
             ),
           ],
           SizedBox(height: 6.h),

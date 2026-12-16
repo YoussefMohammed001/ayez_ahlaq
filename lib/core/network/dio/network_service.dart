@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show HttpStatus;
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -12,13 +13,14 @@ import '../utils/signature_generator.dart';
 
 class NetworkService {
   final Dio dio;
+  final Future<bool> Function() _hasInternet;
 
-  NetworkService(this.dio);
+  NetworkService(this.dio, [this._hasInternet = ConnectionChecker.hasInternet]);
 
   Future<Either<Failure, dynamic>> _safeRequest(
     Future<Response> Function() request,
   ) async {
-    if (!await ConnectionChecker.hasInternet()) {
+    if (!await _hasInternet()) {
       return Left(Failure(S().noInternet, null, {}));
     }
 
@@ -27,6 +29,11 @@ class NetworkService {
 
       if (HttpCodes.isSuccess(response.statusCode)) {
         final data = response.data;
+
+        if (_isUnusableBody(response)) {
+          safePrint('Empty or malformed response body');
+          return Left(_retryableFailure(response.statusCode));
+        }
 
         if (data is Map && data['status'] == false) {
           final message = _extractMessage(data);
@@ -162,7 +169,7 @@ class NetworkService {
     required String endPoint,
     Map<String, dynamic>? queryParameters,
   }) async {
-    if (!await ConnectionChecker.hasInternet()) {
+    if (!await _hasInternet()) {
       return Left(Failure(S().noInternet, 400, {}));
     }
 
@@ -192,13 +199,31 @@ class NetworkService {
     return data;
   }
 
+  bool _isUnusableBody(Response response) {
+    if (response.statusCode == HttpStatus.noContent) return false;
+    final data = response.data;
+    if (data is Map) return data.isEmpty;
+    if (data is List) return false;
+    return true;
+  }
+
+  Failure _retryableFailure(int? statusCode) =>
+      Failure(S().requestFailedRetry, statusCode, {}, retryable: true);
+
   Failure _handleDioError(DioException e) {
-    if (e.type == DioExceptionType.connectionError ||
-        e.type == DioExceptionType.connectionTimeout ||
+    if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.receiveTimeout ||
-        e.type == DioExceptionType.sendTimeout ||
-        e.response == null) {
-      return Failure(S().noInternet, e.response?.statusCode, {});
+        e.type == DioExceptionType.sendTimeout) {
+      return _retryableFailure(e.response?.statusCode);
+    }
+
+    if (e.type == DioExceptionType.connectionError || e.response == null) {
+      return Failure(
+        S().noInternet,
+        e.response?.statusCode,
+        {},
+        retryable: true,
+      );
     }
 
     final data = e.response?.data;

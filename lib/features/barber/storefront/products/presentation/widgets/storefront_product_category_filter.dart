@@ -13,7 +13,10 @@ class StorefrontProductCategoryFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<BarberStorefrontProductsCubit, BarberStorefrontProductsState>(
+    return BlocBuilder<
+      BarberStorefrontProductsCubit,
+      BarberStorefrontProductsState
+    >(
       builder: (context, productsState) {
         return BlocBuilder<
           BarberStorefrontCategoriesCubit,

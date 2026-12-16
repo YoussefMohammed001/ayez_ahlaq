@@ -6,9 +6,11 @@ import 'package:ayez_ahlaq/features/merchant/orders/domain/entities/fulfilment_t
 
 void main() {
   test('parses live delivery payload', () {
-    final s = DeliverySettingsModel.fromJson(
-      {'offered': true, 'fee': 25, 'freeOver': 300},
-    );
+    final s = DeliverySettingsModel.fromJson({
+      'offered': true,
+      'fee': 25,
+      'freeOver': 300,
+    });
     expect(s.offered, isTrue);
     expect(s.fee, 25);
     expect(s.freeOver, 300);
@@ -16,17 +18,20 @@ void main() {
   });
 
   test('parses freeOver null', () {
-    final s = DeliverySettingsModel.fromJson(
-      {'offered': true, 'fee': 25, 'freeOver': null},
-    );
+    final s = DeliverySettingsModel.fromJson({
+      'offered': true,
+      'fee': 25,
+      'freeOver': null,
+    });
     expect(s.hasFreeThreshold, isFalse);
   });
 
   test('always sends fee, as the backend requires', () {
-    expect(
-      DeliverySettingsModel.toJson(const DeliverySettings.disabled()),
-      {'offered': false, 'fee': 0, 'freeOver': null},
-    );
+    expect(DeliverySettingsModel.toJson(const DeliverySettings.disabled()), {
+      'offered': false,
+      'fee': 0,
+      'freeOver': null,
+    });
     expect(
       DeliverySettingsModel.toJson(
         const DeliverySettings(offered: true, fee: 25, freeOver: 300),

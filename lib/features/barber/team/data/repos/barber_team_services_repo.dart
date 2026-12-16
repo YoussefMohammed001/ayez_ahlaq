@@ -7,6 +7,7 @@ import '../../../services/domain/entities/barber_service.dart';
 import '../../../services/domain/entities/service_catalog_item.dart';
 import '../../domain/repos/i_barber_team_services_repo.dart';
 import '../apis/barber_team_services_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
   final BarberTeamServicesApi _api;
@@ -18,15 +19,13 @@ class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
     int memberId,
   ) async {
     final result = await _api.getCatalog(memberId);
-    return result.map(_mapCatalog);
+    return result.mapSafe(_mapCatalog);
   }
 
   @override
-  Future<Either<Failure, List<BarberService>>> getServices(
-    int memberId,
-  ) async {
+  Future<Either<Failure, List<BarberService>>> getServices(int memberId) async {
     final result = await _api.getServices(memberId);
-    return result.map(_mapServices);
+    return result.mapSafe(_mapServices);
   }
 
   @override
@@ -38,7 +37,7 @@ class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
       memberId,
       BarberServiceModel.toCreateJson(service),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -51,7 +50,7 @@ class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
       service.id,
       BarberServiceModel.toUpdateJson(service),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -60,14 +59,15 @@ class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
     int serviceId,
   ) async {
     final result = await _api.deleteService(memberId, serviceId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<ServiceCatalogItem> _mapCatalog(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
         .map(
-          (json) => ServiceCatalogItemModel.fromJson(json as Map<String, dynamic>),
+          (json) =>
+              ServiceCatalogItemModel.fromJson(json as Map<String, dynamic>),
         )
         .toList();
   }
@@ -75,7 +75,9 @@ class BarberTeamServicesRepo implements IBarberTeamServicesRepo {
   List<BarberService> _mapServices(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => BarberServiceModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) => BarberServiceModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 

@@ -56,7 +56,9 @@ class BarberDiscountFormControllers {
       name: name.text.trim(),
       scope: scope,
       rewardType: rewardType,
-      rewardValue: rewardType.needsValue ? num.tryParse(rewardValue.text) : null,
+      rewardValue: rewardType.needsValue
+          ? num.tryParse(rewardValue.text)
+          : null,
       targetProductId: scope.needsProduct ? targetProductId : null,
       buyQuantity: scope == DiscountScope.buyXGetY
           ? int.tryParse(buyQuantity.text)

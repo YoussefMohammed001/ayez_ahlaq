@@ -83,21 +83,22 @@ class _CustomerShellState extends State<CustomerShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          CustomerDashboardScreen(
-            onGoToTab: _onTabTapped,
-            isGuest: _isGuest,
-          ),
+          CustomerDashboardScreen(onGoToTab: _onTabTapped, isGuest: _isGuest),
           LazyTab(
             visited: _visitedTabs.contains(1),
             child: const CustomerStoreFeedScreen(),
           ),
           LazyTab(
             visited: _visitedTabs.contains(2),
-            child: _isGuest ? const GuestPlaceholder() : const MyStoreOrdersScreen(),
+            child: _isGuest
+                ? const GuestPlaceholder()
+                : const MyStoreOrdersScreen(),
           ),
           LazyTab(
             visited: _visitedTabs.contains(3),
-            child: _isGuest ? const GuestPlaceholder() : const FavoritesScreen(),
+            child: _isGuest
+                ? const GuestPlaceholder()
+                : const FavoritesScreen(),
           ),
           _isGuest
               ? const GuestPlaceholder()

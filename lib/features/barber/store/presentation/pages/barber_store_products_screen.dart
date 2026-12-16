@@ -22,7 +22,8 @@ class BarberStoreProductsScreen extends StatefulWidget {
   const BarberStoreProductsScreen({super.key, required this.merchant});
 
   @override
-  State<BarberStoreProductsScreen> createState() => _BarberStoreProductsScreenState();
+  State<BarberStoreProductsScreen> createState() =>
+      _BarberStoreProductsScreenState();
 }
 
 class _BarberStoreProductsScreenState extends State<BarberStoreProductsScreen> {
@@ -53,7 +54,8 @@ class _BarberStoreProductsScreenState extends State<BarberStoreProductsScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<BarberStoreCartCubit, BarberStoreCartState>(
       listenWhen: (previous, current) =>
-          current.errorMessage != null && current.errorMessage != previous.errorMessage,
+          current.errorMessage != null &&
+          current.errorMessage != previous.errorMessage,
       listener: (context, state) => showError(state.errorMessage!),
       builder: (context, state) {
         final cubit = context.read<BarberStoreCartCubit>();

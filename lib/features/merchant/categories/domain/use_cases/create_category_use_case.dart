@@ -9,7 +9,6 @@ class CreateCategoryUseCase {
 
   CreateCategoryUseCase(this._repo);
 
-  Future<Either<Failure, MerchantCategory>> call(
-    CategoryFormRequest request,
-  ) => _repo.createCategory(request);
+  Future<Either<Failure, MerchantCategory>> call(CategoryFormRequest request) =>
+      _repo.createCategory(request);
 }

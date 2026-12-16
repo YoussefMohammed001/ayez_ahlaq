@@ -6,6 +6,7 @@ import '../../domain/repos/i_merchant_categories_repo.dart';
 import '../apis/merchant_categories_api.dart';
 import '../models/merchant_category_model.dart';
 import '../requests/category_form_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantCategoriesRepo implements IMerchantCategoriesRepo {
   final MerchantCategoriesApi _api;
@@ -16,13 +17,13 @@ class MerchantCategoriesRepo implements IMerchantCategoriesRepo {
   Future<Either<Failure, List<MerchantCategory>>>
   getAssignableCategories() async {
     final result = await _api.getAssignableCategories();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, List<MerchantCategory>>> getOwnCategories() async {
     final result = await _api.getOwnCategories();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
@@ -30,7 +31,7 @@ class MerchantCategoriesRepo implements IMerchantCategoriesRepo {
     CategoryFormRequest request,
   ) async {
     final result = await _api.createCategory(request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -39,13 +40,13 @@ class MerchantCategoriesRepo implements IMerchantCategoriesRepo {
     CategoryFormRequest request,
   ) async {
     final result = await _api.updateCategory(id, request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteCategory(int id) async {
     final result = await _api.deleteCategory(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<MerchantCategory> _mapList(dynamic response) {

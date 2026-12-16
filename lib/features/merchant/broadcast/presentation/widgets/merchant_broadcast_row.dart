@@ -27,12 +27,19 @@ class MerchantBroadcastRow extends StatelessWidget {
                   broadcast.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   S().broadcastRecipientCount(broadcast.recipientCount),
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

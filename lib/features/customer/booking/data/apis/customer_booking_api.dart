@@ -31,7 +31,10 @@ class CustomerBookingApi {
   }
 
   Future<Either<Failure, dynamic>> getBookings() {
-    return _networkService.getData(endPoint: EndPoints.customerBooking);
+    return _networkService.getData(
+      endPoint: EndPoints.customerBooking,
+      queryParameters: {'size': 100},
+    );
   }
 
   Future<Either<Failure, dynamic>> getBooking(int id) {
@@ -41,6 +44,16 @@ class CustomerBookingApi {
   Future<Either<Failure, dynamic>> cancelBooking(int id) {
     return _networkService.putData(
       endPoint: EndPoints.customerBookingCancel(id),
+    );
+  }
+
+  Future<Either<Failure, dynamic>> rescheduleBooking(
+    int id,
+    Map<String, dynamic> body,
+  ) {
+    return _networkService.putData(
+      endPoint: EndPoints.customerBookingReschedule(id),
+      data: body,
     );
   }
 

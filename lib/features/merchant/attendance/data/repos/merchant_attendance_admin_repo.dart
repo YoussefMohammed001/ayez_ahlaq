@@ -13,6 +13,7 @@ import '../../../../barber/attendance/domain/entities/team_attendance_member.dar
 import '../../../../barber/attendance/domain/repos/i_barber_attendance_admin_repo.dart';
 import '../apis/merchant_attendance_admin_api.dart';
 import '../models/merchant_team_attendance_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
   static const _pageSize = 20;
@@ -24,7 +25,7 @@ class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
   @override
   Future<Either<Failure, AttendanceSettings>> getSettings() async {
     final result = await _api.getSettings();
-    return result.flatMap(_settingsFrom);
+    return result.flatMapSafe(_settingsFrom);
   }
 
   @override
@@ -36,13 +37,13 @@ class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
       enforced: enforced,
       rangeMeters: rangeMeters,
     );
-    return result.flatMap(_settingsFrom);
+    return result.flatMapSafe(_settingsFrom);
   }
 
   @override
   Future<Either<Failure, List<TeamAttendanceMember>>> getTeam() async {
     final result = await _api.getTeam();
-    return result.map(
+    return result.mapSafe(
       (response) => (response['data'] as List<dynamic>? ?? [])
           .map(
             (e) =>
@@ -57,7 +58,7 @@ class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
     required int page,
   }) async {
     final result = await _api.getSettingLog(page: page, size: _pageSize);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           requireDataMap(response).map(AttendanceSettingLogPageModel.fromJson),
     );
@@ -72,7 +73,7 @@ class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
       page: page,
       size: _pageSize,
     );
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) =>
           requireDataMap(response).map(AttendanceHistoryPageModel.fromJson),
     );
@@ -91,7 +92,7 @@ class MerchantAttendanceAdminRepo implements IBarberAttendanceAdminRepo {
       checkOutAt: _apiTime(checkOutAt),
       note: note,
     );
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(AttendanceShiftModel.fromJson),
     );
   }

@@ -20,9 +20,7 @@ class RewardTypeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 8.w,
-      children: [
-        for (final type in options) _buildChip(context, type),
-      ],
+      children: [for (final type in options) _buildChip(context, type)],
     );
   }
 
@@ -34,10 +32,14 @@ class RewardTypeSelector extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: selected ? context.colorScheme.primary : context.colorScheme.surfaceContainer,
+          color: selected
+              ? context.colorScheme.primary
+              : context.colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(100.r),
           border: Border.all(
-            color: selected ? context.colorScheme.primary : context.colorScheme.outline,
+            color: selected
+                ? context.colorScheme.primary
+                : context.colorScheme.outline,
           ),
         ),
         child: Text(
@@ -45,7 +47,9 @@ class RewardTypeSelector extends StatelessWidget {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w600,
-            color: selected ? context.colorScheme.surfaceContainerLowest : context.colorScheme.onSurfaceVariant,
+            color: selected
+                ? context.colorScheme.surfaceContainerLowest
+                : context.colorScheme.onSurfaceVariant,
           ),
         ),
       ),

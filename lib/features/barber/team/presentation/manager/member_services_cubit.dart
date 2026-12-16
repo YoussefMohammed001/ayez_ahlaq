@@ -133,14 +133,11 @@ class MemberServicesCubit extends Cubit<MemberServicesState> {
 
     final result = await _deleteService(memberId, id);
 
-    result.fold(
-      (failure) {
-        if (removed != null && !state.services.any((s) => s.id == id)) {
-          emit(state.copyWith(services: [...state.services, removed]));
-        }
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
-      },
-      (_) => emit(state.copyWith(isSubmitting: false)),
-    );
+    result.fold((failure) {
+      if (removed != null && !state.services.any((s) => s.id == id)) {
+        emit(state.copyWith(services: [...state.services, removed]));
+      }
+      emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+    }, (_) => emit(state.copyWith(isSubmitting: false)));
   }
 }

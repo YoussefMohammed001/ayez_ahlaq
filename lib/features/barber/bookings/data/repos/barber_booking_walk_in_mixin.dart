@@ -38,7 +38,9 @@ mixin BarberBookingWalkInMixin {
   }
 
   List<WalkInOption> _mapWalkInOptions(dynamic response) {
-    final data = response is List ? response : response['data'] as List? ?? const [];
+    final data = response is List
+        ? response
+        : response['data'] as List? ?? const [];
     return data
         .map<WalkInOption>(
           (e) => WalkInOptionModel.fromJson(e as Map<String, dynamic>),

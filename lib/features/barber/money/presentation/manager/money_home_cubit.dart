@@ -43,7 +43,11 @@ class MoneyHomeCubit extends Cubit<MoneyHomeState> {
     );
   }
 
-  Future<bool> confirmOccurrence(int id, {String? description, int? amount}) async {
+  Future<bool> confirmOccurrence(
+    int id, {
+    String? description,
+    int? amount,
+  }) async {
     emit(
       state.copyWith(
         processingOccurrenceIds: {...state.processingOccurrenceIds, id},
@@ -99,8 +103,9 @@ class MoneyHomeCubit extends Cubit<MoneyHomeState> {
     emit(
       state.copyWith(
         processingOccurrenceIds: _without(id),
-        pendingOccurrences:
-            state.pendingOccurrences.where((o) => o.id != id).toList(),
+        pendingOccurrences: state.pendingOccurrences
+            .where((o) => o.id != id)
+            .toList(),
       ),
     );
   }

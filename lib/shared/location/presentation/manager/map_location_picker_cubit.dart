@@ -11,6 +11,7 @@ import '../../domain/entities/place_info.dart';
 import '../../domain/use_cases/get_current_location_use_case.dart';
 import '../../domain/use_cases/resolve_place_use_case.dart';
 import '../../domain/use_cases/search_places_use_case.dart';
+import 'locate_lock.dart';
 import 'map_location_picker_state.dart';
 
 class MapLocationPickerCubit extends Cubit<MapLocationPickerState> {
@@ -27,6 +28,7 @@ class MapLocationPickerCubit extends Cubit<MapLocationPickerState> {
   bool _hasInitialLocation = false;
   GeoPoint? _lastMovedTo;
   Timer? _idleTimer;
+  final LocateLock _locateLock = LocateLock();
 
   MapLocationPickerCubit(
     this._getCurrentLocation,
@@ -74,14 +76,16 @@ class MapLocationPickerCubit extends Cubit<MapLocationPickerState> {
     );
   }
 
-  void onCameraMove([GeoPoint? to]) {
+  bool onCameraMove([GeoPoint? to]) {
+    if (to != null && _locateLock.rejects(to)) return false;
     _lastMovedTo = to ?? _lastMovedTo;
     _idleTimer?.cancel();
     _idleTimer = Timer(_idleWatchdog, _settleIfStillMoving);
 
-    if (state.isMoving) return;
+    if (state.isMoving) return true;
     _placeRequestId++;
     emit(state.copyWith(isMoving: true, isResolvingPlace: false));
+    return true;
   }
 
   void _settleIfStillMoving() {
@@ -113,7 +117,7 @@ class MapLocationPickerCubit extends Cubit<MapLocationPickerState> {
   Future<GeoPoint?> locateMe({bool silent = false}) async {
     emit(state.copyWith(isLocating: true));
 
-    final result = await _getCurrentLocation();
+    final result = await _getCurrentLocation(precise: true);
     emit(
       state.copyWith(
         isLocating: false,
@@ -122,7 +126,14 @@ class MapLocationPickerCubit extends Cubit<MapLocationPickerState> {
             : _messageOf(result.availability),
       ),
     );
-    return result.point;
+
+    final point = result.point;
+    if (point != null) {
+      _locateLock.hold(point);
+      _lastMovedTo = point;
+      unawaited(onCameraIdle(point));
+    }
+    return point;
   }
 
   Future<GeoPoint?> searchAndSelect(String query) async {

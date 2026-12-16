@@ -50,27 +50,39 @@ class BarberServiceRow extends StatelessWidget {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        S().serviceMetaLine(service.price, service.durationMinutes),
+                        S().serviceMetaLine(
+                          service.price,
+                          service.durationMinutes,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                        style: TextStyle(
+                          fontSize: 10.5.sp,
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                ToggleSwitch(value: service.active, onTap: () => onToggleActive(!service.active)),
+                ToggleSwitch(
+                  value: service.active,
+                  onTap: () => onToggleActive(!service.active),
+                ),
                 SizedBox(width: 4.w),
                 PopupMenuButton<VoidCallback>(
-                  icon: Icon(Icons.more_vert_rounded, color: scheme.onSurfaceVariant),
+                  icon: Icon(
+                    Icons.more_vert_rounded,
+                    color: scheme.onSurfaceVariant,
+                  ),
                   onSelected: (action) => action(),
                   itemBuilder: (context) => [
-                    PopupMenuItem(
-                      value: onEdit,
-                      child: Text(S().edit),
-                    ),
+                    PopupMenuItem(value: onEdit, child: Text(S().edit)),
                     PopupMenuItem(
                       value: onDelete,
-                      child: Text(S().delete, style: TextStyle(color: context.semantic.warning)),
+                      child: Text(
+                        S().delete,
+                        style: TextStyle(color: context.semantic.warning),
+                      ),
                     ),
                   ],
                 ),

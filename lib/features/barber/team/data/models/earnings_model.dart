@@ -38,7 +38,8 @@ class EarningsModel extends Earnings {
       productsToday: (json['productsToday'] as num?) ?? 0,
       productsLast7Days: (json['productsLast7Days'] as num?) ?? 0,
       productsThisMonth: (json['productsThisMonth'] as num?) ?? 0,
-      productOrdersThisMonth: (json['productOrdersThisMonth'] as num?)?.toInt() ?? 0,
+      productOrdersThisMonth:
+          (json['productOrdersThisMonth'] as num?)?.toInt() ?? 0,
       totalThisMonth: (json['totalThisMonth'] as num?) ?? 0,
       tillAddedThisMonth: (json['tillAddedThisMonth'] as num?) ?? 0,
       tillSubtractedThisMonth: (json['tillSubtractedThisMonth'] as num?) ?? 0,

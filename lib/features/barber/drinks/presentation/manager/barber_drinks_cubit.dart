@@ -97,23 +97,18 @@ class BarberDrinksCubit extends Cubit<BarberDrinksState> {
     final previous = state.drinks;
 
     emit(
-      state.copyWith(
-        drinks: state.drinks.where((d) => d.id != id).toList(),
-      ),
+      state.copyWith(drinks: state.drinks.where((d) => d.id != id).toList()),
     );
 
     final result = await _deleteDrink(id);
 
     result.leftMap(
-      (failure) => emit(
-        state.copyWith(drinks: previous, errorMessage: failure.message),
-      ),
+      (failure) =>
+          emit(state.copyWith(drinks: previous, errorMessage: failure.message)),
     );
   }
 
   List<Drink> _replace(Drink updated) {
-    return state.drinks
-        .map((d) => d.id == updated.id ? updated : d)
-        .toList();
+    return state.drinks.map((d) => d.id == updated.id ? updated : d).toList();
   }
 }

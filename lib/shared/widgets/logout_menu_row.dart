@@ -7,10 +7,7 @@ import '../../generated/l10n.dart';
 class LogoutMenuRow {
   const LogoutMenuRow._();
 
-  static MenuRow row(
-    BuildContext context,
-    Future<void> Function() onLogout,
-  ) {
+  static MenuRow row(BuildContext context, Future<void> Function() onLogout) {
     return MenuRow(
       icon: Icons.logout_rounded,
       label: S().logout,

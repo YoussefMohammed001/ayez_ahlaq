@@ -13,7 +13,11 @@ class CustomerStoreFeedCard extends StatelessWidget {
   final StoreFeedProduct item;
   final VoidCallback onTap;
 
-  const CustomerStoreFeedCard({super.key, required this.item, required this.onTap});
+  const CustomerStoreFeedCard({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +56,9 @@ class CustomerStoreFeedCard extends StatelessWidget {
                       PositionedDirectional(
                         top: 6.h,
                         end: 6.w,
-                        child: DiscountPercentBadge(percent: product.discountPercent),
+                        child: DiscountPercentBadge(
+                          percent: product.discountPercent,
+                        ),
                       ),
                   ],
                 ),
@@ -71,20 +77,32 @@ class CustomerStoreFeedCard extends StatelessWidget {
                   product.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 4.h),
                 if (product.isOutOfStock)
                   Text(
                     S().outOfStock,
-                    style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w700, color: context.semantic.warning),
+                    style: TextStyle(
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: context.semantic.warning,
+                    ),
                   )
                 else
                   Row(
                     children: [
                       Text(
                         S().currencyEgp(product.effectivePrice),
-                        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w800,
+                          color: context.semantic.accentSoft,
+                        ),
                       ),
                       if (product.isDiscounted) ...[
                         SizedBox(width: 6.w),

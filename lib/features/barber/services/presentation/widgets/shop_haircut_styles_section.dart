@@ -33,9 +33,8 @@ class ShopHaircutStylesSection extends StatelessWidget {
             for (final style in state.styles)
               ShopHaircutStyleRow(
                 style: style,
-                onToggleActive: (active) => context
-                    .read<ShopHaircutStylesCubit>()
-                    .updatePriceDelta(
+                onToggleActive: (active) =>
+                    context.read<ShopHaircutStylesCubit>().updatePriceDelta(
                       style.id,
                       priceDelta: style.priceDelta,
                       active: active,

@@ -15,7 +15,5 @@ enum DiscountScope {
     DiscountScope.orderTotal => 'ORDER_TOTAL',
   };
 
-
-
   bool get needsProduct => this != DiscountScope.orderTotal;
 }

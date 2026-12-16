@@ -19,7 +19,8 @@ class NotificationPayload {
         data['notification_type_id'];
     final reference = data['referenceType'] ?? data['reference_type'];
     return NotificationPayload(
-      type: _nonEmpty(
+      type:
+          _nonEmpty(
             data['type'] ??
                 data['notificationType'] ??
                 data['notification_type'],

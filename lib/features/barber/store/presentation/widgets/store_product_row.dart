@@ -31,7 +31,11 @@ class StoreProductRow extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 10.h),
       child: Row(
         children: [
-          StoreProductThumbnail(merchantId: merchantId, product: product, size: 44.r),
+          StoreProductThumbnail(
+            merchantId: merchantId,
+            product: product,
+            size: 44.r,
+          ),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
@@ -40,13 +44,22 @@ class StoreProductRow extends StatelessWidget {
                 Text(
                   product.name,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
-                  product.brand.isEmpty ? product.categoryName : '${product.brand} · ${product.categoryName}',
+                  product.brand.isEmpty
+                      ? product.categoryName
+                      : '${product.brand} · ${product.categoryName}',
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 SizedBox(height: 4.h),
                 Row(
@@ -76,7 +89,10 @@ class StoreProductRow extends StatelessWidget {
                   SizedBox(height: 3.h),
                   Text(
                     '${S().minOrderQty}: ${product.minOrderQty}',
-                    style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                 ],
                 if (quantity > 0) ...[

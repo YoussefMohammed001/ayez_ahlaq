@@ -32,11 +32,21 @@ class MoneyItemScheduleFields extends StatelessWidget {
           hintText: S().moneyFrequencyLabel,
           value: frequency,
           items: [
-            DropdownMenuItem(value: MoneyFrequency.daily, child: Text(S().moneyFrequencyDaily)),
-            DropdownMenuItem(value: MoneyFrequency.weekly, child: Text(S().moneyFrequencyWeekly)),
-            DropdownMenuItem(value: MoneyFrequency.monthly, child: Text(S().moneyFrequencyMonthly)),
+            DropdownMenuItem(
+              value: MoneyFrequency.daily,
+              child: Text(S().moneyFrequencyDaily),
+            ),
+            DropdownMenuItem(
+              value: MoneyFrequency.weekly,
+              child: Text(S().moneyFrequencyWeekly),
+            ),
+            DropdownMenuItem(
+              value: MoneyFrequency.monthly,
+              child: Text(S().moneyFrequencyMonthly),
+            ),
           ],
-          onChanged: (value) => onFrequencyChanged(value ?? MoneyFrequency.daily),
+          onChanged: (value) =>
+              onFrequencyChanged(value ?? MoneyFrequency.daily),
         ),
         if (frequency == MoneyFrequency.weekly) ...[
           SectionTitle(title: S().moneyDayOfWeekLabel),

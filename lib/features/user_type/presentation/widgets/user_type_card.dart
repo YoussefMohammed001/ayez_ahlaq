@@ -27,7 +27,9 @@ class UserTypeCard extends StatelessWidget {
         onTap: enabled ? onTap : null,
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(16.w),
-        borderColor: enabled ? context.colorScheme.primary : context.colorScheme.outline,
+        borderColor: enabled
+            ? context.colorScheme.primary
+            : context.colorScheme.outline,
         child: Row(
           children: [
             Container(

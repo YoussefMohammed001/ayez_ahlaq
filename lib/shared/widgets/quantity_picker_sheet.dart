@@ -97,11 +97,17 @@ class _QuantityPickerSheetState<T> extends State<QuantityPickerSheet<T>> {
                                 widget.nameOf(item),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 13.5.sp, color: scheme.onSurface),
+                                style: TextStyle(
+                                  fontSize: 13.5.sp,
+                                  color: scheme.onSurface,
+                                ),
                               ),
                               Text(
                                 S().currencyEgp(widget.priceOf(item)),
-                                style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                                style: TextStyle(
+                                  fontSize: 11.5.sp,
+                                  color: scheme.onSurfaceVariant,
+                                ),
                               ),
                             ],
                           ),
@@ -109,7 +115,9 @@ class _QuantityPickerSheetState<T> extends State<QuantityPickerSheet<T>> {
                         QuantityStepper(
                           quantity: widget.quantityOf(item),
                           onChanged: (value) {
-                            setState(() => widget.onQuantityChanged(item, value));
+                            setState(
+                              () => widget.onQuantityChanged(item, value),
+                            );
                           },
                         ),
                       ],

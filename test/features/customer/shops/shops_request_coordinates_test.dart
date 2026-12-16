@@ -39,6 +39,7 @@ class _Location extends Fake implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async => DeviceLocationResult(
     device == null
         ? LocationAvailability.unavailable

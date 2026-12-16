@@ -17,13 +17,9 @@ class ImagePickerRow extends StatelessWidget {
     this.maxCount = 3,
   });
 
-  Future<void> _pick(BuildContext context) async {
-    await AppImagePicker.showMultiPickerSheet(
-      context: context,
-      current: images,
-      maxCount: maxCount,
-      onPicked: (file) => onChanged([...images, file]),
-    );
+  Future<void> _pick() async {
+    final file = await AppImagePicker.pickSquarePhoto();
+    if (file != null) onChanged([...images, file]);
   }
 
   void _remove(XFile file) {
@@ -79,7 +75,7 @@ class ImagePickerRow extends StatelessWidget {
 
   Widget _buildAddButton(BuildContext context) {
     return GestureDetector(
-      onTap: () => _pick(context),
+      onTap: _pick,
       child: Container(
         width: 78.r,
         height: 78.r,

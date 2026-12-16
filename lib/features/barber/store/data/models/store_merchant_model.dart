@@ -26,7 +26,8 @@ class StoreMerchantModel extends StoreMerchant {
       deliveryOffered: json['deliveryOffered'] as bool? ?? false,
       deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,
       freeDeliveryOver: (json['freeDeliveryOver'] as num?)?.toInt(),
-      phones: (json['phones'] as List?)
+      phones:
+          (json['phones'] as List?)
               ?.map(
                 (e) =>
                     StoreMerchantPhoneModel.fromJson(e as Map<String, dynamic>),

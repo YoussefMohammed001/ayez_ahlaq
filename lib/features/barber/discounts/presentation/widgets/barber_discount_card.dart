@@ -47,7 +47,9 @@ class BarberDiscountCard extends StatelessWidget {
                   ),
                 ),
                 StatusBadge(
-                  label: discount.liveNow ? S().discountLive : S().discountClosed,
+                  label: discount.liveNow
+                      ? S().discountLive
+                      : S().discountClosed,
                   tone: discount.liveNow ? BadgeTone.open : BadgeTone.muted,
                 ),
               ],

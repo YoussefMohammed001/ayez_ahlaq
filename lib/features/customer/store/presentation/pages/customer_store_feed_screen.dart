@@ -16,7 +16,8 @@ class CustomerStoreFeedScreen extends StatefulWidget {
   const CustomerStoreFeedScreen({super.key});
 
   @override
-  State<CustomerStoreFeedScreen> createState() => _CustomerStoreFeedScreenState();
+  State<CustomerStoreFeedScreen> createState() =>
+      _CustomerStoreFeedScreenState();
 }
 
 class _CustomerStoreFeedScreenState extends State<CustomerStoreFeedScreen> {
@@ -48,14 +49,17 @@ class _CustomerStoreFeedScreenState extends State<CustomerStoreFeedScreen> {
                 ? null
                 : CartIconButton(
                     itemCount: cartState.cart.itemCount,
-                    onPressed: () => context.push(Routes.customerStoreCartScreen),
+                    onPressed: () =>
+                        context.push(Routes.customerStoreCartScreen),
                   ),
           ),
           body: SafeArea(
             child: Column(
               children: [
                 CustomerStoreFiltersBar(searchController: _searchController),
-                Expanded(child: CustomerStoreFeedGrid(onOpenProduct: _openProduct)),
+                Expanded(
+                  child: CustomerStoreFeedGrid(onOpenProduct: _openProduct),
+                ),
               ],
             ),
           ),

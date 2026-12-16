@@ -85,7 +85,8 @@ final List<RouteBase> barberAccountRoutes = [
   ),
   GoRoute(
     path: Routes.barberDocumentViewerScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<barber_documents.DocumentViewArgs>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<barber_documents.DocumentViewArgs>(state),
     builder: (_, state) {
       final args = state.extra as barber_documents.DocumentViewArgs;
       return barber_documents.DocumentViewerScreen(

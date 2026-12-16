@@ -41,7 +41,10 @@ void main() {
 
   test('unknown kinds are ignored', () {
     expect(
-      PendingVisitRatingModel.fromResponseData({...booking, 'kind': 'HOME_SERVICE'}),
+      PendingVisitRatingModel.fromResponseData({
+        ...booking,
+        'kind': 'HOME_SERVICE',
+      }),
       isNull,
     );
   });

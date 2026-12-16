@@ -34,10 +34,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
       maxLines: 1,
       textInputAction: widget.textInputAction,
       onFieldSubmitted: (_) => widget.onSubmitted?.call(),
-      style: TextStyle(
-        color: context.colorScheme.onSurface,
-        fontSize: 13.5.sp,
-      ),
+      style: TextStyle(color: context.colorScheme.onSurface, fontSize: 13.5.sp),
       decoration: AppInputDecoration.build(context, widget.hint).copyWith(
         suffixIcon: IconButton(
           onPressed: () => setState(() => _obscured = !_obscured),

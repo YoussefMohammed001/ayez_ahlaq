@@ -27,7 +27,8 @@ class StoreProductModel extends StoreProduct {
       price: price,
       effectivePrice: (json['effectivePrice'] as num?)?.toInt() ?? price,
       minOrderQty: (json['minOrderQty'] as num?)?.toInt() ?? 1,
-      stock: (json['totalStock'] as num?)?.toInt() ??
+      stock:
+          (json['totalStock'] as num?)?.toInt() ??
           (json['stock'] as num?)?.toInt() ??
           0,
       hasImage: _hasImage(json),

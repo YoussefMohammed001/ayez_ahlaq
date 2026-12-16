@@ -71,10 +71,7 @@ class HomeServiceRequestActions extends StatelessWidget {
           onPressed: () => RejectHomeServiceSheet.show(context, request.id),
           child: Text(
             S().rejectHomeServiceRequest,
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 15.sp,
-            ),
+            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.sp),
           ),
         ),
       ],

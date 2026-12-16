@@ -54,7 +54,8 @@ class QuantityStepper extends StatelessWidget {
             tween: Tween(begin: 1.3, end: 1),
             duration: const Duration(milliseconds: 180),
             curve: Curves.easeOutBack,
-            builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+            builder: (context, scale, child) =>
+                Transform.scale(scale: scale, child: child),
             child: Text(
               '$quantity',
               textAlign: TextAlign.center,
@@ -69,7 +70,8 @@ class QuantityStepper extends StatelessWidget {
         _buildButton(
           context,
           icon: Icons.add_rounded,
-          onTap: () => onChanged(quantity < minQuantity ? minQuantity : quantity + 1),
+          onTap: () =>
+              onChanged(quantity < minQuantity ? minQuantity : quantity + 1),
         ),
       ],
     );
@@ -97,7 +99,9 @@ class QuantityStepper extends StatelessWidget {
         child: Icon(
           icon,
           size: 16.r,
-          color: onTap == null ? scheme.onSurfaceVariant.withValues(alpha: 0.4) : scheme.onSurface,
+          color: onTap == null
+              ? scheme.onSurfaceVariant.withValues(alpha: 0.4)
+              : scheme.onSurface,
         ),
       ),
     );

@@ -48,7 +48,10 @@ class WalkInStyleField extends StatelessWidget {
                     style.priceDelta == 0
                         ? style.name
                         : '${style.name} (${style.priceDelta > 0 ? '+' : ''}${style.priceDelta})',
-                    style: TextStyle(fontSize: 13.5.sp, color: scheme.onSurface),
+                    style: TextStyle(
+                      fontSize: 13.5.sp,
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
             ],

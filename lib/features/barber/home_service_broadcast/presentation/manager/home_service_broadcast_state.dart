@@ -17,7 +17,9 @@ class HomeServiceBroadcastState extends Equatable {
   });
 
   bool get isFirstLoad =>
-      broadcasts.isEmpty && (status == HomeServiceBroadcastStatus.initial || status == HomeServiceBroadcastStatus.loading);
+      broadcasts.isEmpty &&
+      (status == HomeServiceBroadcastStatus.initial ||
+          status == HomeServiceBroadcastStatus.loading);
 
   HomeServiceBroadcastState copyWith({
     HomeServiceBroadcastStatus? status,

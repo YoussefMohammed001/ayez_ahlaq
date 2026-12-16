@@ -69,32 +69,52 @@ class _StoreFeedProductDetailsScreenState
                 ? null
                 : CartIconButton(
                     itemCount: cartState.cart.itemCount,
-                    onPressed: () => context.push(Routes.customerStoreCartScreen),
+                    onPressed: () =>
+                        context.push(Routes.customerStoreCartScreen),
                   ),
           ),
           body: ListView(
             padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
             children: [
-              NetworkImageWithAppIconFallback(
-                endPoint: EndPoints.customerShopStorefrontProductImage(item.shopId, product.id),
-                hasImage: product.hasImage,
-                width: double.infinity,
-                height: 220.h,
-                borderRadius: BorderRadius.circular(18.r),
+              AspectRatio(
+                aspectRatio: 1,
+                child: NetworkImageWithAppIconFallback(
+                  endPoint: EndPoints.customerShopStorefrontProductImage(
+                    item.shopId,
+                    product.id,
+                  ),
+                  hasImage: product.hasImage,
+                  width: double.infinity,
+                  height: double.infinity,
+                  borderRadius: BorderRadius.circular(18.r),
+                ),
               ),
               SizedBox(height: 14.h),
               StoreEntityChip(
                 name: item.shopName,
-                onTap: () => context.push(Routes.customerShopDetailScreen, extra: item.shopId),
+                onTap: () => context.push(
+                  Routes.customerShopDetailScreen,
+                  extra: item.shopId,
+                ),
               ),
               SizedBox(height: 10.h),
               Text(
                 product.name,
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: scheme.onSurface),
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.onSurface,
+                ),
               ),
               if ((product.brand ?? '').isNotEmpty) ...[
                 SizedBox(height: 4.h),
-                Text(product.brand!, style: TextStyle(fontSize: 13.sp, color: scheme.onSurfaceVariant)),
+                Text(
+                  product.brand!,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               ],
               SizedBox(height: 10.h),
               StoreProductPriceRow(product: product),
@@ -102,7 +122,10 @@ class _StoreFeedProductDetailsScreenState
                 SizedBox(height: 8.h),
                 Text(
                   '${S().minOrderQty}: ${product.minOrderQty}',
-                  style: TextStyle(fontSize: 12.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 12.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
               if (!product.isOutOfStock) ...[
@@ -122,8 +145,10 @@ class _StoreFeedProductDetailsScreenState
               SizedBox(height: 18.h),
               PrimaryCtaButton(
                 label: S().viewShopProfile(item.shopName),
-                onPressed: () =>
-                    context.push(Routes.customerShopDetailScreen, extra: item.shopId),
+                onPressed: () => context.push(
+                  Routes.customerShopDetailScreen,
+                  extra: item.shopId,
+                ),
               ),
             ],
           ),

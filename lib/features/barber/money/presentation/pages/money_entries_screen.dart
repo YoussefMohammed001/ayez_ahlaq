@@ -49,14 +49,19 @@ class _MoneyEntriesScreenState extends State<MoneyEntriesScreen> {
         builder: (context, state) {
           final cubit = context.read<MoneyEntriesCubit>();
 
-          if (state.status == MoneyEntriesStatus.loading && state.entries.isEmpty) {
+          if (state.status == MoneyEntriesStatus.loading &&
+              state.entries.isEmpty) {
             return const ListSkeleton();
           }
 
-          if (state.status == MoneyEntriesStatus.failure && state.entries.isEmpty) {
+          if (state.status == MoneyEntriesStatus.failure &&
+              state.entries.isEmpty) {
             return RefreshableStateView(
               onRefresh: cubit.load,
-              child: AppErrorState(message: state.errorMessage, onRetry: cubit.load),
+              child: AppErrorState(
+                message: state.errorMessage,
+                onRetry: cubit.load,
+              ),
             );
           }
 

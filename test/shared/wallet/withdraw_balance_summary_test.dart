@@ -39,8 +39,14 @@ void main() {
     final controller = TextEditingController();
     await pumpSummary(tester, controller, 500);
 
-    expect(find.text('Your available balance: \u2066500\u2069 EGP'), findsOneWidget);
-    expect(find.text('Remaining after withdrawal: \u2066500\u2069 EGP'), findsOneWidget);
+    expect(
+      find.text('Your available balance: \u2066500\u2069 EGP'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Remaining after withdrawal: \u2066500\u2069 EGP'),
+      findsOneWidget,
+    );
 
     controller.text = '120';
     await tester.pump();

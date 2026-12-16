@@ -2,7 +2,13 @@ import 'package:equatable/equatable.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/entities/booking_settle_decision.dart';
 
-enum UnresolvedBookingsStatus { initial, loading, loadingMore, success, failure }
+enum UnresolvedBookingsStatus {
+  initial,
+  loading,
+  loadingMore,
+  success,
+  failure,
+}
 
 class UnresolvedBookingsState extends Equatable {
   final UnresolvedBookingsStatus status;

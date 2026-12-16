@@ -27,7 +27,8 @@ class StoreFiltersBar extends StatelessWidget {
         ),
         BlocBuilder<StoreCartCubit, StoreCartState>(
           buildWhen: (previous, current) =>
-              previous.storefront?.categories != current.storefront?.categories ||
+              previous.storefront?.categories !=
+                  current.storefront?.categories ||
               previous.categoryId != current.categoryId,
           builder: (context, state) {
             final categories = state.storefront?.categories ?? const [];
@@ -40,8 +41,9 @@ class StoreFiltersBar extends StatelessWidget {
                 selected: _selectedCategory(categories, state.categoryId),
                 labelBuilder: (category) => category.name,
                 allLabel: S().filterAll,
-                onSelected: (category) =>
-                    context.read<StoreCartCubit>().filterByCategory(category?.id),
+                onSelected: (category) => context
+                    .read<StoreCartCubit>()
+                    .filterByCategory(category?.id),
               ),
             );
           },

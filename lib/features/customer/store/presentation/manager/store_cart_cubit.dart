@@ -28,19 +28,26 @@ class StoreCartCubit extends Cubit<StoreCartState> {
     final result = await _getCart();
     result.fold(
       (failure) => emit(state.copyWith(errorMessage: failure.message)),
-      (cart) => emit(state.copyWith(cart: cart, fulfillmentType: _resolveFulfillmentType(cart))),
+      (cart) => emit(
+        state.copyWith(
+          cart: cart,
+          fulfillmentType: _resolveFulfillmentType(cart),
+        ),
+      ),
     );
   }
 
   StoreFulfillmentType? _resolveFulfillmentType(StoreCart cart) {
-    if (!cart.deliveryOffered && state.fulfillmentType == StoreFulfillmentType.delivery) {
+    if (!cart.deliveryOffered &&
+        state.fulfillmentType == StoreFulfillmentType.delivery) {
       return StoreFulfillmentType.pickupAtBranch;
     }
     return state.fulfillmentType;
   }
 
   Future<void> openShop(int shopId) async {
-    if (state.storefront?.shopId == shopId && state.status == StoreCartStatus.success) {
+    if (state.storefront?.shopId == shopId &&
+        state.status == StoreCartStatus.success) {
       return;
     }
 
@@ -54,7 +61,10 @@ class StoreCartCubit extends Cubit<StoreCartState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(status: StoreCartStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: StoreCartStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
       (storefront) => emit(
         state.copyWith(status: StoreCartStatus.success, storefront: storefront),
@@ -166,7 +176,9 @@ class StoreCartCubit extends Cubit<StoreCartState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return null;
       },
       (result) {

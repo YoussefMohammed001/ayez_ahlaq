@@ -22,8 +22,9 @@ class BarberInviteCubit extends Cubit<BarberInviteState> {
           errorMessage: failure.message,
         ),
       ),
-      (invite) =>
-          emit(state.copyWith(status: BarberInviteStatus.success, invite: invite)),
+      (invite) => emit(
+        state.copyWith(status: BarberInviteStatus.success, invite: invite),
+      ),
     );
   }
 

@@ -19,7 +19,10 @@ class BarberDiscountProductSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<BarberStorefrontProductsCubit, BarberStorefrontProductsState>(
+    return BlocBuilder<
+      BarberStorefrontProductsCubit,
+      BarberStorefrontProductsState
+    >(
       builder: (context, state) {
         final products = state.products;
         final selected = products.any((p) => p.id == value) ? value : null;
@@ -29,7 +32,10 @@ class BarberDiscountProductSelector extends StatelessWidget {
           isExpanded: true,
           dropdownColor: context.colorScheme.surfaceContainer,
           decoration: AppInputDecoration.build(context, S().chooseProduct),
-          style: TextStyle(color: context.colorScheme.onSurface, fontSize: 13.5.sp),
+          style: TextStyle(
+            color: context.colorScheme.onSurface,
+            fontSize: 13.5.sp,
+          ),
           icon: Icon(
             Icons.keyboard_arrow_down_rounded,
             color: context.colorScheme.onSurfaceVariant,

@@ -11,6 +11,7 @@ import '../models/subscribe_result_model.dart';
 import '../models/subscription_model.dart';
 import '../models/subscription_plan_model.dart';
 import '../models/subscription_request_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberSubscriptionRepo implements IBarberSubscriptionRepo {
   final BarberSubscriptionApi _api;
@@ -19,7 +20,7 @@ class BarberSubscriptionRepo implements IBarberSubscriptionRepo {
   @override
   Future<Either<Failure, Subscription>> getSubscription() async {
     final result = await _api.getSubscription();
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(SubscriptionModel.fromJson),
     );
   }
@@ -27,7 +28,7 @@ class BarberSubscriptionRepo implements IBarberSubscriptionRepo {
   @override
   Future<Either<Failure, List<SubscriptionPlan>>> getPlans() async {
     final result = await _api.getPlans();
-    return result.map((response) {
+    return result.mapSafe((response) {
       final plans = (response['data'] as List?) ?? const [];
       return plans
           .map((e) => SubscriptionPlanModel.fromJson(e as Map<String, dynamic>))
@@ -38,7 +39,7 @@ class BarberSubscriptionRepo implements IBarberSubscriptionRepo {
   @override
   Future<Either<Failure, SubscribeResult>> subscribe(int planId) async {
     final result = await _api.subscribe(planId);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(SubscribeResultModel.fromJson),
     );
   }
@@ -46,7 +47,7 @@ class BarberSubscriptionRepo implements IBarberSubscriptionRepo {
   @override
   Future<Either<Failure, List<SubscriptionRequest>>> getRequests() async {
     final result = await _api.getRequests();
-    return result.map((response) {
+    return result.mapSafe((response) {
       final requests = (response['data'] as List?) ?? const [];
       return requests
           .map(

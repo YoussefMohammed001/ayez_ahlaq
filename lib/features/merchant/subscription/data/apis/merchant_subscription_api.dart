@@ -12,7 +12,9 @@ class MerchantSubscriptionApi {
   }
 
   Future<Either<Failure, dynamic>> getPlans() {
-    return _networkService.getData(endPoint: EndPoints.merchantSubscriptionPlan);
+    return _networkService.getData(
+      endPoint: EndPoints.merchantSubscriptionPlan,
+    );
   }
 
   Future<Either<Failure, dynamic>> subscribe(int planId) {
@@ -23,6 +25,8 @@ class MerchantSubscriptionApi {
   }
 
   Future<Either<Failure, dynamic>> getRequests() {
-    return _networkService.getData(endPoint: EndPoints.merchantSubscriptionRequest);
+    return _networkService.getData(
+      endPoint: EndPoints.merchantSubscriptionRequest,
+    );
   }
 }

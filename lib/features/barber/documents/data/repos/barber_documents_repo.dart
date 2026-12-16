@@ -6,6 +6,7 @@ import '../../domain/entities/barber_document.dart';
 import '../../domain/repos/i_barber_documents_repo.dart';
 import '../apis/barber_documents_api.dart';
 import '../models/barber_document_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberDocumentsRepo implements IBarberDocumentsRepo {
   final BarberDocumentsApi _api;
@@ -15,7 +16,7 @@ class BarberDocumentsRepo implements IBarberDocumentsRepo {
   @override
   Future<Either<Failure, List<BarberDocument>>> getDocuments() async {
     final result = await _api.getDocuments();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
@@ -24,19 +25,19 @@ class BarberDocumentsRepo implements IBarberDocumentsRepo {
     String filePath,
   ) async {
     final result = await _api.uploadDocumentFile(id, filePath);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Uint8List>> downloadDocumentFile(int id) async {
     final result = await _api.downloadDocumentFile(id);
-    return result.map((bytes) => Uint8List.fromList(bytes as List<int>));
+    return result.mapSafe((bytes) => Uint8List.fromList(bytes as List<int>));
   }
 
   @override
   Future<Either<Failure, Unit>> deleteDocumentFile(int id) async {
     final result = await _api.deleteDocumentFile(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<BarberDocument> _mapList(dynamic response) {

@@ -35,10 +35,16 @@ class MoneyItemFormSheet extends StatefulWidget {
 }
 
 class _MoneyItemFormSheetState extends State<MoneyItemFormSheet> {
-  late final _descriptionController = TextEditingController(text: widget.item?.description);
-  late final _amountController = TextEditingController(text: widget.item?.amount.toString());
-  late MoneyDirection _direction = widget.item?.direction ?? MoneyDirection.subtract;
-  late MoneyFrequency _frequency = widget.item?.frequency ?? MoneyFrequency.daily;
+  late final _descriptionController = TextEditingController(
+    text: widget.item?.description,
+  );
+  late final _amountController = TextEditingController(
+    text: widget.item?.amount.toString(),
+  );
+  late MoneyDirection _direction =
+      widget.item?.direction ?? MoneyDirection.subtract;
+  late MoneyFrequency _frequency =
+      widget.item?.frequency ?? MoneyFrequency.daily;
   late int _dayOfWeek = widget.item?.dayOfWeek ?? 0;
   late int _dayOfMonth = widget.item?.dayOfMonth ?? 1;
   bool _submitting = false;
@@ -60,7 +66,9 @@ class _MoneyItemFormSheetState extends State<MoneyItemFormSheet> {
     setState(() => _submitting = true);
     final cubit = context.read<MoneyItemsCubit>();
     final dayOfWeek = _frequency == MoneyFrequency.weekly ? _dayOfWeek : null;
-    final dayOfMonth = _frequency == MoneyFrequency.monthly ? _dayOfMonth : null;
+    final dayOfMonth = _frequency == MoneyFrequency.monthly
+        ? _dayOfMonth
+        : null;
 
     final saved = _isEditing
         ? await cubit.update(
@@ -105,10 +113,19 @@ class _MoneyItemFormSheetState extends State<MoneyItemFormSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionTitle(title: _isEditing ? S().moneyEditItem : S().moneyNewItem),
-          AppTextField(controller: _descriptionController, hint: S().moneyDescriptionHint),
+          SectionTitle(
+            title: _isEditing ? S().moneyEditItem : S().moneyNewItem,
+          ),
+          AppTextField(
+            controller: _descriptionController,
+            hint: S().moneyDescriptionHint,
+          ),
           SectionTitle(title: S().moneyAmountLabel),
-          AppTextField(controller: _amountController, hint: S().moneyAmountHint, isNumber: true),
+          AppTextField(
+            controller: _amountController,
+            hint: S().moneyAmountHint,
+            isNumber: true,
+          ),
           SectionTitle(title: S().moneyDirectionLabel),
           Row(
             children: [

@@ -111,7 +111,9 @@ class _AddWalkInSheetState extends State<AddWalkInSheet> {
     return BusyErrorListener<BookingsCubit, BookingsState>(
       isBusy: (state) => state.isSubmittingWalkIn,
       errorMessage: (state) => state.errorMessage,
-      child: WalkInSheetContainer(child: Form(key: _formKey, child: _buildFields())),
+      child: WalkInSheetContainer(
+        child: Form(key: _formKey, child: _buildFields()),
+      ),
     );
   }
 

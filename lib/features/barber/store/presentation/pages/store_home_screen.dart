@@ -23,21 +23,21 @@ class _StoreHomeScreenState extends State<StoreHomeScreen>
     vsync: this,
     initialIndex: widget.initialTabIndex,
   )..addListener(_onTabChanged);
-  bool _ordersLoaded = false;
+  late int _lastIndex = widget.initialTabIndex;
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialTabIndex == 1) _loadOrdersOnce();
+    if (widget.initialTabIndex == 1) _loadOrders();
   }
 
   void _onTabChanged() {
-    if (_controller.index == 1) _loadOrdersOnce();
+    if (_controller.index == _lastIndex) return;
+    _lastIndex = _controller.index;
+    if (_lastIndex == 1) _loadOrders();
   }
 
-  void _loadOrdersOnce() {
-    if (_ordersLoaded) return;
-    _ordersLoaded = true;
+  void _loadOrders() {
     context.read<BarberStoreOrdersCubit>().loadOrders();
   }
 
@@ -64,10 +64,7 @@ class _StoreHomeScreenState extends State<StoreHomeScreen>
       ),
       body: TabBarView(
         controller: _controller,
-        children: const [
-          BarberStoreFeedScreen(),
-          BarberStoreOrdersScreen(),
-        ],
+        children: const [BarberStoreFeedScreen(), BarberStoreOrdersScreen()],
       ),
     );
   }

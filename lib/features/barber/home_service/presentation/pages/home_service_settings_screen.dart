@@ -24,8 +24,7 @@ class HomeServiceSettingsScreen extends StatefulWidget {
       _HomeServiceSettingsScreenState();
 }
 
-class _HomeServiceSettingsScreenState
-    extends State<HomeServiceSettingsScreen> {
+class _HomeServiceSettingsScreenState extends State<HomeServiceSettingsScreen> {
   final _formKey = GlobalKey<FormState>();
   final _priceController = TextEditingController();
   final _noteController = TextEditingController();
@@ -66,7 +65,10 @@ class _HomeServiceSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
-    return BusyErrorListener<HomeServiceSettingsCubit, HomeServiceSettingsState>(
+    return BusyErrorListener<
+      HomeServiceSettingsCubit,
+      HomeServiceSettingsState
+    >(
       isBusy: (state) => state.isSubmitting,
       errorMessage: (state) => state.errorMessage,
       child: Scaffold(

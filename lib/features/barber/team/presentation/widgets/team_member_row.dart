@@ -45,7 +45,10 @@ class TeamMemberRow extends StatelessWidget {
                   '${S().clientsThisMonthLabel}: ${member.clientsThisMonth} · ${S().ratingLabel} ${member.rating.toStringAsFixed(1)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

@@ -159,6 +159,7 @@ class _FakeLocationRepo extends Fake implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async => result;
 }
 

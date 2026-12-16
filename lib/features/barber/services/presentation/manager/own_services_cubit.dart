@@ -40,7 +40,9 @@ class OwnServicesCubit extends Cubit<OwnServicesState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (created) {
@@ -67,14 +69,11 @@ class OwnServicesCubit extends Cubit<OwnServicesState> {
 
     final result = await _deleteOwnService(id);
 
-    result.fold(
-      (failure) {
-        if (removed != null && !state.services.any((s) => s.id == id)) {
-          emit(state.copyWith(services: [...state.services, removed]));
-        }
-        emit(state.copyWith(isDeleting: false, errorMessage: failure.message));
-      },
-      (_) => emit(state.copyWith(isDeleting: false)),
-    );
+    result.fold((failure) {
+      if (removed != null && !state.services.any((s) => s.id == id)) {
+        emit(state.copyWith(services: [...state.services, removed]));
+      }
+      emit(state.copyWith(isDeleting: false, errorMessage: failure.message));
+    }, (_) => emit(state.copyWith(isDeleting: false)));
   }
 }

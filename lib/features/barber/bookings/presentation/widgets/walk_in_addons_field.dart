@@ -31,7 +31,9 @@ class _WalkInAddonsFieldState extends State<WalkInAddonsField> {
   }
 
   void _setQuantity(StorefrontProduct product, int quantity) {
-    final next = widget.addons.value.where((a) => a.productId != product.id).toList();
+    final next = widget.addons.value
+        .where((a) => a.productId != product.id)
+        .toList();
     if (quantity > 0) {
       next.add(
         BookingAddon(
@@ -47,7 +49,10 @@ class _WalkInAddonsFieldState extends State<WalkInAddonsField> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<BarberStorefrontProductsCubit, BarberStorefrontProductsState>(
+    return BlocBuilder<
+      BarberStorefrontProductsCubit,
+      BarberStorefrontProductsState
+    >(
       builder: (context, state) {
         final products = state.products.where((p) => p.active).toList();
 
@@ -64,8 +69,9 @@ class _WalkInAddonsFieldState extends State<WalkInAddonsField> {
                     label: addon.name ?? '',
                     quantity: addon.quantity,
                     price: addon.price ?? 0,
-                    onRemove: () => widget.addons.value =
-                        selected.where((a) => a.productId != addon.productId).toList(),
+                    onRemove: () => widget.addons.value = selected
+                        .where((a) => a.productId != addon.productId)
+                        .toList(),
                   ),
               ],
               onTap: () => QuantityPickerSheet.show<StorefrontProduct>(

@@ -10,7 +10,11 @@ class StoreMerchantRow extends StatelessWidget {
   final StoreMerchant merchant;
   final VoidCallback onTap;
 
-  const StoreMerchantRow({super.key, required this.merchant, required this.onTap});
+  const StoreMerchantRow({
+    super.key,
+    required this.merchant,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,16 +48,26 @@ class StoreMerchantRow extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Row(
                   children: [
-                    Icon(Icons.star_rounded, size: 15.r, color: context.semantic.accentSoft),
+                    Icon(
+                      Icons.star_rounded,
+                      size: 15.r,
+                      color: context.semantic.accentSoft,
+                    ),
                     SizedBox(width: 3.w),
                     Text(
                       '${merchant.rating.toStringAsFixed(1)} (${merchant.ratingCount})',
-                      style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                      style: TextStyle(
+                        fontSize: 11.5.sp,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                     SizedBox(width: 10.w),
                     Text(
                       S().productsCount,
-                      style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                      style: TextStyle(
+                        fontSize: 11.5.sp,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                     Text(
                       ' ${merchant.productCount}',

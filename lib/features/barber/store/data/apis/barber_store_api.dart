@@ -23,10 +23,7 @@ class BarberStoreApi {
   }
 
   Future<Either<Failure, dynamic>> putCart(Map<String, dynamic> body) {
-    return _networkService.putData(
-      endPoint: EndPoints.barberCart,
-      data: body,
-    );
+    return _networkService.putData(endPoint: EndPoints.barberCart, data: body);
   }
 
   Future<Either<Failure, dynamic>> checkout(Map<String, dynamic> body) {

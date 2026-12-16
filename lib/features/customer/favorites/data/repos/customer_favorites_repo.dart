@@ -7,6 +7,7 @@ import '../../domain/repos/i_customer_favorites_repo.dart';
 import '../apis/customer_favorites_api.dart';
 import '../models/barber_invite_preview_model.dart';
 import '../models/favorite_barber_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerFavoritesRepo implements ICustomerFavoritesRepo {
   final CustomerFavoritesApi _api;
@@ -17,7 +18,7 @@ class CustomerFavoritesRepo implements ICustomerFavoritesRepo {
   Future<Either<Failure, List<FavoriteBarber>>> getFavorites() async {
     final result = await _api.getFavorites();
 
-    return result.map(
+    return result.mapSafe(
       (response) => (response['data'] as List<dynamic>? ?? [])
           .map((e) => FavoriteBarberModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -27,13 +28,13 @@ class CustomerFavoritesRepo implements ICustomerFavoritesRepo {
   @override
   Future<Either<Failure, Unit>> addFavorite(int barberId) async {
     final result = await _api.addFavorite(barberId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, Unit>> removeFavorite(int barberId) async {
     final result = await _api.removeFavorite(barberId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -41,18 +42,21 @@ class CustomerFavoritesRepo implements ICustomerFavoritesRepo {
     String inviteCode,
   ) async {
     final result = await _api.addFavoriteViaInvite(inviteCode);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(FavoriteBarberModel.fromJson),
     );
   }
 
   @override
-  Future<Either<Failure, BarberInvitePreview>> getInvitePreview(String code) async {
+  Future<Either<Failure, BarberInvitePreview>> getInvitePreview(
+    String code,
+  ) async {
     final result = await _api.getInvitePreview(code);
 
-    return result.map(
-      (response) =>
-          BarberInvitePreviewModel.fromJson(response['data'] as Map<String, dynamic>),
+    return result.mapSafe(
+      (response) => BarberInvitePreviewModel.fromJson(
+        response['data'] as Map<String, dynamic>,
+      ),
     );
   }
 }

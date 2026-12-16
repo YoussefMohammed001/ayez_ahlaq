@@ -11,7 +11,9 @@ abstract class IBarberAuthRepo {
     String password,
   );
 
-  Future<Either<Failure, RegisterOutcome>> register(BarberRegisterRequest request);
+  Future<Either<Failure, RegisterOutcome>> register(
+    BarberRegisterRequest request,
+  );
 
   Future<Either<Failure, AuthSession>> verifyRegisterOtp(
     String phone,

@@ -8,5 +8,6 @@ class GetWalkInOptionsUseCase {
 
   GetWalkInOptionsUseCase(this._repo);
 
-  Future<Either<Failure, List<WalkInOption>>> call() => _repo.getWalkInOptions();
+  Future<Either<Failure, List<WalkInOption>>> call() =>
+      _repo.getWalkInOptions();
 }

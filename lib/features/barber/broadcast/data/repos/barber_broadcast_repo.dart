@@ -5,6 +5,7 @@ import '../../domain/entities/broadcast_page.dart';
 import '../../domain/repos/i_barber_broadcast_repo.dart';
 import '../apis/barber_broadcast_api.dart';
 import '../models/broadcast_page_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberBroadcastRepo implements IBarberBroadcastRepo {
   final BarberBroadcastApi _api;
@@ -18,7 +19,7 @@ class BarberBroadcastRepo implements IBarberBroadcastRepo {
     required String body,
   }) async {
     final result = await _api.send(scope: scope, title: title, body: body);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -27,7 +28,7 @@ class BarberBroadcastRepo implements IBarberBroadcastRepo {
     required int size,
   }) async {
     final result = await _api.list(page: page, size: size);
-    return result.flatMap(
+    return result.flatMapSafe(
       (response) => requireDataMap(response).map(BroadcastPageModel.fromJson),
     );
   }

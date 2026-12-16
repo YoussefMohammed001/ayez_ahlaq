@@ -30,8 +30,7 @@ class WalletRequestDetailScreen extends StatefulWidget {
       _WalletRequestDetailScreenState();
 }
 
-class _WalletRequestDetailScreenState
-    extends State<WalletRequestDetailScreen> {
+class _WalletRequestDetailScreenState extends State<WalletRequestDetailScreen> {
   @override
   void initState() {
     super.initState();
@@ -41,15 +40,19 @@ class _WalletRequestDetailScreenState
   Future<void> _refresh() =>
       context.read<WalletRequestsCubit>().refreshRequest(widget.request.id);
 
-  Future<void> _viewAttachment(BuildContext context, WalletRequest request) async {
-    final bytes = await context.read<WalletRequestsCubit>().attachment(request.id);
+  Future<void> _viewAttachment(
+    BuildContext context,
+    WalletRequest request,
+  ) async {
+    final bytes = await context.read<WalletRequestsCubit>().attachment(
+      request.id,
+    );
 
     if (!context.mounted) return;
 
     bytes.fold(
       (failure) => showError(failure.message),
-      (data) =>
-          context.push(widget.routes.requestAttachment, extra: data),
+      (data) => context.push(widget.routes.requestAttachment, extra: data),
     );
   }
 

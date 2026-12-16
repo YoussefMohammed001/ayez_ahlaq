@@ -34,20 +34,30 @@ class MerchantCustomerRow extends StatelessWidget {
                   customer.barberName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   customer.shopName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 11.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   customer.phoneNumber,
                   textDirection: TextDirection.ltr,
-                  style: TextStyle(fontSize: 11.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 11.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -58,28 +68,48 @@ class MerchantCustomerRow extends StatelessWidget {
             children: [
               Text(
                 S().currencyEgp(customer.totalSpend),
-                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.semantic.accentSoft,
+                ),
               ),
               Text(
                 S().customerTotalSpend,
-                style: TextStyle(fontSize: 9.5.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 9.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
               SizedBox(height: 8.h),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.receipt_long_outlined, size: 12.r, color: scheme.onSurfaceVariant),
+                  Icon(
+                    Icons.receipt_long_outlined,
+                    size: 12.r,
+                    color: scheme.onSurfaceVariant,
+                  ),
                   SizedBox(width: 4.w),
                   Text(
                     S().customerOrderCount(customer.orderCount),
-                    style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w600, color: scheme.onSurface),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w600,
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ],
               ),
               SizedBox(height: 4.h),
               Text(
-                S().customerLastOrderAt(RelativeDateLabel.format(customer.lastOrderAt)),
-                style: TextStyle(fontSize: 9.5.sp, color: scheme.onSurfaceVariant),
+                S().customerLastOrderAt(
+                  RelativeDateLabel.format(customer.lastOrderAt),
+                ),
+                style: TextStyle(
+                  fontSize: 9.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),

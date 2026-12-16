@@ -10,8 +10,11 @@ import '../../domain/repos/i_barber_booking_repo.dart';
 import '../apis/barber_booking_api.dart';
 import '../models/booking_model.dart';
 import 'barber_booking_walk_in_mixin.dart';
+import '../../../../../core/error/safe_either.dart';
 
-class BarberBookingRepo with BarberBookingWalkInMixin implements IBarberBookingRepo {
+class BarberBookingRepo
+    with BarberBookingWalkInMixin
+    implements IBarberBookingRepo {
   @override
   final BarberBookingApi api;
 
@@ -23,37 +26,37 @@ class BarberBookingRepo with BarberBookingWalkInMixin implements IBarberBookingR
     BookingStatus? status,
   }) async {
     final result = await api.getBookings(date: date, status: status);
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, List<Booking>>> getPendingBookings() async {
     final result = await api.getPendingBookings();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, List<Booking>>> getQueue(String date) async {
     final result = await api.getQueue(date);
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, Booking>> getBooking(int id) async {
     final result = await api.getBooking(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Booking>> confirmBooking(int id) async {
     final result = await api.confirmBooking(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Booking>> rejectBooking(int id, String reason) async {
     final result = await api.rejectBooking(id, reason);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -62,7 +65,7 @@ class BarberBookingRepo with BarberBookingWalkInMixin implements IBarberBookingR
     BookingStatus status,
   ) async {
     final result = await api.advanceStatus(id, status);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -94,7 +97,7 @@ class BarberBookingRepo with BarberBookingWalkInMixin implements IBarberBookingR
           .map((d) => {'drinkId': d.drinkId, 'quantity': d.quantity})
           .toList(),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -116,15 +119,13 @@ class BarberBookingRepo with BarberBookingWalkInMixin implements IBarberBookingR
           .map((a) => {'label': a.label, 'amount': a.amount})
           .toList(),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   List<Booking> _mapList(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map<Booking>(
-          (e) => BookingModel.fromJson(e as Map<String, dynamic>),
-        )
+        .map<Booking>((e) => BookingModel.fromJson(e as Map<String, dynamic>))
         .toList();
   }
 

@@ -6,6 +6,7 @@ import '../../domain/repos/i_loyalty_repo.dart';
 import '../apis/customer_loyalty_api.dart';
 import '../models/loyalty_card_model.dart';
 import '../models/shop_loyalty_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class LoyaltyRepo implements ILoyaltyRepo {
   final CustomerLoyaltyApi _api;
@@ -15,7 +16,7 @@ class LoyaltyRepo implements ILoyaltyRepo {
   @override
   Future<Either<Failure, List<LoyaltyCard>>> getCards() async {
     final result = await _api.getCards();
-    return result.map((response) {
+    return result.mapSafe((response) {
       final data = response['data'] as List? ?? const [];
       return data
           .map(
@@ -28,7 +29,7 @@ class LoyaltyRepo implements ILoyaltyRepo {
   @override
   Future<Either<Failure, ShopLoyalty>> getShop(int shopId) async {
     final result = await _api.getShop(shopId);
-    return result.map(
+    return result.mapSafe(
       (response) =>
           ShopLoyaltyModel.fromJson(response['data'] as Map<String, dynamic>),
     );

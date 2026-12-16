@@ -12,7 +12,9 @@ class WalkInSheetContainer extends StatelessWidget {
     final maxHeight = MediaQuery.of(context).size.height * 0.9;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
         child: Container(

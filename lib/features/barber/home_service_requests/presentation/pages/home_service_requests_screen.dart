@@ -13,8 +13,7 @@ class HomeServiceRequestsScreen extends StatefulWidget {
       _HomeServiceRequestsScreenState();
 }
 
-class _HomeServiceRequestsScreenState
-    extends State<HomeServiceRequestsScreen> {
+class _HomeServiceRequestsScreenState extends State<HomeServiceRequestsScreen> {
   @override
   void initState() {
     super.initState();

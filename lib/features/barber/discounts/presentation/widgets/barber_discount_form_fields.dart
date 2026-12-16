@@ -116,7 +116,8 @@ class BarberDiscountFormFields extends StatelessWidget {
     final id = controllers.targetProductId;
     if (id == null) return null;
 
-    for (final product in context.read<BarberStorefrontProductsCubit>().state.products) {
+    for (final product
+        in context.read<BarberStorefrontProductsCubit>().state.products) {
       if (product.id == id) return product.price;
     }
 

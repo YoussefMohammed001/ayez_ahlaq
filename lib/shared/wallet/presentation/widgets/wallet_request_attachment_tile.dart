@@ -20,15 +20,24 @@ class WalletRequestAttachmentTile extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(Icons.image_outlined, color: context.colorScheme.onSurfaceVariant),
+          Icon(
+            Icons.image_outlined,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
           SizedBox(width: 10.w),
           Expanded(
             child: Text(
               attachmentName ?? S().walletRequestAttachmentLabel,
-              style: TextStyle(fontSize: 13.sp, color: context.colorScheme.onSurface),
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: context.colorScheme.onSurface,
+              ),
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: context.colorScheme.onSurfaceVariant),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
         ],
       ),
     );

@@ -34,6 +34,7 @@ class BookingFlowState extends Equatable {
   final CustomerBooking? createdBooking;
   final String? successMessage;
   final String? errorMessage;
+  final bool errorRetryable;
   final List<BookingAddon> addons;
   final List<BookingDrink> drinks;
 
@@ -57,6 +58,7 @@ class BookingFlowState extends Equatable {
     this.createdBooking,
     this.successMessage,
     this.errorMessage,
+    this.errorRetryable = false,
     this.addons = const [],
     this.drinks = const [],
   });
@@ -88,6 +90,7 @@ class BookingFlowState extends Equatable {
     CustomerBooking? createdBooking,
     String? successMessage,
     String? errorMessage,
+    bool errorRetryable = false,
     List<BookingAddon>? addons,
     List<BookingDrink>? drinks,
     bool clearBarber = false,
@@ -116,6 +119,7 @@ class BookingFlowState extends Equatable {
       createdBooking: createdBooking ?? this.createdBooking,
       successMessage: successMessage ?? this.successMessage,
       errorMessage: errorMessage,
+      errorRetryable: errorRetryable,
       addons: addons ?? this.addons,
       drinks: drinks ?? this.drinks,
     );
@@ -137,6 +141,7 @@ class BookingFlowState extends Equatable {
     createdBooking,
     successMessage,
     errorMessage,
+    errorRetryable,
     addons,
     drinks,
   ];

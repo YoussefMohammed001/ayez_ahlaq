@@ -29,7 +29,10 @@ class MoneyPinCubit extends Cubit<MoneyPinState> {
     final result = await _checkPin();
     result.fold(
       (failure) => emit(
-        state.copyWith(stage: MoneyPinStage.error, errorMessage: failure.message),
+        state.copyWith(
+          stage: MoneyPinStage.error,
+          errorMessage: failure.message,
+        ),
       ),
       (hasPin) => emit(
         state.copyWith(
@@ -69,7 +72,10 @@ class MoneyPinCubit extends Cubit<MoneyPinState> {
     );
   }
 
-  Future<bool> change({required String currentPin, required String newPin}) async {
+  Future<bool> change({
+    required String currentPin,
+    required String newPin,
+  }) async {
     emit(state.copyWith(submitting: true, errorMessage: null));
     final result = await _changePin(currentPin: currentPin, newPin: newPin);
     return result.fold(
@@ -100,11 +106,13 @@ class MoneyPinCubit extends Cubit<MoneyPinState> {
     final result = await _getResetStatus();
     result.fold(
       (failure) => emit(
-        state.copyWith(checkingResetStatus: false, errorMessage: failure.message),
+        state.copyWith(
+          checkingResetStatus: false,
+          errorMessage: failure.message,
+        ),
       ),
-      (status) => emit(
-        state.copyWith(checkingResetStatus: false, resetStatus: status),
-      ),
+      (status) =>
+          emit(state.copyWith(checkingResetStatus: false, resetStatus: status)),
     );
   }
 

@@ -18,6 +18,8 @@ class EndPoints {
   static const String customerBooking = 'customer/booking';
   static String customerBookingById(int id) => 'customer/booking/$id';
   static String customerBookingCancel(int id) => 'customer/booking/$id/cancel';
+  static String customerBookingReschedule(int id) =>
+      'customer/booking/$id/reschedule';
 
   static const String customerHomeServiceShop = 'customer/homeService/shop';
   static String customerHomeServiceHours(int shopId) =>

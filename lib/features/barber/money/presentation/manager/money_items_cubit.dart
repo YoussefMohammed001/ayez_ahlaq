@@ -25,9 +25,13 @@ class MoneyItemsCubit extends Cubit<MoneyItemsState> {
     final result = await _getItems();
     result.fold(
       (failure) => emit(
-        state.copyWith(status: MoneyItemsStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: MoneyItemsStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
-      (items) => emit(state.copyWith(status: MoneyItemsStatus.success, items: items)),
+      (items) =>
+          emit(state.copyWith(status: MoneyItemsStatus.success, items: items)),
     );
   }
 
@@ -82,7 +86,12 @@ class MoneyItemsCubit extends Cubit<MoneyItemsState> {
     );
     return result.fold(
       (failure) {
-        emit(state.copyWith(mutatingIds: _without(id), errorMessage: failure.message));
+        emit(
+          state.copyWith(
+            mutatingIds: _without(id),
+            errorMessage: failure.message,
+          ),
+        );
         return false;
       },
       (updated) {
@@ -102,7 +111,12 @@ class MoneyItemsCubit extends Cubit<MoneyItemsState> {
     final result = await _deleteItem(id);
     return result.fold(
       (failure) {
-        emit(state.copyWith(mutatingIds: _without(id), errorMessage: failure.message));
+        emit(
+          state.copyWith(
+            mutatingIds: _without(id),
+            errorMessage: failure.message,
+          ),
+        );
         return false;
       },
       (_) {

@@ -5,6 +5,7 @@ import '../../domain/entities/customer_profile.dart';
 import '../../domain/repos/i_customer_profile_repo.dart';
 import '../apis/customer_profile_api.dart';
 import '../models/customer_profile_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerProfileRepo implements ICustomerProfileRepo {
   final CustomerProfileApi _api;
@@ -15,7 +16,7 @@ class CustomerProfileRepo implements ICustomerProfileRepo {
   @override
   Future<Either<Failure, CustomerProfile>> getProfile() async {
     final result = await _api.getProfile();
-    return result.map(
+    return result.mapSafe(
       (response) => CustomerProfileModel.fromJson(
         response['data'] as Map<String, dynamic>,
       ),
@@ -28,7 +29,7 @@ class CustomerProfileRepo implements ICustomerProfileRepo {
     String newPassword,
   ) async {
     final result = await _api.changePassword(currentPassword, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -37,6 +38,6 @@ class CustomerProfileRepo implements ICustomerProfileRepo {
 
     await result.fold((_) async {}, (_) => _localDataSource.clearSession());
 
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 }

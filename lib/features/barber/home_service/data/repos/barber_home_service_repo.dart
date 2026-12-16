@@ -5,6 +5,7 @@ import '../../domain/entities/home_service_settings.dart';
 import '../../domain/repos/i_barber_home_service_repo.dart';
 import '../apis/barber_home_service_api.dart';
 import '../models/home_service_settings_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberHomeServiceRepo implements IBarberHomeServiceRepo {
   final BarberHomeServiceApi _api;
@@ -14,7 +15,7 @@ class BarberHomeServiceRepo implements IBarberHomeServiceRepo {
   @override
   Future<Either<Failure, HomeServiceSettings>> getSettings() async {
     final result = await _api.getSettings();
-    return result.flatMap(_mapSettings);
+    return result.flatMapSafe(_mapSettings);
   }
 
   @override
@@ -28,7 +29,7 @@ class BarberHomeServiceRepo implements IBarberHomeServiceRepo {
       price: price,
       note: note,
     );
-    return result.flatMap(_mapSettings);
+    return result.flatMapSafe(_mapSettings);
   }
 
   Either<Failure, HomeServiceSettings> _mapSettings(dynamic response) {

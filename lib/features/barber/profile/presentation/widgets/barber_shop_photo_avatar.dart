@@ -87,10 +87,7 @@ class BarberShopPhotoAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colorScheme.primary,
         shape: BoxShape.circle,
-        border: Border.all(
-          color: context.colorScheme.surface,
-          width: 2.r,
-        ),
+        border: Border.all(color: context.colorScheme.surface, width: 2.r),
       ),
       child: Icon(
         Icons.camera_alt_rounded,

@@ -5,7 +5,11 @@ class StoreCategory extends Equatable {
   final String name;
   final bool hasImage;
 
-  const StoreCategory({required this.id, required this.name, required this.hasImage});
+  const StoreCategory({
+    required this.id,
+    required this.name,
+    required this.hasImage,
+  });
 
   @override
   List<Object?> get props => [id, name, hasImage];

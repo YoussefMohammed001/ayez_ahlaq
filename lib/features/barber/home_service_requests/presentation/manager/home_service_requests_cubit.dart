@@ -43,8 +43,13 @@ class HomeServiceRequestsCubit extends Cubit<HomeServiceRequestsState> {
     });
   }
 
-  Future<void> loadPending() async {
-    emit(state.copyWith(status: HomeServiceRequestsStatus.loading));
+  Future<void> loadPending({bool reset = false}) async {
+    emit(
+      state.copyWith(
+        status: HomeServiceRequestsStatus.loading,
+        requests: reset ? const [] : null,
+      ),
+    );
 
     final result = await _getRequests(status: HomeServiceRequestStatus.pending);
 
@@ -84,12 +89,7 @@ class HomeServiceRequestsCubit extends Cubit<HomeServiceRequestsState> {
 
     return result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            clearUpdatingRequestId: true,
-            errorMessage: failure.message,
-          ),
-        );
+        _failWithFreshRequest(id, failure.message);
         return false;
       },
       (request) {
@@ -101,6 +101,20 @@ class HomeServiceRequestsCubit extends Cubit<HomeServiceRequestsState> {
         );
         return true;
       },
+    );
+  }
+
+  Future<void> _failWithFreshRequest(int id, String message) async {
+    emit(state.copyWith(clearUpdatingRequestId: true, errorMessage: message));
+    final fresh = await _getRequest(id);
+    fresh.fold(
+      (_) {},
+      (request) => emit(
+        state.copyWith(
+          requests: _replace(state.requests, request),
+          errorMessage: message,
+        ),
+      ),
     );
   }
 

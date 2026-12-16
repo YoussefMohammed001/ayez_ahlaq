@@ -6,5 +6,4 @@ enum FulfilmentType {
     'PICKUP_AT_BRANCH' => FulfilmentType.pickupAtBranch,
     _ => FulfilmentType.delivery,
   };
-
 }

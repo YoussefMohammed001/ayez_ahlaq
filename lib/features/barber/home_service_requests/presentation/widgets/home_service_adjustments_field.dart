@@ -30,7 +30,9 @@ class _HomeServiceAdjustmentsFieldState
   @override
   void initState() {
     super.initState();
-    _rows = widget.adjustments.map(HomeServiceAdjustmentRow.fromEntity).toList();
+    _rows = widget.adjustments
+        .map(HomeServiceAdjustmentRow.fromEntity)
+        .toList();
     for (final row in _rows) {
       _listen(row);
     }

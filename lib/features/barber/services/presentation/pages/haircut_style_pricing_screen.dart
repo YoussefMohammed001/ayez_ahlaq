@@ -20,8 +20,7 @@ class HaircutStylePricingScreen extends StatefulWidget {
       _HaircutStylePricingScreenState();
 }
 
-class _HaircutStylePricingScreenState
-    extends State<HaircutStylePricingScreen> {
+class _HaircutStylePricingScreenState extends State<HaircutStylePricingScreen> {
   @override
   void initState() {
     super.initState();
@@ -46,7 +45,9 @@ class _HaircutStylePricingScreenState
                 state.styles.isEmpty) {
               return AppErrorState(
                 message: state.errorMessage,
-                onRetry: context.read<ShopHaircutStylesCubit>().loadHaircutStyles,
+                onRetry: context
+                    .read<ShopHaircutStylesCubit>()
+                    .loadHaircutStyles,
               );
             }
 
@@ -58,7 +59,9 @@ class _HaircutStylePricingScreenState
             }
 
             return RefreshableStateView(
-              onRefresh: context.read<ShopHaircutStylesCubit>().loadHaircutStyles,
+              onRefresh: context
+                  .read<ShopHaircutStylesCubit>()
+                  .loadHaircutStyles,
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
                 child: const ShopHaircutStylesSection(),

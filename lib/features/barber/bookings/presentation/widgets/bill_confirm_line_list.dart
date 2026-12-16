@@ -34,7 +34,11 @@ class BillConfirmLineList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final drink in drinks)
-          _buildLine(scheme, '${drink.name ?? ''} × ${drink.quantity}', (drink.price ?? 0) * drink.quantity),
+          _buildLine(
+            scheme,
+            '${drink.name ?? ''} × ${drink.quantity}',
+            (drink.price ?? 0) * drink.quantity,
+          ),
         for (final addon in addons)
           _buildLine(
             scheme,
@@ -42,12 +46,22 @@ class BillConfirmLineList extends StatelessWidget {
             addon.lineTotal ?? (addon.price ?? 0) * addon.quantity,
           ),
         for (final adjustment in adjustments)
-          _buildLine(scheme, adjustment.label, adjustment.amount, isAdjustment: true),
+          _buildLine(
+            scheme,
+            adjustment.label,
+            adjustment.amount,
+            isAdjustment: true,
+          ),
       ],
     );
   }
 
-  Widget _buildLine(ColorScheme scheme, String label, int amount, {bool isAdjustment = false}) {
+  Widget _buildLine(
+    ColorScheme scheme,
+    String label,
+    int amount, {
+    bool isAdjustment = false,
+  }) {
     final isNegative = isAdjustment && amount < 0;
     final sign = isAdjustment ? (isNegative ? '- ' : '+ ') : '';
     final color = isAdjustment
@@ -70,7 +84,10 @@ class BillConfirmLineList extends StatelessWidget {
           Text(
             '$sign${S().currencyEgp(amount.abs())}',
             textDirection: TextDirection.ltr,
-            style: font12w400.copyWith(color: color, fontWeight: FontWeight.w700),
+            style: font12w400.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),

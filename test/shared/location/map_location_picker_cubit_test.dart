@@ -38,10 +38,15 @@ class _Repo implements ILocationRepo {
   Future<Either<Failure, List<PlaceSuggestion>>> search(String query) async =>
       Right(suggestions);
 
+  GeoPoint? device;
+
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
-  }) async => const DeviceLocationResult(LocationAvailability.unavailable);
+    bool precise = false,
+  }) async => device == null
+      ? const DeviceLocationResult(LocationAvailability.unavailable)
+      : DeviceLocationResult(LocationAvailability.available, device);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
@@ -238,5 +243,47 @@ void main() {
 
     await Future<void>.delayed(const Duration(milliseconds: 60));
     expect(cubit.isClosed, true);
+  });
+
+  test(
+    'my location becomes the picked pin without waiting for the map',
+    () async {
+      repo.device = const GeoPoint(30.123456, 31.654321);
+      final cubit = build();
+
+      await cubit.locateMe();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(cubit.picked.latitude, 30.123456);
+      expect(cubit.picked.longitude, 31.654321);
+      expect(cubit.canConfirm, isTrue);
+      await cubit.close();
+    },
+  );
+
+  test('a stale camera move right after my location cannot undo it', () async {
+    repo.device = const GeoPoint(30.123456, 31.654321);
+    final cubit = build();
+
+    await cubit.locateMe();
+    final accepted = cubit.onCameraMove(const GeoPoint(30.0444, 31.2357));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(accepted, isFalse);
+    expect(cubit.picked.latitude, 30.123456);
+    expect(cubit.picked.longitude, 31.654321);
+    expect(cubit.state.isMoving, isFalse);
+    await cubit.close();
+  });
+
+  test('a camera move next to my location is still accepted', () async {
+    repo.device = const GeoPoint(30.123456, 31.654321);
+    final cubit = build();
+
+    await cubit.locateMe();
+    final accepted = cubit.onCameraMove(const GeoPoint(30.123457, 31.654322));
+
+    expect(accepted, isTrue);
+    await cubit.close();
   });
 }

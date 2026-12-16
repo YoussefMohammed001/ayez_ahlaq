@@ -51,7 +51,16 @@ class BarberStorefrontOrdersCubit extends Cubit<BarberStorefrontOrdersState> {
   }
 
   void applyFilter(StorefrontOrderStatus? status) {
-    emit(state.copyWith(filter: status, clearFilter: status == null));
+    if (status == state.filter) return;
+    emit(
+      state.copyWith(
+        filter: status,
+        clearFilter: status == null,
+        status: StorefrontOrdersStatus.loading,
+        orders: const [],
+      ),
+    );
+    loadOrders();
   }
 
   Future<void> acceptOrder(int id) => _mutate(id, () => _acceptOrder(id));
@@ -62,15 +71,26 @@ class BarberStorefrontOrdersCubit extends Cubit<BarberStorefrontOrdersState> {
   Future<void> advanceStatus(int id, StorefrontOrderStatus status) =>
       _mutate(id, () => _advanceStatus(id, status));
 
+  Future<void> Function()? _lastMutation;
+
+  Future<void> retryLastMutation() => _lastMutation?.call() ?? Future.value();
+
   Future<void> _mutate(int id, Future<dynamic> Function() action) async {
+    _lastMutation = () => _mutate(id, action);
     emit(state.copyWith(updatingOrderId: id));
 
     final result = await action();
 
-    result.fold(
-      (failure) => emit(state.copyWith(errorMessage: failure.message)),
-      (order) => emit(state.copyWith(orders: _replace(order))),
+    await result.fold(
+      (failure) => _failWithFreshOrder(id, failure.message),
+      (order) async => emit(state.copyWith(orders: _replace(order))),
     );
+  }
+
+  Future<void> _failWithFreshOrder(int id, String message) async {
+    final fresh = await _getOrder(id);
+    final orders = fresh.fold((_) => state.orders, _replace);
+    emit(state.copyWith(orders: orders, errorMessage: message));
   }
 
   List<StorefrontOrder> _replace(StorefrontOrder order) {

@@ -147,7 +147,9 @@ void main() {
     await tester.pump();
 
     harness.navigator.currentState!.push(
-      MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('أخرى'))),
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('أخرى')),
+      ),
     );
     await tester.pump(const Duration(seconds: 6));
     await tester.pump();
@@ -162,20 +164,21 @@ void main() {
     expect(find.text('عنوان الجولة'), findsOneWidget);
   });
 
-  testWidgets('waits for the data, and is not counted as seen if it never comes', (
-    tester,
-  ) async {
-    final harness = _Harness()..ready = false;
-    await tester.pumpWidget(harness.build());
+  testWidgets(
+    'waits for the data, and is not counted as seen if it never comes',
+    (tester) async {
+      final harness = _Harness()..ready = false;
+      await tester.pumpWidget(harness.build());
 
-    await tester.pump(const Duration(seconds: 3));
-    expect(find.text('عنوان الجولة'), findsNothing);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('عنوان الجولة'), findsNothing);
 
-    harness.ready = true;
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
-    expect(find.text('عنوان الجولة'), findsOneWidget);
-  });
+      harness.ready = true;
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('عنوان الجولة'), findsOneWidget);
+    },
+  );
 
   testWidgets('gives up quietly when the data never arrives', (tester) async {
     final harness = _Harness()..ready = false;

@@ -25,7 +25,10 @@ class BarberServicesActions {
     );
   }
 
-  Future<void> confirmDeleteService(BuildContext context, BarberService service) async {
+  Future<void> confirmDeleteService(
+    BuildContext context,
+    BarberService service,
+  ) async {
     final confirmed = await showConfirmDialog(
       context,
       title: S().deleteServiceTitle,
@@ -34,10 +37,14 @@ class BarberServicesActions {
       icon: Icons.delete_outline_rounded,
     );
 
-    if (confirmed) await context.read<BarberServicesCubit>().deleteService(service.id);
+    if (confirmed)
+      await context.read<BarberServicesCubit>().deleteService(service.id);
   }
 
-  Future<void> confirmDeleteOwnService(BuildContext context, OwnService service) async {
+  Future<void> confirmDeleteOwnService(
+    BuildContext context,
+    OwnService service,
+  ) async {
     final confirmed = await showConfirmDialog(
       context,
       title: S().deleteOwnServiceTitle,
@@ -46,7 +53,8 @@ class BarberServicesActions {
       icon: Icons.delete_outline_rounded,
     );
 
-    if (confirmed) await context.read<OwnServicesCubit>().deleteOwnService(service.id);
+    if (confirmed)
+      await context.read<OwnServicesCubit>().deleteOwnService(service.id);
   }
 
   Future<void> openOwnServiceForm(BuildContext context) {
@@ -54,7 +62,8 @@ class BarberServicesActions {
 
     return OwnServiceFormSheet.show(
       context,
-      onSubmit: (name, description) => ownCubit.createOwnService(name, description),
+      onSubmit: (name, description) =>
+          ownCubit.createOwnService(name, description),
     );
   }
 

@@ -8,7 +8,11 @@ import 'package:ayez_ahlaq/core/widgets/app_button.dart';
 import 'package:ayez_ahlaq/generated/l10n.dart';
 
 class SuccessScreen extends StatefulWidget {
-  const SuccessScreen({super.key, required this.message, required this.doneRoute});
+  const SuccessScreen({
+    super.key,
+    required this.message,
+    required this.doneRoute,
+  });
 
   final String message;
   final String doneRoute;

@@ -44,13 +44,17 @@ class CustomerNotificationsCubit extends Cubit<CustomerNotificationsState> {
   }
 
   Future<void> loadMore() async {
-    if (!state.hasMore || state.status == CustomerNotificationsStatus.loadingMore) {
+    if (!state.hasMore ||
+        state.status == CustomerNotificationsStatus.loadingMore) {
       return;
     }
 
     emit(state.copyWith(status: CustomerNotificationsStatus.loadingMore));
 
-    final result = await _getNotifications(page: state.page + 1, size: pageSize);
+    final result = await _getNotifications(
+      page: state.page + 1,
+      size: pageSize,
+    );
 
     result.fold(
       (failure) => emit(
@@ -81,7 +85,9 @@ class CustomerNotificationsCubit extends Cubit<CustomerNotificationsState> {
       (_) {},
       (_) => emit(
         state.copyWith(
-          notifications: state.notifications.map((n) => n.copyWith(seen: true)).toList(),
+          notifications: state.notifications
+              .map((n) => n.copyWith(seen: true))
+              .toList(),
           unseenCount: 0,
         ),
       ),
@@ -93,8 +99,9 @@ class CustomerNotificationsCubit extends Cubit<CustomerNotificationsState> {
 
     emit(
       state.copyWith(
-        notifications:
-            state.notifications.map((n) => n.id == id ? n.copyWith(seen: true) : n).toList(),
+        notifications: state.notifications
+            .map((n) => n.id == id ? n.copyWith(seen: true) : n)
+            .toList(),
         unseenCount: wasUnseen && state.unseenCount > 0
             ? state.unseenCount - 1
             : state.unseenCount,

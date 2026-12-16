@@ -13,6 +13,7 @@ import '../../domain/entities/merchant_account_kind.dart';
 import '../../domain/repos/i_merchant_auth_repo.dart';
 import '../apis/merchant_auth_api.dart';
 import '../requests/register_request.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantAuthRepo implements IMerchantAuthRepo {
   final MerchantAuthApi _api;
@@ -59,7 +60,7 @@ class MerchantAuthRepo implements IMerchantAuthRepo {
   @override
   Future<Either<Failure, String>> resendRegisterOtp(String phone) async {
     final result = await _api.resendRegisterOtp(phone);
-    return result.map(
+    return result.mapSafe(
       (response) => response['message'] as String? ?? S().otpResentMessage,
     );
   }
@@ -67,7 +68,7 @@ class MerchantAuthRepo implements IMerchantAuthRepo {
   @override
   Future<Either<Failure, Unit>> forgotPassword(String phone) async {
     final result = await _api.forgotPassword(phone);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -76,7 +77,7 @@ class MerchantAuthRepo implements IMerchantAuthRepo {
     String code,
   ) async {
     final result = await _api.verifyPasswordOtp(phone, code);
-    return result.map(
+    return result.mapSafe(
       (response) => PasswordResetTicket(
         resetToken: response['data']?['resetToken'] as String? ?? '',
       ),
@@ -89,7 +90,7 @@ class MerchantAuthRepo implements IMerchantAuthRepo {
     String newPassword,
   ) async {
     final result = await _api.resetPassword(resetToken, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -99,7 +100,7 @@ class MerchantAuthRepo implements IMerchantAuthRepo {
     Either<Failure, dynamic> result,
     String phone,
   ) async {
-    final session = result.flatMap(
+    final session = result.flatMapSafe(
       (response) => requireDataMap(response).map(AuthSessionModel.fromJson),
     );
 

@@ -111,7 +111,10 @@ class QuoteResultCard extends StatelessWidget {
                 InfoRow(
                   icon: Icons.discount_outlined,
                   label: S().quoteOrderDiscount,
-                  value: MoneyFormat.signed(quote.orderDiscount, positive: false),
+                  value: MoneyFormat.signed(
+                    quote.orderDiscount,
+                    positive: false,
+                  ),
                 ),
               if (quote.savings > 0)
                 InfoRow(

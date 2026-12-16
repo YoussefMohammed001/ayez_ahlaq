@@ -58,9 +58,7 @@ class RequiredDocumentsAlert extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _isUrgent
-              ? S().documentsRequestedTitle
-              : S().documentsOptionalTitle,
+          _isUrgent ? S().documentsRequestedTitle : S().documentsOptionalTitle,
           style: font13w500.copyWith(color: context.colorScheme.onSurface),
         ),
         SizedBox(height: 2.h),

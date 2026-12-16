@@ -26,7 +26,10 @@ class MemberEarningsCubit extends Cubit<MemberEarningsState> {
         ),
       ),
       (earnings) => emit(
-        state.copyWith(status: MemberEarningsStatus.success, earnings: earnings),
+        state.copyWith(
+          status: MemberEarningsStatus.success,
+          earnings: earnings,
+        ),
       ),
     );
   }

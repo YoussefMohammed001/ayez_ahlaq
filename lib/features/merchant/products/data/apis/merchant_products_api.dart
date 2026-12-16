@@ -15,9 +15,7 @@ class MerchantProductsApi {
   }
 
   Future<Either<Failure, dynamic>> getProduct(int id) {
-    return _networkService.getData(
-      endPoint: EndPoints.merchantProductById(id),
-    );
+    return _networkService.getData(endPoint: EndPoints.merchantProductById(id));
   }
 
   Future<Either<Failure, dynamic>> createProduct(ProductFormRequest request) {

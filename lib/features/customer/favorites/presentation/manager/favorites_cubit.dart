@@ -8,7 +8,8 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   final GetFavoritesUseCase _getFavorites;
   final RemoveFavoriteUseCase _removeFavorite;
 
-  FavoritesCubit(this._getFavorites, this._removeFavorite) : super(const FavoritesState());
+  FavoritesCubit(this._getFavorites, this._removeFavorite)
+    : super(const FavoritesState());
 
   Future<void> loadFavorites() async {
     emit(state.copyWith(status: FavoritesStatus.loading));
@@ -17,9 +18,14 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(status: FavoritesStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: FavoritesStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
-      (favorites) => emit(state.copyWith(status: FavoritesStatus.success, favorites: favorites)),
+      (favorites) => emit(
+        state.copyWith(status: FavoritesStatus.success, favorites: favorites),
+      ),
     );
   }
 
@@ -46,12 +52,17 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(clearRemovingBarberId: true, errorMessage: failure.message),
+        state.copyWith(
+          clearRemovingBarberId: true,
+          errorMessage: failure.message,
+        ),
       ),
       (_) => emit(
         state.copyWith(
           clearRemovingBarberId: true,
-          favorites: state.favorites.where((f) => f.barberId != barberId).toList(),
+          favorites: state.favorites
+              .where((f) => f.barberId != barberId)
+              .toList(),
         ),
       ),
     );

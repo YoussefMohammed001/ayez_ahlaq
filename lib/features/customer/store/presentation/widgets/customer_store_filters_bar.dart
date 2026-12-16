@@ -21,7 +21,8 @@ class CustomerStoreFiltersBar extends StatelessWidget {
           child: AppSearchField(
             controller: searchController,
             hintText: S().storeFeedSearchHint,
-            onChanged: (value) => context.read<CustomerStoreFeedCubit>().search(value),
+            onChanged: (value) =>
+                context.read<CustomerStoreFeedCubit>().search(value),
           ),
         ),
         BlocBuilder<CustomerStoreFeedCubit, CustomerStoreFeedState>(
@@ -38,8 +39,9 @@ class CustomerStoreFiltersBar extends StatelessWidget {
                 selected: state.categoryName,
                 labelBuilder: (name) => name,
                 allLabel: S().filterAll,
-                onSelected: (name) =>
-                    context.read<CustomerStoreFeedCubit>().filterByCategory(name),
+                onSelected: (name) => context
+                    .read<CustomerStoreFeedCubit>()
+                    .filterByCategory(name),
               ),
             );
           },

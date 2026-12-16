@@ -61,7 +61,9 @@ class _UnresolvedBookingsViewState extends State<UnresolvedBookingsView> {
   Future<void> _submit(BuildContext context) async {
     final cubit = context.read<UnresolvedBookingsCubit>();
     final decisions = cubit.state.decisions.values;
-    final done = decisions.where((d) => d == BookingSettleDecision.approve).length;
+    final done = decisions
+        .where((d) => d == BookingSettleDecision.approve)
+        .length;
     final confirmed = await showConfirmDialog(
       context,
       title: S().settleConfirmTitle,

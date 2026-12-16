@@ -13,9 +13,7 @@ class DocumentsSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final complete = state.isComplete;
-    final tone = complete
-        ? context.semantic.success
-        : context.semantic.warning;
+    final tone = complete ? context.semantic.success : context.semantic.warning;
 
     return AppCard(
       margin: EdgeInsets.only(bottom: 14.h),

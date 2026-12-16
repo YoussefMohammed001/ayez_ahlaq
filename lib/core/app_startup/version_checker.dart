@@ -29,7 +29,8 @@ class VersionChecker {
       );
 
       final current = int.tryParse(package.buildNumber) ?? 0;
-      final latest = int.tryParse(
+      final latest =
+          int.tryParse(
             Platform.isAndroid ? remote.androidVersion : remote.iosVersion,
           ) ??
           0;

@@ -32,9 +32,11 @@ class NotchedBottomNavBar extends StatelessWidget {
           height: 64.h,
           child: Row(
             children: [
-              for (var i = 0; i < half; i++) Expanded(child: _buildTab(context, i)),
+              for (var i = 0; i < half; i++)
+                Expanded(child: _buildTab(context, i)),
               SizedBox(width: 64.w),
-              for (var i = half; i < items.length; i++) Expanded(child: _buildTab(context, i)),
+              for (var i = half; i < items.length; i++)
+                Expanded(child: _buildTab(context, i)),
             ],
           ),
         ),
@@ -44,7 +46,9 @@ class NotchedBottomNavBar extends StatelessWidget {
 
   Widget _buildTab(BuildContext context, int index) {
     final selected = index == currentIndex;
-    final color = selected ? context.semantic.accentStrong : context.colorScheme.onSurfaceVariant;
+    final color = selected
+        ? context.semantic.accentStrong
+        : context.colorScheme.onSurfaceVariant;
 
     final tab = InkWell(
       onTap: () => onTap(index),
@@ -55,7 +59,11 @@ class NotchedBottomNavBar extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             items[index].label,
-            style: TextStyle(fontSize: 10.5.sp, fontWeight: FontWeight.w600, color: color),
+            style: TextStyle(
+              fontSize: 10.5.sp,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ],
       ),

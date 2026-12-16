@@ -16,7 +16,7 @@ class DashboardRecentOrders extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<MerchantOrdersCubit, MerchantOrdersState>(
       builder: (context, state) {
-        final recent = state.orders.take(3).toList();
+        final recent = state.allOrders.take(3).toList();
 
         if (recent.isEmpty) {
           return AppEmptyState(

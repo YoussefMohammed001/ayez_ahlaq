@@ -39,8 +39,9 @@ class _MerchantDeliveryScreenState extends State<MerchantDeliveryScreen> {
     _hydrated = true;
     _offered = settings.offered;
     _feeController.text = settings.fee > 0 ? '${settings.fee}' : '';
-    _freeOverController.text =
-        settings.hasFreeThreshold ? '${settings.freeOver}' : '';
+    _freeOverController.text = settings.hasFreeThreshold
+        ? '${settings.freeOver}'
+        : '';
   }
 
   Future<void> _submit() async {

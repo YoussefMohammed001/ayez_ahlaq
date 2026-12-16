@@ -24,7 +24,9 @@ class WalletModel extends Wallet {
       held: (json['held'] as num?)?.toInt() ?? 0,
       available: (json['available'] as num?)?.toInt() ?? 0,
       transactions: transactions
-          .map((e) => WalletTransactionModel.fromJson(e as Map<String, dynamic>))
+          .map(
+            (e) => WalletTransactionModel.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
     );
   }

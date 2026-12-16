@@ -22,7 +22,8 @@ class StoreFeedFiltersBar extends StatelessWidget {
           child: AppSearchField(
             controller: searchController,
             hintText: S().storeFeedSearchHint,
-            onChanged: (value) => context.read<BarberStoreFeedCubit>().search(value),
+            onChanged: (value) =>
+                context.read<BarberStoreFeedCubit>().search(value),
           ),
         ),
         BlocBuilder<BarberStoreFeedCubit, BarberStoreFeedState>(

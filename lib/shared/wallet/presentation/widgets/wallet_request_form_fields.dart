@@ -69,7 +69,10 @@ class WalletRequestFormFields extends StatelessWidget {
           selected: !_isDeposit,
           onTap: () => onTypeChanged(WalletRequestType.withdraw),
         ),
-        if (_isDeposit) ..._depositFields(context) else ..._withdrawFields(context),
+        if (_isDeposit)
+          ..._depositFields(context)
+        else
+          ..._withdrawFields(context),
         SectionTitle(title: S().walletRequestAmountLabel),
         AppTextField(
           controller: amountController,
@@ -86,7 +89,9 @@ class WalletRequestFormFields extends StatelessWidget {
         if (_isDeposit) ...[
           SectionTitle(title: S().walletRequestAttachmentLabel),
           OptionTile(
-            label: filePath == null ? S().attachReceiptPhoto : S().receiptPhotoAttached,
+            label: filePath == null
+                ? S().attachReceiptPhoto
+                : S().receiptPhotoAttached,
             icon: Icons.photo_camera_outlined,
             selected: filePath != null,
             onTap: onPickAttachment,

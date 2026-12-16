@@ -19,17 +19,23 @@ class ToggleSwitch extends StatelessWidget {
         padding: EdgeInsets.all(2.r),
         alignment: value ? Alignment.centerLeft : Alignment.centerRight,
         decoration: BoxDecoration(
-          color: value ? context.semantic.success : context.colorScheme.surfaceContainerHighest,
+          color: value
+              ? context.semantic.success
+              : context.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: value ? context.semantic.success : context.colorScheme.outline,
+            color: value
+                ? context.semantic.success
+                : context.colorScheme.outline,
           ),
         ),
         child: Container(
           width: 20.r,
           height: 20.r,
           decoration: BoxDecoration(
-            color: value ? context.colorScheme.onPrimary : context.colorScheme.onSurfaceVariant,
+            color: value
+                ? context.colorScheme.onPrimary
+                : context.colorScheme.onSurfaceVariant,
             shape: BoxShape.circle,
           ),
         ),

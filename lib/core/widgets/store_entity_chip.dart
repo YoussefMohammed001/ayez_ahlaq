@@ -23,7 +23,11 @@ class StoreEntityChip extends StatelessWidget {
               color: scheme.surfaceContainerHighest,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.storefront_rounded, size: 11.r, color: context.semantic.accentSoft),
+            child: Icon(
+              Icons.storefront_rounded,
+              size: 11.r,
+              color: context.semantic.accentSoft,
+            ),
           ),
           SizedBox(width: 5.w),
           Flexible(

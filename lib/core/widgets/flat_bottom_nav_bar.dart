@@ -28,7 +28,8 @@ class FlatBottomNavBar extends StatelessWidget {
           height: 64.h,
           child: Row(
             children: [
-              for (var i = 0; i < items.length; i++) Expanded(child: _buildTab(context, i)),
+              for (var i = 0; i < items.length; i++)
+                Expanded(child: _buildTab(context, i)),
             ],
           ),
         ),
@@ -38,7 +39,9 @@ class FlatBottomNavBar extends StatelessWidget {
 
   Widget _buildTab(BuildContext context, int index) {
     final selected = index == currentIndex;
-    final color = selected ? context.semantic.accentStrong : context.colorScheme.onSurfaceVariant;
+    final color = selected
+        ? context.semantic.accentStrong
+        : context.colorScheme.onSurfaceVariant;
 
     final tab = InkWell(
       onTap: () => onTap(index),
@@ -49,7 +52,11 @@ class FlatBottomNavBar extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             items[index].label,
-            style: TextStyle(fontSize: 10.5.sp, fontWeight: FontWeight.w600, color: color),
+            style: TextStyle(
+              fontSize: 10.5.sp,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ],
       ),

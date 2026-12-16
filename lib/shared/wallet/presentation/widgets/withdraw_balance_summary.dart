@@ -31,10 +31,16 @@ class WithdrawBalanceSummary extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(S().walletWithdrawAvailableNow(MoneyFormat.isolated(balance))),
+                    Text(
+                      S().walletWithdrawAvailableNow(
+                        MoneyFormat.isolated(balance),
+                      ),
+                    ),
                     SizedBox(height: 6.h),
                     Text(
-                      S().walletWithdrawRemainingAfter(MoneyFormat.isolated(remaining)),
+                      S().walletWithdrawRemainingAfter(
+                        MoneyFormat.isolated(remaining),
+                      ),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: remaining < 0

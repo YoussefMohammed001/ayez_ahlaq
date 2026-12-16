@@ -6,6 +6,7 @@ import '../../domain/entities/salary_type.dart';
 import '../../domain/repos/i_member_salary_repo.dart';
 import '../apis/member_salary_api.dart';
 import '../models/member_salary_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MemberSalaryRepo implements IMemberSalaryRepo {
   final MemberSalaryApi _api;
@@ -15,7 +16,7 @@ class MemberSalaryRepo implements IMemberSalaryRepo {
   @override
   Future<Either<Failure, MemberSalary>> getMine({String? month}) async {
     final result = await _api.getMine(month: month);
-    return result.flatMap(_salaryFrom);
+    return result.flatMapSafe(_salaryFrom);
   }
 
   @override
@@ -24,7 +25,7 @@ class MemberSalaryRepo implements IMemberSalaryRepo {
     String? month,
   }) async {
     final result = await _api.getOf(memberId, month: month);
-    return result.flatMap(_salaryFrom);
+    return result.flatMapSafe(_salaryFrom);
   }
 
   @override
@@ -34,13 +35,13 @@ class MemberSalaryRepo implements IMemberSalaryRepo {
     required double amount,
   }) async {
     final result = await _api.set(memberId, type: type, amount: amount);
-    return result.flatMap(_salaryFrom);
+    return result.flatMapSafe(_salaryFrom);
   }
 
   @override
   Future<Either<Failure, MemberSalary>> clear(int memberId) async {
     final result = await _api.clear(memberId);
-    return result.flatMap(_salaryFrom);
+    return result.flatMapSafe(_salaryFrom);
   }
 
   Either<Failure, MemberSalary> _salaryFrom(dynamic response) =>

@@ -11,7 +11,9 @@ abstract class ICustomerAuthRepo {
     String password,
   );
 
-  Future<Either<Failure, RegisterOutcome>> register(CustomerRegisterRequest request);
+  Future<Either<Failure, RegisterOutcome>> register(
+    CustomerRegisterRequest request,
+  );
 
   Future<Either<Failure, Unit>> verifyRegisterOtp(String phone, String otp);
 

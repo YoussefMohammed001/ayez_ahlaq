@@ -16,7 +16,9 @@ class WalletTransactionModel extends WalletTransaction {
   factory WalletTransactionModel.fromJson(Map<String, dynamic> json) {
     return WalletTransactionModel(
       code: json['code'] as String? ?? '',
-      direction: WalletTransactionDirection.fromApi(json['direction'] as String?),
+      direction: WalletTransactionDirection.fromApi(
+        json['direction'] as String?,
+      ),
       amount: (json['amount'] as num?)?.toInt() ?? 0,
       balanceAfter: (json['balanceAfter'] as num?)?.toInt() ?? 0,
       reason: json['reason'] as String? ?? '',

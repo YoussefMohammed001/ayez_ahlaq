@@ -70,7 +70,11 @@ void main() {
   });
 
   test('a failed reset returns the failure', () async {
-    final failure = Failure('فقط مالك الصالون يمكنه إدارة الفريق', 403, const {});
+    final failure = Failure(
+      'فقط مالك الصالون يمكنه إدارة الفريق',
+      403,
+      const {},
+    );
     api.resetResult = Left(failure);
 
     final result = await repo.resetPassword(1, 'Reset123');

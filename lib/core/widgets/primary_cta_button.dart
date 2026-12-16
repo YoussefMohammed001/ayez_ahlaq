@@ -20,7 +20,9 @@ class PrimaryCtaButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: context.colorScheme.primary,
         foregroundColor: context.colorScheme.surfaceContainerLowest,
-        disabledBackgroundColor: context.colorScheme.primary.withValues(alpha: 0.4),
+        disabledBackgroundColor: context.colorScheme.primary.withValues(
+          alpha: 0.4,
+        ),
         minimumSize: Size.fromHeight(52.h),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14.r),
@@ -38,10 +40,7 @@ class PrimaryCtaButton extends StatelessWidget {
             )
           : Text(
               label,
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 15.sp,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.sp),
             ),
     );
   }

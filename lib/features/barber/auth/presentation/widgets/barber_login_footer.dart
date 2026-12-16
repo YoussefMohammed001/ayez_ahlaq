@@ -23,7 +23,10 @@ class BarberLoginFooter extends StatelessWidget {
         if (isTeamMember)
           const TeamMemberAccountHint()
         else
-          AuthFooterPrompt(label: S().noAccountRegisterBarber, onTap: onRegister),
+          AuthFooterPrompt(
+            label: S().noAccountRegisterBarber,
+            onTap: onRegister,
+          ),
       ],
     );
   }

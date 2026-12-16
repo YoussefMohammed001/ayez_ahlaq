@@ -79,16 +79,18 @@ class _OwnServiceFormSheetState extends State<OwnServiceFormSheet> {
                 AppTextField(
                   controller: _nameController,
                   hint: S().ownServiceNameHint,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? S().requiredField : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? S().requiredField
+                      : null,
                 ),
                 SectionTitle(title: S().ownServiceDescriptionLabel),
                 AppTextField(
                   controller: _descriptionController,
                   hint: S().ownServiceDescriptionHint,
                   maxLines: 3,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? S().requiredField : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? S().requiredField
+                      : null,
                 ),
                 SizedBox(height: 20.h),
                 PrimaryCtaButton(

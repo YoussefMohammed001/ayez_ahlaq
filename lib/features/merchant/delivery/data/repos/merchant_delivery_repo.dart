@@ -4,6 +4,7 @@ import '../../domain/entities/delivery_settings.dart';
 import '../../domain/repos/i_merchant_delivery_repo.dart';
 import '../apis/merchant_delivery_api.dart';
 import '../models/delivery_settings_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class MerchantDeliveryRepo implements IMerchantDeliveryRepo {
   final MerchantDeliveryApi _api;
@@ -13,7 +14,7 @@ class MerchantDeliveryRepo implements IMerchantDeliveryRepo {
   @override
   Future<Either<Failure, DeliverySettings>> getDelivery() async {
     final result = await _api.getDelivery();
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
@@ -23,7 +24,7 @@ class MerchantDeliveryRepo implements IMerchantDeliveryRepo {
     final result = await _api.updateDelivery(
       DeliverySettingsModel.toJson(settings),
     );
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   DeliverySettings _mapOne(dynamic response) {

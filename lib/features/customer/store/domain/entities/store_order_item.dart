@@ -16,5 +16,11 @@ class StoreOrderItem extends Equatable {
   });
 
   @override
-  List<Object?> get props => [productId, productName, quantity, unitPrice, lineTotal];
+  List<Object?> get props => [
+    productId,
+    productName,
+    quantity,
+    unitPrice,
+    lineTotal,
+  ];
 }

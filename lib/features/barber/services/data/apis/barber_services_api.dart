@@ -20,7 +20,10 @@ class BarberServicesApi {
   }
 
   Future<Either<Failure, dynamic>> createService(Map<String, dynamic> body) {
-    return _networkService.postData(endPoint: EndPoints.barberService, data: body);
+    return _networkService.postData(
+      endPoint: EndPoints.barberService,
+      data: body,
+    );
   }
 
   Future<Either<Failure, dynamic>> updateService(
@@ -34,7 +37,9 @@ class BarberServicesApi {
   }
 
   Future<Either<Failure, dynamic>> deleteService(int id) {
-    return _networkService.deleteData(endPoint: EndPoints.barberServiceById(id));
+    return _networkService.deleteData(
+      endPoint: EndPoints.barberServiceById(id),
+    );
   }
 
   Future<Either<Failure, dynamic>> getOwnServices() {
@@ -42,11 +47,16 @@ class BarberServicesApi {
   }
 
   Future<Either<Failure, dynamic>> createOwnService(Map<String, dynamic> body) {
-    return _networkService.postData(endPoint: EndPoints.barberOwnService, data: body);
+    return _networkService.postData(
+      endPoint: EndPoints.barberOwnService,
+      data: body,
+    );
   }
 
   Future<Either<Failure, dynamic>> deleteOwnService(int id) {
-    return _networkService.deleteData(endPoint: EndPoints.barberOwnServiceById(id));
+    return _networkService.deleteData(
+      endPoint: EndPoints.barberOwnServiceById(id),
+    );
   }
 
   Future<Either<Failure, dynamic>> getHaircutStyles() {

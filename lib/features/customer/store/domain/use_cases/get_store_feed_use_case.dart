@@ -30,11 +30,13 @@ class GetStoreFeedUseCase {
     return result.fold(
       (_) => const [],
       (storefront) => storefront.products
-          .map((product) => StoreFeedProduct(
-                product: product,
-                shopId: shop.id,
-                shopName: shop.name,
-              ))
+          .map(
+            (product) => StoreFeedProduct(
+              product: product,
+              shopId: shop.id,
+              shopName: shop.name,
+            ),
+          )
           .toList(),
     );
   }

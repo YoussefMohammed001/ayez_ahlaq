@@ -23,8 +23,6 @@ class BarberDeviceTokenApi {
   }
 
   Future<Either<Failure, dynamic>> unregisterAll() {
-    return _networkService.deleteData(
-      endPoint: EndPoints.barberDeviceTokenAll,
-    );
+    return _networkService.deleteData(endPoint: EndPoints.barberDeviceTokenAll);
   }
 }

@@ -8,6 +8,5 @@ class AcceptHomeServiceRequestUseCase {
 
   AcceptHomeServiceRequestUseCase(this._repo);
 
-  Future<Either<Failure, HomeServiceRequest>> call(int id) =>
-      _repo.accept(id);
+  Future<Either<Failure, HomeServiceRequest>> call(int id) => _repo.accept(id);
 }

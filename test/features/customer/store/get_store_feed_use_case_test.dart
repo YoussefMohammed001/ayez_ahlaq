@@ -8,13 +8,8 @@ import 'package:ayez_ahlaq/features/customer/store/domain/use_cases/get_store_fe
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Shop shop(int id) => Shop(
-  id: id,
-  name: 'shop $id',
-  favorite: false,
-  rating: 0,
-  ratingCount: 0,
-);
+Shop shop(int id) =>
+    Shop(id: id, name: 'shop $id', favorite: false, rating: 0, ratingCount: 0);
 
 class FakeShopsRepo extends Fake implements ICustomerShopsRepo {
   int calls = 0;

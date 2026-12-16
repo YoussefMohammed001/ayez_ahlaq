@@ -31,7 +31,11 @@ class BookingInfoCard extends StatelessWidget {
             '${booking.bookingDate} · ${AppDateTime.formatHour(booking.slotTime)}',
           ),
           _buildRow(context, S().paymentMethodLabel, booking.paymentMethod),
-          _buildRow(context, S().orderTotal, S().currencyEgp(booking.totalPrice)),
+          _buildRow(
+            context,
+            S().orderTotal,
+            S().currencyEgp(booking.totalPrice),
+          ),
           if (booking.queuePosition != null)
             _buildRow(
               context,
@@ -44,8 +48,10 @@ class BookingInfoCard extends StatelessWidget {
               S().decisionDeadlineLabel,
               AppDateTime.formatDateTime(booking.decisionDeadline!),
             ),
-          if (drinks.isNotEmpty) _buildExtrasSection(context, S().drinksTitle, drinks),
-          if (products.isNotEmpty) _buildExtrasSection(context, S().addonsLabel, products),
+          if (drinks.isNotEmpty)
+            _buildExtrasSection(context, S().drinksTitle, drinks),
+          if (products.isNotEmpty)
+            _buildExtrasSection(context, S().addonsLabel, products),
           if (booking.adjustments.isNotEmpty)
             BookingAdjustmentsSection(adjustments: booking.adjustments),
           if ((booking.note ?? '').isNotEmpty)
@@ -55,7 +61,11 @@ class BookingInfoCard extends StatelessWidget {
     );
   }
 
-  Widget _buildExtrasSection(BuildContext context, String title, List<BookingAddon> items) {
+  Widget _buildExtrasSection(
+    BuildContext context,
+    String title,
+    List<BookingAddon> items,
+  ) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Column(
@@ -63,7 +73,10 @@ class BookingInfoCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 12.sp, color: context.colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
           SizedBox(height: 4.h),
           for (final item in items) _buildExtraRow(context, item),
@@ -85,7 +98,10 @@ class BookingInfoCard extends StatelessWidget {
               '${item.quantity}× $name',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12.5.sp, color: context.colorScheme.onSurface),
+              style: TextStyle(
+                fontSize: 12.5.sp,
+                color: context.colorScheme.onSurface,
+              ),
             ),
           ),
           Text(

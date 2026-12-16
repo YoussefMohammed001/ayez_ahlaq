@@ -21,10 +21,8 @@ class MerchantRatingPrompt {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => BlocProvider.value(
-        value: cubit,
-        child: const MerchantRatingSheet(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: cubit, child: const MerchantRatingSheet()),
     );
 
     await cubit.close();

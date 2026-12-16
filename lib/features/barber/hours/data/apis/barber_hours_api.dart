@@ -12,7 +12,9 @@ class BarberHoursApi {
     return _networkService.getData(endPoint: EndPoints.barberHours);
   }
 
-  Future<Either<Failure, dynamic>> updateHours(List<Map<String, dynamic>> days) {
+  Future<Either<Failure, dynamic>> updateHours(
+    List<Map<String, dynamic>> days,
+  ) {
     return _networkService.putData(
       endPoint: EndPoints.barberHours,
       data: {'days': days},

@@ -54,7 +54,8 @@ final List<RouteBase> barberStorefrontRoutes = [
   ),
   GoRoute(
     path: Routes.barberStorefrontOrderDetailsScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<StorefrontOrder>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<StorefrontOrder>(state),
     builder: (_, state) => BlocProvider.value(
       value: barberStorefrontOrdersCubit,
       child: StorefrontOrderDetailsScreen(

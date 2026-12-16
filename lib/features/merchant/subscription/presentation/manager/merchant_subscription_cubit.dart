@@ -9,8 +9,11 @@ class MerchantSubscriptionCubit extends Cubit<MerchantSubscriptionState> {
   final GetMerchantSubscriptionPlansUseCase _getPlans;
   final SubscribeMerchantUseCase _subscribe;
 
-  MerchantSubscriptionCubit(this._getSubscription, this._getPlans, this._subscribe)
-    : super(const MerchantSubscriptionState());
+  MerchantSubscriptionCubit(
+    this._getSubscription,
+    this._getPlans,
+    this._subscribe,
+  ) : super(const MerchantSubscriptionState());
 
   Future<void> load() async {
     emit(state.copyWith(status: MerchantSubscriptionStatus.loading));
@@ -50,12 +53,20 @@ class MerchantSubscriptionCubit extends Cubit<MerchantSubscriptionState> {
 
     final failure = result.fold((failure) => failure, (_) => null);
     if (failure != null) {
-      emit(state.copyWith(clearSubscribingPlanId: true, errorMessage: failure.message));
+      emit(
+        state.copyWith(
+          clearSubscribingPlanId: true,
+          errorMessage: failure.message,
+        ),
+      );
       return null;
     }
 
     emit(state.copyWith(clearSubscribingPlanId: true));
     await load();
-    return result.fold((_) => null, (subscribeResult) => subscribeResult.activated);
+    return result.fold(
+      (_) => null,
+      (subscribeResult) => subscribeResult.activated,
+    );
   }
 }

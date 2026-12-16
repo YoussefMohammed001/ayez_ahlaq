@@ -4,6 +4,8 @@ abstract class PositionGateway {
   Future<Position?> current({required Duration timeLimit});
 
   Future<Position?> lastKnown();
+
+  Stream<Position> stream();
 }
 
 class GeolocatorPositionGateway implements PositionGateway {
@@ -18,4 +20,12 @@ class GeolocatorPositionGateway implements PositionGateway {
 
   @override
   Future<Position?> lastKnown() => Geolocator.getLastKnownPosition();
+
+  @override
+  Stream<Position> stream() => Geolocator.getPositionStream(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.best,
+      distanceFilter: 0,
+    ),
+  );
 }

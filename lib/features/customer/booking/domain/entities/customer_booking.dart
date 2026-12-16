@@ -9,6 +9,7 @@ class CustomerBooking extends Equatable {
   final int shopId;
   final String shopName;
   final int barberId;
+  final int serviceTypeId;
   final String barberName;
   final String serviceLabel;
   final String? styleName;
@@ -25,6 +26,8 @@ class CustomerBooking extends Equatable {
   final int? peopleAhead;
   final bool ratedBarber;
   final bool ratedShop;
+  final bool autoSelect;
+  final bool canReschedule;
   final List<BookingAddon> addons;
 
   const CustomerBooking({
@@ -42,6 +45,9 @@ class CustomerBooking extends Equatable {
     required this.paymentMethod,
     required this.ratedBarber,
     required this.ratedShop,
+    this.serviceTypeId = 0,
+    this.autoSelect = false,
+    this.canReschedule = false,
     this.styleName,
     this.basePrice = 0,
     this.styleDelta = 0,
@@ -62,6 +68,9 @@ class CustomerBooking extends Equatable {
       shopName: shopName,
       barberId: barberId,
       barberName: barberName,
+      serviceTypeId: serviceTypeId,
+      autoSelect: autoSelect,
+      canReschedule: canReschedule,
       serviceLabel: serviceLabel,
       styleName: styleName,
       basePrice: basePrice,
@@ -97,6 +106,11 @@ class CustomerBooking extends Equatable {
     id,
     code,
     status,
+    barberId,
+    barberName,
+    bookingDate,
+    slotTime,
+    canReschedule,
     basePrice,
     styleDelta,
     addonsTotal,

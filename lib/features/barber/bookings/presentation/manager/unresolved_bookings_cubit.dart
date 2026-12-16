@@ -14,8 +14,13 @@ class UnresolvedBookingsCubit extends Cubit<UnresolvedBookingsState> {
   UnresolvedBookingsCubit(this._getUnresolved, this._settleBookings)
     : super(const UnresolvedBookingsState());
 
-  Future<void> load() async {
-    emit(state.copyWith(status: UnresolvedBookingsStatus.loading));
+  Future<void> load({bool reset = false}) async {
+    emit(
+      state.copyWith(
+        status: UnresolvedBookingsStatus.loading,
+        bookings: reset ? const [] : null,
+      ),
+    );
     final result = await _getUnresolved(page: 0, size: pageSize);
     result.fold(
       (failure) => emit(
@@ -63,7 +68,8 @@ class UnresolvedBookingsCubit extends Cubit<UnresolvedBookingsState> {
   }
 
   Future<void> loadMore() async {
-    if (!state.hasMore || state.status == UnresolvedBookingsStatus.loadingMore) {
+    if (!state.hasMore ||
+        state.status == UnresolvedBookingsStatus.loadingMore) {
       return;
     }
 

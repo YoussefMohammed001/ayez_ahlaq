@@ -16,7 +16,9 @@ class WalletTransactionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final isCredit = transaction.direction == WalletTransactionDirection.credit;
-    final amountColor = isCredit ? context.semantic.success : context.semantic.warning;
+    final amountColor = isCredit
+        ? context.semantic.success
+        : context.semantic.warning;
 
     return AppCard(
       margin: EdgeInsets.only(bottom: 10.h),
@@ -45,19 +47,30 @@ class WalletTransactionRow extends StatelessWidget {
                   transaction.reason,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   RelativeDateLabel.format(transaction.at),
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
           ),
           Text(
             MoneyFormat.signed(transaction.amount, positive: isCredit),
-            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: amountColor),
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w800,
+              color: amountColor,
+            ),
           ),
         ],
       ),

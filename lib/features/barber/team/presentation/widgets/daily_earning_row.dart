@@ -33,7 +33,10 @@ class DailyEarningRow extends StatelessWidget {
               ),
               Text(
                 S().earningsClientsLine(day.clients),
-                style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
               SizedBox(width: 10.w),
               Text(
@@ -50,7 +53,10 @@ class DailyEarningRow extends StatelessWidget {
             SizedBox(height: 4.h),
             Text(
               S().productsAmountLine(day.productAmount),
-              style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: 10.5.sp,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ],
         ],

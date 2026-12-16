@@ -26,9 +26,8 @@ class BarberServicesList extends StatelessWidget {
             for (final service in state.services)
               BarberServiceRow(
                 service: service,
-                onToggleActive: (value) => cubit.updateService(
-                  service.copyWith(active: value),
-                ),
+                onToggleActive: (value) =>
+                    cubit.updateService(service.copyWith(active: value)),
                 onEdit: () => onEdit(service),
                 onDelete: () => onDelete(service),
               ),

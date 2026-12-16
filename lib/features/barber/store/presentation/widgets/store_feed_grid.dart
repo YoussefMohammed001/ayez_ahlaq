@@ -39,7 +39,8 @@ class StoreFeedGrid extends StatelessWidget {
           if (state.status == BarberStoreFeedStatus.failure) {
             return AppErrorState(
               message: state.errorMessage,
-              onRetry: () => context.read<BarberStoreFeedCubit>().load(force: true),
+              onRetry: () =>
+                  context.read<BarberStoreFeedCubit>().load(force: true),
             );
           }
 
@@ -53,7 +54,8 @@ class StoreFeedGrid extends StatelessWidget {
         return Stack(
           children: [
             RefreshIndicator(
-              onRefresh: () => context.read<BarberStoreFeedCubit>().load(force: true),
+              onRefresh: () =>
+                  context.read<BarberStoreFeedCubit>().load(force: true),
               child: GridView.builder(
                 controller: scrollController,
                 padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
@@ -66,7 +68,10 @@ class StoreFeedGrid extends StatelessWidget {
                 itemCount: state.products.length,
                 itemBuilder: (_, index) {
                   final product = state.products[index];
-                  return BlocBuilder<BarberStoreCartCubit, BarberStoreCartState>(
+                  return BlocBuilder<
+                    BarberStoreCartCubit,
+                    BarberStoreCartState
+                  >(
                     buildWhen: (previous, current) =>
                         previous.cart != current.cart ||
                         previous.isUpdatingCart != current.isUpdatingCart,
@@ -77,14 +82,16 @@ class StoreFeedGrid extends StatelessWidget {
                         isUpdating: cartState.isUpdatingCart,
                         onTap: () => onOpenProduct(product),
                         onMerchantTap: () => onOpenMerchant(product.merchantId),
-                        onQuantityChanged: (quantity) => onQuantityChanged(product, quantity),
+                        onQuantityChanged: (quantity) =>
+                            onQuantityChanged(product, quantity),
                       );
                     },
                   );
                 },
               ),
             ),
-            if (state.status == BarberStoreFeedStatus.loading) const FilterLoadingBar(),
+            if (state.status == BarberStoreFeedStatus.loading)
+              const FilterLoadingBar(),
             if (state.status == BarberStoreFeedStatus.loadingMore)
               const PositionedDirectional(
                 bottom: 12,

@@ -25,7 +25,9 @@ class CustomerNotificationsApi {
   }
 
   Future<Either<Failure, dynamic>> markAllSeen() {
-    return _networkService.putData(endPoint: EndPoints.customerNotificationSeen);
+    return _networkService.putData(
+      endPoint: EndPoints.customerNotificationSeen,
+    );
   }
 
   Future<Either<Failure, dynamic>> markSeen(int id) {

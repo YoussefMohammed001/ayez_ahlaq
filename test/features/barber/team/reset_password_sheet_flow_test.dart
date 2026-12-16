@@ -44,7 +44,10 @@ class _SlowRepo implements IBarberTeamRepo {
       const Right(_member);
 
   @override
-  Future<Either<Failure, Unit>> resetPassword(int id, String tempPassword) async {
+  Future<Either<Failure, Unit>> resetPassword(
+    int id,
+    String tempPassword,
+  ) async {
     sentPassword = tempPassword;
     await Future<void>.delayed(const Duration(milliseconds: 400));
     return resetResult;
@@ -72,25 +75,26 @@ Widget _app(TeamMemberDetailCubit cubit) => ScreenUtilInit(
     theme: lightTheme,
     home: BlocProvider.value(
       value: cubit,
-      child:
-          BusyErrorListener<TeamMemberDetailCubit, TeamMemberDetailState>(
-            isBusy: (state) => state.isSubmitting,
-            errorMessage: (state) => state.errorMessage,
-            child: Scaffold(
-              body: Builder(
-                builder: (context) => TextButton(
-                  onPressed: () => MemberDetailSheets.resetPassword(context),
-                  child: const Text('open'),
-                ),
-              ),
+      child: BusyErrorListener<TeamMemberDetailCubit, TeamMemberDetailState>(
+        isBusy: (state) => state.isSubmitting,
+        errorMessage: (state) => state.errorMessage,
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => MemberDetailSheets.resetPassword(context),
+              child: const Text('open'),
             ),
           ),
+        ),
+      ),
     ),
   ),
 );
 
 void main() {
-  testWidgets('the sheet closes right when saved and the reset still runs', (tester) async {
+  testWidgets('the sheet closes right when saved and the reset still runs', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1200, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -123,8 +127,7 @@ void main() {
     tester.view.physicalSize = const Size(1200, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final repo = _SlowRepo()
-      ..resetResult = Left(Failure('رفض', 403, const {}));
+    final repo = _SlowRepo()..resetResult = Left(Failure('رفض', 403, const {}));
     final cubit = _cubit(repo);
     await cubit.loadMember(7);
     await tester.pumpWidget(_app(cubit));

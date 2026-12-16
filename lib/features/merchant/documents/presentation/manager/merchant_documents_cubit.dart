@@ -28,10 +28,7 @@ class MerchantDocumentsCubit extends Cubit<MerchantDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return null;
       },
@@ -55,10 +52,7 @@ class MerchantDocumentsCubit extends Cubit<MerchantDocumentsState> {
         ),
       ),
       (documents) => emit(
-        state.copyWith(
-          status: DocumentsStatus.success,
-          documents: documents,
-        ),
+        state.copyWith(status: DocumentsStatus.success, documents: documents),
       ),
     );
   }
@@ -71,19 +65,13 @@ class MerchantDocumentsCubit extends Cubit<MerchantDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return false;
       },
       (document) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            documents: _replace(document),
-          ),
+          state.copyWith(busyIds: _without(id), documents: _replace(document)),
         );
         return true;
       },
@@ -98,17 +86,12 @@ class MerchantDocumentsCubit extends Cubit<MerchantDocumentsState> {
     return result.fold(
       (failure) {
         emit(
-          state.copyWith(
-            busyIds: _without(id),
-            errorMessage: failure.message,
-          ),
+          state.copyWith(busyIds: _without(id), errorMessage: failure.message),
         );
         return false;
       },
       (_) {
-        emit(
-          state.copyWith(busyIds: _without(id), documents: _clearFile(id)),
-        );
+        emit(state.copyWith(busyIds: _without(id), documents: _clearFile(id)));
         return true;
       },
     );

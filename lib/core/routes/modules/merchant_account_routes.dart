@@ -23,7 +23,8 @@ final List<RouteBase> merchantAccountRoutes = [
   ),
   GoRoute(
     path: Routes.merchantEditProfileScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<MerchantProfile>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<MerchantProfile>(state),
     builder: (_, state) => BlocProvider.value(
       value: merchantProfileCubit,
       child: EditProfileScreen(profile: state.extra as MerchantProfile),
@@ -59,7 +60,8 @@ final List<RouteBase> merchantAccountRoutes = [
   ),
   GoRoute(
     path: Routes.merchantDocumentViewerScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<DocumentViewArgs>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<DocumentViewArgs>(state),
     builder: (_, state) {
       final args = state.extra as DocumentViewArgs;
       return DocumentViewerScreen(document: args.document, bytes: args.bytes);

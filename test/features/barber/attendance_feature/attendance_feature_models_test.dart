@@ -58,7 +58,10 @@ void main() {
     expect(status.isPending, true);
     expect(status.canRequest, false);
     expect(status.pendingRequest!.id, 1);
-    expect(status.pendingRequest!.status, AttendanceFeatureRequestStatus.pending);
+    expect(
+      status.pendingRequest!.status,
+      AttendanceFeatureRequestStatus.pending,
+    );
     expect(status.pendingRequest!.createdAt!.minute, 7);
   });
 
@@ -130,9 +133,24 @@ void main() {
   test('a request history parses every status', () {
     final page = AttendanceFeatureRequestsPageModel.fromJson({
       'content': [
-        {..._request, 'id': 4, 'status': 'APPROVED', 'decidedAt': '2026-11-04T09:00:00'},
-        {..._request, 'id': 3, 'status': 'REJECTED', 'decisionNote': 'غير مكتمل'},
-        {..._request, 'id': 2, 'status': 'CANCELLED', 'decidedAt': '2026-11-04T08:07:48'},
+        {
+          ..._request,
+          'id': 4,
+          'status': 'APPROVED',
+          'decidedAt': '2026-11-04T09:00:00',
+        },
+        {
+          ..._request,
+          'id': 3,
+          'status': 'REJECTED',
+          'decisionNote': 'غير مكتمل',
+        },
+        {
+          ..._request,
+          'id': 2,
+          'status': 'CANCELLED',
+          'decidedAt': '2026-11-04T08:07:48',
+        },
         {..._request, 'id': 1, 'status': 'PENDING'},
         {..._request, 'id': 0, 'status': 'ARCHIVED'},
       ],

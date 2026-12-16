@@ -30,17 +30,22 @@ class CustomerStoreFeedGrid extends StatelessWidget {
           if (state.status == CustomerStoreFeedStatus.failure) {
             return AppErrorState(
               message: state.errorMessage,
-              onRetry: () => context.read<CustomerStoreFeedCubit>().load(force: true),
+              onRetry: () =>
+                  context.read<CustomerStoreFeedCubit>().load(force: true),
             );
           }
 
-          return AppEmptyState(icon: Icons.inventory_2_outlined, title: S().noStoreProductsYet);
+          return AppEmptyState(
+            icon: Icons.inventory_2_outlined,
+            title: S().noStoreProductsYet,
+          );
         }
 
         return Stack(
           children: [
             RefreshIndicator(
-              onRefresh: () => context.read<CustomerStoreFeedCubit>().load(force: true),
+              onRefresh: () =>
+                  context.read<CustomerStoreFeedCubit>().load(force: true),
               child: GridView.builder(
                 padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -59,7 +64,8 @@ class CustomerStoreFeedGrid extends StatelessWidget {
                 },
               ),
             ),
-            if (state.status == CustomerStoreFeedStatus.loading) const FilterLoadingBar(),
+            if (state.status == CustomerStoreFeedStatus.loading)
+              const FilterLoadingBar(),
           ],
         );
       },

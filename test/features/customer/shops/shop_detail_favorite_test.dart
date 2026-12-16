@@ -30,24 +30,23 @@ ShopBarber barber(int id, {bool favorite = false}) => ShopBarber(
 
 class FakeShopsRepo extends Fake implements ICustomerShopsRepo {
   @override
-  Future<Either<Failure, ShopDetail>> getShopDetail(int shopId) =>
-      Future.value(
-        Right(
-          ShopDetail(
-            shop: const Shop(
-              id: 1,
-              name: 'shop',
-              favorite: false,
-              rating: 0,
-              ratingCount: 0,
-            ),
-            barbers: [barber(1), barber(2)],
-            haircutStyles: const [],
-            paymentMethods: const [],
-            addons: const [],
-          ),
+  Future<Either<Failure, ShopDetail>> getShopDetail(int shopId) => Future.value(
+    Right(
+      ShopDetail(
+        shop: const Shop(
+          id: 1,
+          name: 'shop',
+          favorite: false,
+          rating: 0,
+          ratingCount: 0,
         ),
-      );
+        barbers: [barber(1), barber(2)],
+        haircutStyles: const [],
+        paymentMethods: const [],
+        addons: const [],
+      ),
+    ),
+  );
 }
 
 class FakeFavoritesRepo extends Fake implements ICustomerFavoritesRepo {
@@ -63,7 +62,9 @@ class FakeFavoritesRepo extends Fake implements ICustomerFavoritesRepo {
 
 class FakeMaps extends Fake implements OpenInMapsUseCase {}
 
-Future<(CustomerShopDetailCubit, FakeFavoritesRepo)> loadedCubit([IAnalyticsService? analytics]) async {
+Future<(CustomerShopDetailCubit, FakeFavoritesRepo)> loadedCubit([
+  IAnalyticsService? analytics,
+]) async {
   final favorites = FakeFavoritesRepo();
   final cubit = CustomerShopDetailCubit(
     GetShopDetailUseCase(FakeShopsRepo()),

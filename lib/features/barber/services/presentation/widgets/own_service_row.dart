@@ -42,7 +42,10 @@ class OwnServiceRow extends StatelessWidget {
                     service.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                    style: TextStyle(
+                      fontSize: 10.5.sp,
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ],
@@ -52,7 +55,11 @@ class OwnServiceRow extends StatelessWidget {
             onTap: onDelete,
             child: Padding(
               padding: EdgeInsets.all(4.r),
-              child: Icon(Icons.delete_outline, size: 20.r, color: context.semantic.warning),
+              child: Icon(
+                Icons.delete_outline,
+                size: 20.r,
+                color: context.semantic.warning,
+              ),
             ),
           ),
         ],

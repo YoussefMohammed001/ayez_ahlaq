@@ -1,3 +1,4 @@
+import '../../../../../shared/widgets/customer_contact_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,19 +44,15 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
   Future<void> _refresh() =>
       context.read<BookingsCubit>().refreshBooking(widget.booking.id);
 
-  Booking _resolve(BookingsState state) {
-    final all = [...state.pending, ...state.queue, ...state.history];
-    return all.firstWhere(
-      (b) => b.id == widget.booking.id,
-      orElse: () => widget.booking,
-    );
-  }
+  Booking _resolve(BookingsState state) =>
+      state.bookingById(widget.booking.id) ?? widget.booking;
 
   @override
   Widget build(BuildContext context) {
     return BusyErrorListener<BookingsCubit, BookingsState>(
       isBusy: (state) => state.updatingBookingId != null,
       errorMessage: (state) => state.errorMessage,
+      onRetry: () => context.read<BookingsCubit>().retryLastMutation(),
       child: BlocBuilder<BookingsCubit, BookingsState>(
         builder: (context, state) {
           final current = _resolve(state);
@@ -71,6 +68,10 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                 padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
                 children: [
                   _buildHeader(context, current),
+                  CustomerContactCard(
+                    name: current.customerName,
+                    phone: current.customerPhone,
+                  ),
                   SectionTitle(title: S().bookingDetailsTitle),
                   BookingInfoCard(booking: current),
                   if (!current.billingLocked && canEditBill) ...[

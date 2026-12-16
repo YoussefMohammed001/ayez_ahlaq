@@ -19,12 +19,10 @@ class WalletRequestsScreen extends StatefulWidget {
   const WalletRequestsScreen({super.key, required this.routes});
 
   @override
-  State<WalletRequestsScreen> createState() =>
-      _WalletRequestsScreenState();
+  State<WalletRequestsScreen> createState() => _WalletRequestsScreenState();
 }
 
-class _WalletRequestsScreenState
-    extends State<WalletRequestsScreen> {
+class _WalletRequestsScreenState extends State<WalletRequestsScreen> {
   final _scrollController = ScrollController();
 
   @override
@@ -77,8 +75,7 @@ class _WalletRequestsScreenState
           if (state.status == WalletRequestsListStatus.failure) {
             return AppErrorState(
               message: state.errorMessage,
-              onRetry: () =>
-                  context.read<WalletRequestsCubit>().loadRequests(),
+              onRetry: () => context.read<WalletRequestsCubit>().loadRequests(),
             );
           }
 
@@ -91,13 +88,15 @@ class _WalletRequestsScreenState
           }
 
           return RefreshIndicator(
-            onRefresh: () =>
-                context.read<WalletRequestsCubit>().loadRequests(),
+            onRefresh: () => context.read<WalletRequestsCubit>().loadRequests(),
             child: ListView.builder(
               controller: _scrollController,
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
-              itemCount: state.requests.length +
-                  (state.status == WalletRequestsListStatus.loadingMore ? 1 : 0),
+              itemCount:
+                  state.requests.length +
+                  (state.status == WalletRequestsListStatus.loadingMore
+                      ? 1
+                      : 0),
               itemBuilder: (_, index) {
                 if (index >= state.requests.length) {
                   return Padding(
@@ -111,10 +110,8 @@ class _WalletRequestsScreenState
                 final request = state.requests[index];
                 return WalletRequestRow(
                   request: request,
-                  onTap: () => context.push(
-                    widget.routes.requestDetail,
-                    extra: request,
-                  ),
+                  onTap: () =>
+                      context.push(widget.routes.requestDetail, extra: request),
                 );
               },
             ),

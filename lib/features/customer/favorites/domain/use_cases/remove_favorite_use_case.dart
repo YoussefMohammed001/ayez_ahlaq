@@ -7,5 +7,6 @@ class RemoveFavoriteUseCase {
 
   RemoveFavoriteUseCase(this._repo);
 
-  Future<Either<Failure, Unit>> call(int barberId) => _repo.removeFavorite(barberId);
+  Future<Either<Failure, Unit>> call(int barberId) =>
+      _repo.removeFavorite(barberId);
 }

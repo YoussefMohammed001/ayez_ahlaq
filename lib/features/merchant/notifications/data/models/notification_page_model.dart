@@ -15,7 +15,8 @@ class NotificationPageModel extends NotificationPage {
     return NotificationPageModel(
       content: content
           .map(
-            (e) => MerchantNotificationModel.fromJson(e as Map<String, dynamic>),
+            (e) =>
+                MerchantNotificationModel.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
       page: (json['page'] as num?)?.toInt() ?? 0,

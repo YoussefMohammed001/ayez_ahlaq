@@ -5,8 +5,14 @@ import '../attachments/attachment_source_sheet.dart';
 import 'document_file_picker.dart';
 
 abstract class PickAttachmentFlow {
-  static Future<String?> run(BuildContext context, {bool allowFiles = false}) async {
-    final source = await AttachmentSourceSheet.show(context, allowFiles: allowFiles);
+  static Future<String?> run(
+    BuildContext context, {
+    bool allowFiles = false,
+  }) async {
+    final source = await AttachmentSourceSheet.show(
+      context,
+      allowFiles: allowFiles,
+    );
     if (source == null) return null;
 
     final picked = await DocumentFilePicker.pick(source);

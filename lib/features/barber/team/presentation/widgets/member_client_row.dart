@@ -26,19 +26,29 @@ class MemberClientRow extends StatelessWidget {
                   client.customerName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   '${client.serviceLabel}${client.styleName != null ? ' · ${client.styleName}' : ''}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 SizedBox(height: 2.h),
                 Text(
                   '${client.bookingDate} · ${client.slotTime}',
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

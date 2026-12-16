@@ -57,11 +57,13 @@ class _BarberServicesScreenState extends State<BarberServicesScreen> {
           ),
           body: BlocBuilder<BarberServicesCubit, BarberServicesState>(
             builder: (context, state) {
-              if (state.status == BarberServicesStatus.loading && state.services.isEmpty) {
+              if (state.status == BarberServicesStatus.loading &&
+                  state.services.isEmpty) {
                 return const Center(child: CircularProgressIndicator());
               }
 
-              if (state.status == BarberServicesStatus.failure && state.services.isEmpty) {
+              if (state.status == BarberServicesStatus.failure &&
+                  state.services.isEmpty) {
                 return AppErrorState(
                   message: state.errorMessage,
                   onRetry: context.read<BarberServicesCubit>().loadServices,
@@ -76,8 +78,10 @@ class _BarberServicesScreenState extends State<BarberServicesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       BarberServicesList(
-                        onEdit: (service) => _actions.openForm(context, existing: service),
-                        onDelete: (service) => _actions.confirmDeleteService(context, service),
+                        onEdit: (service) =>
+                            _actions.openForm(context, existing: service),
+                        onDelete: (service) =>
+                            _actions.confirmDeleteService(context, service),
                       ),
                       BlocBuilder<BarberProfileCubit, BarberProfileState>(
                         buildWhen: (previous, current) =>
@@ -105,7 +109,8 @@ class _BarberServicesScreenState extends State<BarberServicesScreen> {
                         onAction: () => _actions.openOwnServiceForm(context),
                       ),
                       OwnServicesSection(
-                        onDelete: (service) => _actions.confirmDeleteOwnService(context, service),
+                        onDelete: (service) =>
+                            _actions.confirmDeleteOwnService(context, service),
                       ),
                     ],
                   ),

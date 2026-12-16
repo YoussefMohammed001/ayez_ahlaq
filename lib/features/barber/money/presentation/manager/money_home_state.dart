@@ -32,7 +32,8 @@ class MoneyHomeState extends Equatable {
       status: status ?? this.status,
       summary: summary ?? this.summary,
       pendingOccurrences: pendingOccurrences ?? this.pendingOccurrences,
-      processingOccurrenceIds: processingOccurrenceIds ?? this.processingOccurrenceIds,
+      processingOccurrenceIds:
+          processingOccurrenceIds ?? this.processingOccurrenceIds,
       errorMessage: errorMessage,
     );
   }

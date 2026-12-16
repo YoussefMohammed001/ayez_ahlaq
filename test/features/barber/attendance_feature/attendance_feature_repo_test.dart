@@ -12,13 +12,16 @@ class _FakeApi implements AttendanceFeatureApi {
   Future<Either<Failure, dynamic>> getStatus() async => statusResult;
 
   @override
-  Future<Either<Failure, dynamic>> requestFeature() async =>
-      const Right({'data': {'id': 2}});
+  Future<Either<Failure, dynamic>> requestFeature() async => const Right({
+    'data': {'id': 2},
+  });
 
   @override
   Future<Either<Failure, dynamic>> cancelRequest(int id) async {
     cancelledId = id;
-    return const Right({'data': {'id': 2}});
+    return const Right({
+      'data': {'id': 2},
+    });
   }
 
   @override
@@ -34,15 +37,18 @@ void main() {
     repo = AttendanceFeatureRepo(api);
   });
 
-  test('a backend without the endpoint counts as the feature being on', () async {
-    api.statusResult = Left(Failure('المسار غير موجود', 404, const {}));
+  test(
+    'a backend without the endpoint counts as the feature being on',
+    () async {
+      api.statusResult = Left(Failure('المسار غير موجود', 404, const {}));
 
-    final status = (await repo.getStatus()).getOrElse(
-      () => throw StateError('failed'),
-    );
+      final status = (await repo.getStatus()).getOrElse(
+        () => throw StateError('failed'),
+      );
 
-    expect(status.enabled, true);
-  });
+      expect(status.enabled, true);
+    },
+  );
 
   test('any other failure is passed on', () async {
     final failure = Failure('خطأ', 500, const {});

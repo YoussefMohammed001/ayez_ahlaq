@@ -38,8 +38,8 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
 
     return Column(
       children: [
-        SizedBox(
-          height: 220.h,
+        AspectRatio(
+          aspectRatio: 1,
           child: PageView.builder(
             controller: _controller,
             itemCount: ids.length,
@@ -61,9 +61,12 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
           imageId,
         ),
         width: double.infinity,
-        height: 220.h,
-        placeholderBuilder: (_) =>
-            ProductThumbnail(product: widget.product, size: 220.h, radius: 18.r),
+        height: double.infinity,
+        placeholderBuilder: (_) => ProductThumbnail(
+          product: widget.product,
+          size: double.infinity,
+          radius: 18.r,
+        ),
       ),
     );
   }

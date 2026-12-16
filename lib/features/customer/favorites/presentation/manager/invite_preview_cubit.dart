@@ -9,8 +9,11 @@ class InvitePreviewCubit extends Cubit<InvitePreviewState> {
   final AddFavoriteViaInviteUseCase _addViaInvite;
   final AuthLocalDataSource _authLocalDataSource;
 
-  InvitePreviewCubit(this._getPreview, this._addViaInvite, this._authLocalDataSource)
-    : super(const InvitePreviewState());
+  InvitePreviewCubit(
+    this._getPreview,
+    this._addViaInvite,
+    this._authLocalDataSource,
+  ) : super(const InvitePreviewState());
 
   Future<void> loadPreview(String code) async {
     emit(const InvitePreviewState(status: InvitePreviewStatus.loading));
@@ -19,9 +22,14 @@ class InvitePreviewCubit extends Cubit<InvitePreviewState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(status: InvitePreviewStatus.failure, errorMessage: failure.message),
+        state.copyWith(
+          status: InvitePreviewStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
-      (preview) => emit(state.copyWith(status: InvitePreviewStatus.loaded, preview: preview)),
+      (preview) => emit(
+        state.copyWith(status: InvitePreviewStatus.loaded, preview: preview),
+      ),
     );
   }
 
@@ -34,7 +42,10 @@ class InvitePreviewCubit extends Cubit<InvitePreviewState> {
 
     result.fold(
       (failure) => emit(
-        state.copyWith(status: InvitePreviewStatus.loaded, errorMessage: failure.message),
+        state.copyWith(
+          status: InvitePreviewStatus.loaded,
+          errorMessage: failure.message,
+        ),
       ),
       (_) => emit(state.copyWith(status: InvitePreviewStatus.added)),
     );

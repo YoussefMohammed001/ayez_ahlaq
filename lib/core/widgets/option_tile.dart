@@ -47,7 +47,9 @@ class OptionTile extends StatelessWidget {
                   Icon(
                     icon,
                     size: 20.r,
-                    color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
+                    color: isSelected
+                        ? scheme.primary
+                        : scheme.onSurfaceVariant,
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
@@ -65,7 +67,9 @@ class OptionTile extends StatelessWidget {
                         ? Icons.radio_button_checked
                         : Icons.radio_button_unchecked,
                     size: 20.r,
-                    color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
+                    color: isSelected
+                        ? scheme.primary
+                        : scheme.onSurfaceVariant,
                   ),
                 ],
               ),

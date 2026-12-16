@@ -39,7 +39,8 @@ enum CustomerNotificationKind {
     if (normalized.contains('BOOKING') && normalized.contains('CANCEL')) {
       return CustomerNotificationKind.bookingCancelled;
     }
-    if (normalized.contains('ORDER')) return CustomerNotificationKind.orderStatus;
+    if (normalized.contains('ORDER'))
+      return CustomerNotificationKind.orderStatus;
     if (normalized.contains('FAVORITE') || normalized.contains('INVITE')) {
       return CustomerNotificationKind.favorite;
     }

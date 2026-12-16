@@ -20,7 +20,8 @@ final List<RouteBase> customerHomeServiceRoutes = [
   ),
   GoRoute(
     path: Routes.customerHomeServiceShopListScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<HomeServiceShopListArgs>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<HomeServiceShopListArgs>(state),
     builder: (_, state) => BlocProvider.value(
       value: homeServiceShopsCubit,
       child: HomeServiceShopListScreen(

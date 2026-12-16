@@ -44,7 +44,10 @@ class HomeServiceRequestInfoCard extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(fontSize: 12.sp, color: context.colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           Expanded(

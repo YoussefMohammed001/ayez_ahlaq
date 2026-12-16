@@ -4,6 +4,7 @@ import '../../domain/entities/storefront_delivery_settings.dart';
 import '../../domain/repos/i_barber_storefront_delivery_repo.dart';
 import '../apis/barber_storefront_delivery_api.dart';
 import '../models/storefront_delivery_settings_model.dart';
+import '../../../../../../core/error/safe_either.dart';
 
 class BarberStorefrontDeliveryRepo implements IBarberStorefrontDeliveryRepo {
   final BarberStorefrontDeliveryApi _api;
@@ -13,7 +14,7 @@ class BarberStorefrontDeliveryRepo implements IBarberStorefrontDeliveryRepo {
   @override
   Future<Either<Failure, StorefrontDeliverySettings>> getDelivery() async {
     final result = await _api.getDelivery();
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
@@ -23,7 +24,7 @@ class BarberStorefrontDeliveryRepo implements IBarberStorefrontDeliveryRepo {
     final result = await _api.updateDelivery(
       StorefrontDeliverySettingsModel.toJson(settings),
     );
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   StorefrontDeliverySettings _mapOne(dynamic response) {

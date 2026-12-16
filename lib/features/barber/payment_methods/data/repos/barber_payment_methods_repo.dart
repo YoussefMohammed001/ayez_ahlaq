@@ -4,6 +4,7 @@ import '../../../../../shared/payment_methods/payment_method.dart';
 import '../../../../../shared/payment_methods/payment_method_model.dart';
 import '../../domain/repos/i_barber_payment_methods_repo.dart';
 import '../apis/barber_payment_methods_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberPaymentMethodsRepo implements IBarberPaymentMethodsRepo {
   final BarberPaymentMethodsApi _api;
@@ -14,7 +15,7 @@ class BarberPaymentMethodsRepo implements IBarberPaymentMethodsRepo {
   Future<Either<Failure, List<PaymentMethod>>>
   getEnabledPaymentMethods() async {
     final result = await _api.getEnabledPaymentMethods();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   List<PaymentMethod> _mapMany(dynamic response) {

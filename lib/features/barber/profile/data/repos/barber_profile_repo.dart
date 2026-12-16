@@ -8,6 +8,7 @@ import '../../domain/repos/i_barber_profile_repo.dart';
 import '../apis/barber_profile_api.dart';
 import '../local/barber_profile_image_cache.dart';
 import '../models/barber_profile_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberProfileRepo implements IBarberProfileRepo {
   final BarberProfileApi _api;
@@ -19,7 +20,7 @@ class BarberProfileRepo implements IBarberProfileRepo {
   @override
   Future<Either<Failure, BarberProfile>> getProfile() async {
     final result = await _api.getProfile();
-    return result.flatMap(_mapProfile);
+    return result.flatMapSafe(_mapProfile);
   }
 
   @override
@@ -33,13 +34,13 @@ class BarberProfileRepo implements IBarberProfileRepo {
       'longitude': longitude,
       'address': address,
     });
-    return result.flatMap(_mapProfile);
+    return result.flatMapSafe(_mapProfile);
   }
 
   @override
   Future<Either<Failure, BarberProfile>> updateServesClients(bool value) async {
     final result = await _api.updateServesClients(value);
-    return result.flatMap(_mapProfile);
+    return result.flatMapSafe(_mapProfile);
   }
 
   @override
@@ -48,7 +49,7 @@ class BarberProfileRepo implements IBarberProfileRepo {
     String newPassword,
   ) async {
     final result = await _api.changePassword(currentPassword, newPassword);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -57,13 +58,13 @@ class BarberProfileRepo implements IBarberProfileRepo {
 
     await result.fold((_) async {}, (_) => _localDataSource.clearSession());
 
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, Unit>> uploadProfileImage(String filePath) async {
     final result = await _api.uploadProfileImage(filePath);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
@@ -72,7 +73,7 @@ class BarberProfileRepo implements IBarberProfileRepo {
   @override
   Future<Either<Failure, Uint8List>> getProfileImage() async {
     final result = await _api.getProfileImage();
-    final bytes = result.map(
+    final bytes = result.mapSafe(
       (data) => Uint8List.fromList(data as List<int>),
     );
 
@@ -85,7 +86,7 @@ class BarberProfileRepo implements IBarberProfileRepo {
   Future<Either<Failure, Unit>> deleteProfileImage() async {
     final result = await _api.deleteProfileImage();
     await result.fold((_) async {}, (_) => _imageCache.clear());
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   Either<Failure, BarberProfile> _mapProfile(dynamic response) {

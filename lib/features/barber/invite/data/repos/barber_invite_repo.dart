@@ -5,6 +5,7 @@ import '../../domain/entities/barber_invite.dart';
 import '../../domain/repos/i_barber_invite_repo.dart';
 import '../apis/barber_invite_api.dart';
 import '../models/barber_invite_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberInviteRepo implements IBarberInviteRepo {
   final BarberInviteApi _api;
@@ -14,13 +15,13 @@ class BarberInviteRepo implements IBarberInviteRepo {
   @override
   Future<Either<Failure, BarberInvite>> getInvite() async {
     final result = await _api.getInvite();
-    return result.flatMap(_mapInvite);
+    return result.flatMapSafe(_mapInvite);
   }
 
   @override
   Future<Either<Failure, BarberInvite>> regenerateInvite() async {
     final result = await _api.regenerateInvite();
-    return result.flatMap(_mapInvite);
+    return result.flatMapSafe(_mapInvite);
   }
 
   Either<Failure, BarberInvite> _mapInvite(dynamic response) {

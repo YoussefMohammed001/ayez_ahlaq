@@ -65,58 +65,63 @@ class _MerchantBroadcastListScreenState
           onPressed: _openCreate,
         ),
       ),
-      body: BlocConsumer<MerchantBroadcastListCubit, MerchantBroadcastListState>(
-        listenWhen: (previous, current) =>
-            current.status == MerchantBroadcastListStatus.success &&
-            current.errorMessage != null &&
-            current.errorMessage != previous.errorMessage,
-        listener: (context, state) => showError(state.errorMessage!),
-        builder: (context, state) {
-          if (state.status == MerchantBroadcastListStatus.loading) {
-            return const ListSkeleton();
-          }
+      body:
+          BlocConsumer<MerchantBroadcastListCubit, MerchantBroadcastListState>(
+            listenWhen: (previous, current) =>
+                current.status == MerchantBroadcastListStatus.success &&
+                current.errorMessage != null &&
+                current.errorMessage != previous.errorMessage,
+            listener: (context, state) => showError(state.errorMessage!),
+            builder: (context, state) {
+              if (state.status == MerchantBroadcastListStatus.loading) {
+                return const ListSkeleton();
+              }
 
-          if (state.status == MerchantBroadcastListStatus.failure) {
-            return AppErrorState(
-              message: state.errorMessage,
-              onRetry: () =>
-                  context.read<MerchantBroadcastListCubit>().loadBroadcasts(),
-            );
-          }
+              if (state.status == MerchantBroadcastListStatus.failure) {
+                return AppErrorState(
+                  message: state.errorMessage,
+                  onRetry: () => context
+                      .read<MerchantBroadcastListCubit>()
+                      .loadBroadcasts(),
+                );
+              }
 
-          if (state.broadcasts.isEmpty) {
-            return AppEmptyState(
-              icon: Icons.campaign_outlined,
-              title: S().broadcastListEmpty,
-            );
-          }
+              if (state.broadcasts.isEmpty) {
+                return AppEmptyState(
+                  icon: Icons.campaign_outlined,
+                  title: S().broadcastListEmpty,
+                );
+              }
 
-          return RefreshIndicator(
-            onRefresh: () =>
-                context.read<MerchantBroadcastListCubit>().loadBroadcasts(),
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
-              itemCount: state.broadcasts.length +
-                  (state.status == MerchantBroadcastListStatus.loadingMore
-                      ? 1
-                      : 0),
-              itemBuilder: (_, index) {
-                if (index >= state.broadcasts.length) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.h),
-                    child: const Center(
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  );
-                }
+              return RefreshIndicator(
+                onRefresh: () =>
+                    context.read<MerchantBroadcastListCubit>().loadBroadcasts(),
+                child: ListView.builder(
+                  controller: _scrollController,
+                  padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
+                  itemCount:
+                      state.broadcasts.length +
+                      (state.status == MerchantBroadcastListStatus.loadingMore
+                          ? 1
+                          : 0),
+                  itemBuilder: (_, index) {
+                    if (index >= state.broadcasts.length) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16.h),
+                        child: const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      );
+                    }
 
-                return MerchantBroadcastRow(broadcast: state.broadcasts[index]);
-              },
-            ),
-          );
-        },
-      ),
+                    return MerchantBroadcastRow(
+                      broadcast: state.broadcasts[index],
+                    );
+                  },
+                ),
+              );
+            },
+          ),
     );
   }
 }

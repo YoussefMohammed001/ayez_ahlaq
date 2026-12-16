@@ -56,7 +56,12 @@ void main() {
           'barberId': 1,
           'slots': ['10:00:00'],
           'windows': [
-            {'from': '10:00:00', 'to': '22:00:00', 'minutes': 720, 'fits': true},
+            {
+              'from': '10:00:00',
+              'to': '22:00:00',
+              'minutes': 720,
+              'fits': true,
+            },
           ],
         },
       ],

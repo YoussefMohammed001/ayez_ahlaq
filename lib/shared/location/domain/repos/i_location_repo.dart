@@ -11,6 +11,7 @@ abstract class ILocationRepo {
 
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   });
 
   Future<void> openSettings(LocationAvailability availability);

@@ -19,8 +19,8 @@ class AppErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isOffline = message == S().noInternet ||
-        message == S().noInternetConnection;
+    final isOffline =
+        message == S().noInternet || message == S().noInternetConnection;
 
     return AppStateView(
       icon: isOffline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,

@@ -31,7 +31,8 @@ final List<RouteBase> customerStoreRoutes = [
   ),
   GoRoute(
     path: Routes.customerStoreProductDetailsScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<StoreProductDetailsArgs>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<StoreProductDetailsArgs>(state),
     builder: (_, state) => BlocProvider.value(
       value: customerStoreCartCubit,
       child: StoreCartBusyScope(
@@ -43,7 +44,10 @@ final List<RouteBase> customerStoreRoutes = [
   ),
   GoRoute(
     path: Routes.customerStoreFeedProductDetailsScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<customer_feed.StoreFeedProductDetailsArgs>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<
+          customer_feed.StoreFeedProductDetailsArgs
+        >(state),
     builder: (_, state) => BlocProvider.value(
       value: customerStoreCartCubit,
       child: StoreCartBusyScope(
@@ -72,7 +76,8 @@ final List<RouteBase> customerStoreRoutes = [
   ),
   GoRoute(
     path: Routes.customerStoreOrderDetailScreen,
-    redirect: (_, state) => redirectToSplashUnlessExtraIs<customer_store.StoreOrder>(state),
+    redirect: (_, state) =>
+        redirectToSplashUnlessExtraIs<customer_store.StoreOrder>(state),
     builder: (_, state) => BlocProvider.value(
       value: customerStoreOrdersCubit,
       child: customer_store.StoreOrderDetailsScreen(

@@ -37,11 +37,19 @@ class BillConfirmDialog extends StatelessWidget {
     );
     final addonsTotal = addons.fold<int>(
       0,
-      (sum, addon) => sum + (addon.lineTotal ?? (addon.price ?? 0) * addon.quantity),
+      (sum, addon) =>
+          sum + (addon.lineTotal ?? (addon.price ?? 0) * addon.quantity),
     );
-    final adjustmentsTotal = adjustments.fold<int>(0, (sum, a) => sum + a.amount);
+    final adjustmentsTotal = adjustments.fold<int>(
+      0,
+      (sum, a) => sum + a.amount,
+    );
     final newTotal =
-        booking.basePrice + booking.styleDelta + drinksTotal + addonsTotal + adjustmentsTotal;
+        booking.basePrice +
+        booking.styleDelta +
+        drinksTotal +
+        addonsTotal +
+        adjustmentsTotal;
 
     final result = await showDialog<bool>(
       context: context,
@@ -79,15 +87,25 @@ class BillConfirmDialog extends StatelessWidget {
               style: font12w400.copyWith(color: scheme.onSurfaceVariant),
             ),
             SizedBox(height: 16.h),
-            BillConfirmLineList(drinks: drinks, addons: addons, adjustments: adjustments),
+            BillConfirmLineList(
+              drinks: drinks,
+              addons: addons,
+              adjustments: adjustments,
+            ),
             Divider(height: 24.h, color: scheme.outline),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(S().confirmBillNewTotal, style: font14w600.copyWith(color: scheme.onSurface)),
+                Text(
+                  S().confirmBillNewTotal,
+                  style: font14w600.copyWith(color: scheme.onSurface),
+                ),
                 Text(
                   S().currencyEgp(newTotal),
-                  style: font13w700.copyWith(color: context.semantic.accentSoft, fontSize: 16.sp),
+                  style: font13w700.copyWith(
+                    color: context.semantic.accentSoft,
+                    fontSize: 16.sp,
+                  ),
                 ),
               ],
             ),
@@ -119,7 +137,11 @@ class BillConfirmDialog extends StatelessWidget {
         onPressed: () => Navigator.of(context).pop(false),
         child: Text(
           S().cancel,
-          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurfaceVariant),
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w700,
+            color: scheme.onSurfaceVariant,
+          ),
         ),
       ),
     );
@@ -131,12 +153,18 @@ class BillConfirmDialog extends StatelessWidget {
       child: TextButton(
         style: TextButton.styleFrom(
           backgroundColor: context.colorScheme.primary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
         ),
         onPressed: () => Navigator.of(context).pop(true),
         child: Text(
           S().confirmBillSave,
-          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.surfaceContainerLowest),
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w700,
+            color: scheme.surfaceContainerLowest,
+          ),
         ),
       ),
     );

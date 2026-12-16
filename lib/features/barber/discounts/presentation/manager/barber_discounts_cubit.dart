@@ -29,14 +29,18 @@ class BarberDiscountsCubit extends Cubit<BarberDiscountsState> {
     final result = await _getDiscounts();
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: BarberDiscountsStatus.failure,
-        errorMessage: failure.message,
-      )),
-      (discounts) => emit(state.copyWith(
-        status: BarberDiscountsStatus.success,
-        discounts: discounts,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: BarberDiscountsStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (discounts) => emit(
+        state.copyWith(
+          status: BarberDiscountsStatus.success,
+          discounts: discounts,
+        ),
+      ),
     );
   }
 
@@ -45,11 +49,13 @@ class BarberDiscountsCubit extends Cubit<BarberDiscountsState> {
 
     return result.fold((failure) => null, (discount) {
       final exists = state.discounts.any((d) => d.id == id);
-      emit(state.copyWith(
-        discounts: exists
-            ? state.discounts.map((d) => d.id == id ? discount : d).toList()
-            : [...state.discounts, discount],
-      ));
+      emit(
+        state.copyWith(
+          discounts: exists
+              ? state.discounts.map((d) => d.id == id ? discount : d).toList()
+              : [...state.discounts, discount],
+        ),
+      );
       return discount;
     });
   }
@@ -61,14 +67,18 @@ class BarberDiscountsCubit extends Cubit<BarberDiscountsState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (discount) {
-        emit(state.copyWith(
-          isSubmitting: false,
-          discounts: [discount, ...state.discounts],
-        ));
+        emit(
+          state.copyWith(
+            isSubmitting: false,
+            discounts: [discount, ...state.discounts],
+          ),
+        );
         return true;
       },
     );
@@ -81,14 +91,20 @@ class BarberDiscountsCubit extends Cubit<BarberDiscountsState> {
 
     return result.fold(
       (failure) {
-        emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(isSubmitting: false, errorMessage: failure.message),
+        );
         return false;
       },
       (discount) {
-        emit(state.copyWith(
-          isSubmitting: false,
-          discounts: state.discounts.map((d) => d.id == discount.id ? discount : d).toList(),
-        ));
+        emit(
+          state.copyWith(
+            isSubmitting: false,
+            discounts: state.discounts
+                .map((d) => d.id == discount.id ? discount : d)
+                .toList(),
+          ),
+        );
         return true;
       },
     );

@@ -1,7 +1,13 @@
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/broadcast.dart';
 
-enum MerchantBroadcastListStatus { initial, loading, loadingMore, success, failure }
+enum MerchantBroadcastListStatus {
+  initial,
+  loading,
+  loadingMore,
+  success,
+  failure,
+}
 
 class MerchantBroadcastListState extends Equatable {
   final MerchantBroadcastListStatus status;

@@ -19,8 +19,9 @@ class StoreOrdersState extends Equatable {
     this.cancellingId,
   });
 
-  List<StoreOrder> get visibleOrders =>
-      filter == null ? orders : orders.where((o) => o.status == filter).toList();
+  List<StoreOrder> get visibleOrders => filter == null
+      ? orders
+      : orders.where((o) => o.status == filter).toList();
 
   StoreOrdersState copyWith({
     StoreOrdersStatus? status,
@@ -36,10 +37,18 @@ class StoreOrdersState extends Equatable {
       orders: orders ?? this.orders,
       filter: clearFilter ? null : (filter ?? this.filter),
       errorMessage: errorMessage,
-      cancellingId: clearCancellingId ? null : (cancellingId ?? this.cancellingId),
+      cancellingId: clearCancellingId
+          ? null
+          : (cancellingId ?? this.cancellingId),
     );
   }
 
   @override
-  List<Object?> get props => [status, orders, filter, errorMessage, cancellingId];
+  List<Object?> get props => [
+    status,
+    orders,
+    filter,
+    errorMessage,
+    cancellingId,
+  ];
 }

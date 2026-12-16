@@ -4,6 +4,7 @@ import '../../../../../shared/sponsorship/sponsorship.dart';
 import '../../../../../shared/sponsorship/sponsorship_model.dart';
 import '../../domain/repos/i_barber_sponsorship_repo.dart';
 import '../apis/barber_sponsorship_api.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberSponsorshipRepo implements IBarberSponsorshipRepo {
   final BarberSponsorshipApi _api;
@@ -13,13 +14,13 @@ class BarberSponsorshipRepo implements IBarberSponsorshipRepo {
   @override
   Future<Either<Failure, Sponsorship>> getSponsorship() async {
     final result = await _api.getSponsorship();
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Sponsorship>> buySponsorship() async {
     final result = await _api.buySponsorship();
-    return result.map(_mapOne);
+    return result.mapSafe(_mapOne);
   }
 
   Sponsorship _mapOne(dynamic response) {

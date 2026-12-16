@@ -41,7 +41,10 @@ class _StoreProductsScreenState extends State<StoreProductsScreen> {
   void _openProductDetails(int productId) {
     context.push(
       Routes.customerStoreProductDetailsScreen,
-      extra: StoreProductDetailsArgs(shopId: widget.shopId, productId: productId),
+      extra: StoreProductDetailsArgs(
+        shopId: widget.shopId,
+        productId: productId,
+      ),
     );
   }
 
@@ -69,7 +72,8 @@ class _StoreProductsScreenState extends State<StoreProductsScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<StoreCartCubit, StoreCartState>(
       listenWhen: (previous, current) =>
-          current.errorMessage != null && current.errorMessage != previous.errorMessage,
+          current.errorMessage != null &&
+          current.errorMessage != previous.errorMessage,
       listener: (context, state) => showError(state.errorMessage!),
       builder: (context, state) {
         final cubit = context.read<StoreCartCubit>();
@@ -82,12 +86,14 @@ class _StoreProductsScreenState extends State<StoreProductsScreen> {
                 ? null
                 : CartIconButton(
                     itemCount: state.cart.itemCount,
-                    onPressed: () => context.push(Routes.customerStoreCartScreen),
+                    onPressed: () =>
+                        context.push(Routes.customerStoreCartScreen),
                   ),
           ),
           body: Column(
             children: [
-              if (storefront != null) StoreFiltersBar(searchController: _searchController),
+              if (storefront != null)
+                StoreFiltersBar(searchController: _searchController),
               Expanded(
                 child: StoreProductsList(
                   shopId: widget.shopId,
@@ -103,5 +109,4 @@ class _StoreProductsScreenState extends State<StoreProductsScreen> {
       },
     );
   }
-
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../shared/rating_target.dart';
+import '../../domain/entities/customer_booking.dart';
 import '../../domain/use_cases/cancel_booking_use_case.dart';
 import '../../domain/use_cases/get_booking_use_case.dart';
 import '../../domain/use_cases/rate_booking_use_case.dart';
@@ -37,6 +38,10 @@ class BookingDetailCubit extends Cubit<BookingDetailState> {
         state.copyWith(status: BookingDetailStatus.success, booking: booking),
       ),
     );
+  }
+
+  void applyBooking(CustomerBooking booking) {
+    emit(state.copyWith(booking: booking));
   }
 
   Future<bool> cancelBooking(int id) async {

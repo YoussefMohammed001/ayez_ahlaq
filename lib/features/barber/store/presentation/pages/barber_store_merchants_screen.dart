@@ -17,10 +17,12 @@ class BarberStoreMerchantsScreen extends StatefulWidget {
   const BarberStoreMerchantsScreen({super.key});
 
   @override
-  State<BarberStoreMerchantsScreen> createState() => _BarberStoreMerchantsScreenState();
+  State<BarberStoreMerchantsScreen> createState() =>
+      _BarberStoreMerchantsScreenState();
 }
 
-class _BarberStoreMerchantsScreenState extends State<BarberStoreMerchantsScreen> {
+class _BarberStoreMerchantsScreenState
+    extends State<BarberStoreMerchantsScreen> {
   @override
   void initState() {
     super.initState();
@@ -34,11 +36,13 @@ class _BarberStoreMerchantsScreenState extends State<BarberStoreMerchantsScreen>
         builder: (context, state) {
           final cubit = context.read<BarberStoreMerchantsCubit>();
 
-          if (state.status == BarberStoreMerchantsStatus.loading && state.merchants.isEmpty) {
+          if (state.status == BarberStoreMerchantsStatus.loading &&
+              state.merchants.isEmpty) {
             return const ListSkeleton();
           }
 
-          if (state.status == BarberStoreMerchantsStatus.failure && state.merchants.isEmpty) {
+          if (state.status == BarberStoreMerchantsStatus.failure &&
+              state.merchants.isEmpty) {
             return RefreshableStateView(
               onRefresh: () => cubit.loadMerchants(force: true),
               child: AppErrorState(
@@ -68,7 +72,10 @@ class _BarberStoreMerchantsScreenState extends State<BarberStoreMerchantsScreen>
                 final merchant = state.merchants[index];
                 return StoreMerchantRow(
                   merchant: merchant,
-                  onTap: () => context.push(Routes.barberStoreProductsScreen, extra: merchant),
+                  onTap: () => context.push(
+                    Routes.barberStoreProductsScreen,
+                    extra: merchant,
+                  ),
                 );
               },
             ),

@@ -6,6 +6,7 @@ import '../../domain/repos/i_barber_storefront_categories_repo.dart';
 import '../apis/barber_storefront_categories_api.dart';
 import '../models/storefront_category_model.dart';
 import '../requests/storefront_category_form_request.dart';
+import '../../../../../../core/error/safe_either.dart';
 
 class BarberStorefrontCategoriesRepo
     implements IBarberStorefrontCategoriesRepo {
@@ -17,13 +18,13 @@ class BarberStorefrontCategoriesRepo
   Future<Either<Failure, List<StorefrontCategory>>>
   getAssignableCategories() async {
     final result = await _api.getAssignableCategories();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
   Future<Either<Failure, List<StorefrontCategory>>> getOwnCategories() async {
     final result = await _api.getOwnCategories();
-    return result.map(_mapList);
+    return result.mapSafe(_mapList);
   }
 
   @override
@@ -31,7 +32,7 @@ class BarberStorefrontCategoriesRepo
     StorefrontCategoryFormRequest request,
   ) async {
     final result = await _api.createCategory(request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -40,13 +41,13 @@ class BarberStorefrontCategoriesRepo
     StorefrontCategoryFormRequest request,
   ) async {
     final result = await _api.updateCategory(id, request);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteCategory(int id) async {
     final result = await _api.deleteCategory(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<StorefrontCategory> _mapList(dynamic response) {

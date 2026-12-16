@@ -6,6 +6,11 @@ class GetCurrentLocationUseCase {
 
   GetCurrentLocationUseCase(this._repo);
 
-  Future<DeviceLocationResult> call({bool requestPermission = true}) =>
-      _repo.currentLocation(requestPermission: requestPermission);
+  Future<DeviceLocationResult> call({
+    bool requestPermission = true,
+    bool precise = false,
+  }) => _repo.currentLocation(
+    requestPermission: requestPermission,
+    precise: precise,
+  );
 }

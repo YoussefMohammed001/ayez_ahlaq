@@ -34,8 +34,7 @@ class EditHomeServicePriceSheet extends StatefulWidget {
       _EditHomeServicePriceSheetState();
 }
 
-class _EditHomeServicePriceSheetState
-    extends State<EditHomeServicePriceSheet> {
+class _EditHomeServicePriceSheetState extends State<EditHomeServicePriceSheet> {
   late List<HomeServiceRequestAdjustment> _adjustments;
 
   @override
@@ -45,8 +44,9 @@ class _EditHomeServicePriceSheetState
   }
 
   Future<void> _submit() async {
-    final adjustments =
-        _adjustments.where((a) => a.label.isNotEmpty || a.amount != 0).toList();
+    final adjustments = _adjustments
+        .where((a) => a.label.isNotEmpty || a.amount != 0)
+        .toList();
 
     if (adjustments.isEmpty) {
       showError(S().addAtLeastOneAdjustment);

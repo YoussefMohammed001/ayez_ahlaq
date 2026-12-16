@@ -77,6 +77,9 @@ class AppStateView extends StatelessWidget {
       child: content,
     );
 
-    return SizedBox(width: double.infinity, child: Center(child: padded));
+    return SizedBox(
+      width: double.infinity,
+      child: Center(child: padded),
+    );
   }
 }

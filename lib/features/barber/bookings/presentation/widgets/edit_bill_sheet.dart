@@ -33,7 +33,9 @@ class EditBillSheet extends StatefulWidget {
       builder: (_) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: context.read<BookingsCubit>()),
-          BlocProvider.value(value: SessionScope.cubit<BarberDrinksCubit>()..loadDrinks()),
+          BlocProvider.value(
+            value: SessionScope.cubit<BarberDrinksCubit>()..loadDrinks(),
+          ),
         ],
         child: EditBillSheet(booking: booking),
       ),
@@ -109,9 +111,7 @@ class _EditBillSheetState extends State<EditBillSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
         decoration: BoxDecoration(

@@ -59,6 +59,36 @@ class S {
     return Intl.message('OK', name: 'ok', desc: '', args: []);
   }
 
+  /// `Adjust the photo`
+  String get cropPhotoTitle {
+    return Intl.message(
+      'Adjust the photo',
+      name: 'cropPhotoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drag the frame and resize it from the corners`
+  String get cropPhotoHint {
+    return Intl.message(
+      'Drag the frame and resize it from the corners',
+      name: 'cropPhotoHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customers will see your photo inside a circle`
+  String get cropPhotoCircleHint {
+    return Intl.message(
+      'Customers will see your photo inside a circle',
+      name: 'cropPhotoCircleHint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Cancel`
   String get cancel {
     return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
@@ -4447,6 +4477,91 @@ class S {
     );
   }
 
+  /// `Contact the shop`
+  String get orderContactShopTitle {
+    return Intl.message(
+      'Contact the shop',
+      name: 'orderContactShopTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shop address`
+  String get orderShopAddressLabel {
+    return Intl.message(
+      'Shop address',
+      name: 'orderShopAddressLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shop phone`
+  String get orderShopPhoneLabel {
+    return Intl.message(
+      'Shop phone',
+      name: 'orderShopPhoneLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Barber phone: {name}`
+  String orderBarberPhoneLabel(String name) {
+    return Intl.message(
+      'Barber phone: $name',
+      name: 'orderBarberPhoneLabel',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Call`
+  String get contactCallAction {
+    return Intl.message('Call', name: 'contactCallAction', desc: '', args: []);
+  }
+
+  /// `Could not open the dialer`
+  String get contactCallError {
+    return Intl.message(
+      'Could not open the dialer',
+      name: 'contactCallError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact the customer`
+  String get contactCustomerTitle {
+    return Intl.message(
+      'Contact the customer',
+      name: 'contactCustomerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open in Google Maps`
+  String get contactMapAction {
+    return Intl.message(
+      'Open in Google Maps',
+      name: 'contactMapAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not open maps`
+  String get contactMapError {
+    return Intl.message(
+      'Could not open maps',
+      name: 'contactMapError',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Order details`
   String get orderInfoTitle {
     return Intl.message(
@@ -6454,6 +6569,16 @@ class S {
   /// `Retry`
   String get retry {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `The server is not responding right now. Please try again.`
+  String get requestFailedRetry {
+    return Intl.message(
+      'The server is not responding right now. Please try again.',
+      name: 'requestFailedRetry',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `All`
@@ -14352,6 +14477,66 @@ class S {
       name: 'imagesCount',
       desc: '',
       args: [count],
+    );
+  }
+
+  /// `Change appointment`
+  String get rescheduleBooking {
+    return Intl.message(
+      'Change appointment',
+      name: 'rescheduleBooking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm appointment change`
+  String get confirmReschedule {
+    return Intl.message(
+      'Confirm appointment change',
+      name: 'confirmReschedule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do you want to move your booking to the new time?`
+  String get confirmRescheduleMessage {
+    return Intl.message(
+      'Do you want to move your booking to the new time?',
+      name: 'confirmRescheduleMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current appointment`
+  String get currentAppointment {
+    return Intl.message(
+      'Current appointment',
+      name: 'currentAppointment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New appointment`
+  String get newAppointment {
+    return Intl.message(
+      'New appointment',
+      name: 'newAppointment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your booking was rescheduled successfully`
+  String get rescheduleSuccess {
+    return Intl.message(
+      'Your booking was rescheduled successfully',
+      name: 'rescheduleSuccess',
+      desc: '',
+      args: [],
     );
   }
 }

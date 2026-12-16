@@ -46,7 +46,8 @@ class BarberStoreCartState extends Equatable {
   bool get isDelivery => fulfillmentType == FulfillmentType.delivery;
 
   FulfillmentType? resolvedFulfillmentType(Cart nextCart) {
-    if (!nextCart.deliveryOffered && fulfillmentType == FulfillmentType.delivery) {
+    if (!nextCart.deliveryOffered &&
+        fulfillmentType == FulfillmentType.delivery) {
       return FulfillmentType.pickupAtBranch;
     }
     return fulfillmentType;

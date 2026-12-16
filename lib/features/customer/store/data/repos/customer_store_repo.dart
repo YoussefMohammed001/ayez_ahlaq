@@ -9,6 +9,7 @@ import '../apis/customer_store_api.dart';
 import '../models/shop_storefront_model.dart';
 import '../models/store_cart_model.dart';
 import '../models/store_order_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class CustomerStoreRepo implements ICustomerStoreRepo {
   final CustomerStoreApi _api;
@@ -18,16 +19,17 @@ class CustomerStoreRepo implements ICustomerStoreRepo {
   @override
   Future<Either<Failure, ShopStorefront>> getStorefront(int shopId) async {
     final result = await _api.getStorefront(shopId);
-    return result.map(
-      (response) =>
-          ShopStorefrontModel.fromJson(response['data'] as Map<String, dynamic>),
+    return result.mapSafe(
+      (response) => ShopStorefrontModel.fromJson(
+        response['data'] as Map<String, dynamic>,
+      ),
     );
   }
 
   @override
   Future<Either<Failure, StoreCart>> getCart() async {
     final result = await _api.getCart();
-    return result.map(_mapCart);
+    return result.mapSafe(_mapCart);
   }
 
   @override
@@ -39,7 +41,7 @@ class CustomerStoreRepo implements ICustomerStoreRepo {
           .map((e) => {'productId': e.key, 'quantity': e.value})
           .toList(),
     });
-    return result.map(_mapCart);
+    return result.mapSafe(_mapCart);
   }
 
   @override
@@ -69,7 +71,9 @@ class CustomerStoreRepo implements ICustomerStoreRepo {
     final result = await _api.getOrders();
     return result.map<List<StoreOrder>>(
       (response) => (response['data'] as List<dynamic>? ?? [])
-          .map<StoreOrder>((e) => StoreOrderModel.fromJson(e as Map<String, dynamic>))
+          .map<StoreOrder>(
+            (e) => StoreOrderModel.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
     );
   }
@@ -77,13 +81,13 @@ class CustomerStoreRepo implements ICustomerStoreRepo {
   @override
   Future<Either<Failure, StoreOrder>> getOrder(int id) async {
     final result = await _api.getOrder(id);
-    return result.map(_mapOrder);
+    return result.mapSafe(_mapOrder);
   }
 
   @override
   Future<Either<Failure, StoreOrder>> cancelOrder(int id) async {
     final result = await _api.cancelOrder(id);
-    return result.map(_mapOrder);
+    return result.mapSafe(_mapOrder);
   }
 
   StoreCart _mapCart(dynamic response) {

@@ -84,8 +84,9 @@ class MerchantNotificationsCubit extends Cubit<MerchantNotificationsState> {
       (_) {},
       (_) => emit(
         state.copyWith(
-          notifications:
-              state.notifications.map((n) => n.copyWith(seen: true)).toList(),
+          notifications: state.notifications
+              .map((n) => n.copyWith(seen: true))
+              .toList(),
           unseenCount: 0,
         ),
       ),
@@ -93,8 +94,7 @@ class MerchantNotificationsCubit extends Cubit<MerchantNotificationsState> {
   }
 
   Future<void> markRead(int id) async {
-    final wasUnseen =
-        state.notifications.any((n) => n.id == id && !n.seen);
+    final wasUnseen = state.notifications.any((n) => n.id == id && !n.seen);
 
     emit(
       state.copyWith(

@@ -7,9 +7,7 @@ class StorefrontDeliverySettingsModel extends StorefrontDeliverySettings {
     super.freeOver,
   });
 
-  factory StorefrontDeliverySettingsModel.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory StorefrontDeliverySettingsModel.fromJson(Map<String, dynamic> json) {
     return StorefrontDeliverySettingsModel(
       offered: json['offered'] as bool? ?? false,
       fee: (json['fee'] as num?)?.toInt() ?? 0,

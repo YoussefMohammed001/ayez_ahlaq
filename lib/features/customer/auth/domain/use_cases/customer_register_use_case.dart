@@ -9,6 +9,7 @@ class CustomerRegisterUseCase {
 
   CustomerRegisterUseCase(this._repo);
 
-  Future<Either<Failure, RegisterOutcome>> call(CustomerRegisterRequest request) =>
-      _repo.register(request);
+  Future<Either<Failure, RegisterOutcome>> call(
+    CustomerRegisterRequest request,
+  ) => _repo.register(request);
 }

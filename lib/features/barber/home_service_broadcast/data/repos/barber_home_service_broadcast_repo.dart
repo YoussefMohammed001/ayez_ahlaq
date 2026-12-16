@@ -5,8 +5,10 @@ import '../../domain/entities/home_service_broadcast.dart';
 import '../../domain/repos/i_barber_home_service_broadcast_repo.dart';
 import '../apis/barber_home_service_broadcast_api.dart';
 import '../models/home_service_broadcast_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
-class BarberHomeServiceBroadcastRepo implements IBarberHomeServiceBroadcastRepo {
+class BarberHomeServiceBroadcastRepo
+    implements IBarberHomeServiceBroadcastRepo {
   final BarberHomeServiceBroadcastApi _api;
 
   BarberHomeServiceBroadcastRepo(this._api);
@@ -14,7 +16,7 @@ class BarberHomeServiceBroadcastRepo implements IBarberHomeServiceBroadcastRepo 
   @override
   Future<Either<Failure, List<HomeServiceBroadcast>>> getBroadcasts() async {
     final result = await _api.getBroadcasts();
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
@@ -22,19 +24,19 @@ class BarberHomeServiceBroadcastRepo implements IBarberHomeServiceBroadcastRepo 
     int requestId,
   ) async {
     final result = await _api.getBroadcastForRequest(requestId);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> accept(int candidateId) async {
     final result = await _api.accept(candidateId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, Unit>> reject(int candidateId) async {
     final result = await _api.reject(candidateId);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   List<HomeServiceBroadcast> _mapMany(dynamic response) {

@@ -31,7 +31,9 @@ class _WalkInDrinksFieldState extends State<WalkInDrinksField> {
   }
 
   void _setQuantity(Drink drink, int quantity) {
-    final next = widget.drinks.value.where((d) => d.drinkId != drink.id).toList();
+    final next = widget.drinks.value
+        .where((d) => d.drinkId != drink.id)
+        .toList();
     if (quantity > 0) {
       next.add(
         BookingDrink(
@@ -64,8 +66,9 @@ class _WalkInDrinksFieldState extends State<WalkInDrinksField> {
                     label: drink.name ?? '',
                     quantity: drink.quantity,
                     price: drink.price ?? 0,
-                    onRemove: () => widget.drinks.value =
-                        selected.where((d) => d.drinkId != drink.drinkId).toList(),
+                    onRemove: () => widget.drinks.value = selected
+                        .where((d) => d.drinkId != drink.drinkId)
+                        .toList(),
                   ),
               ],
               onTap: () => QuantityPickerSheet.show<Drink>(

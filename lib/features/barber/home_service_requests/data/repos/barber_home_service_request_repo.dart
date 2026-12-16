@@ -8,6 +8,7 @@ import '../../domain/repos/i_barber_home_service_request_repo.dart';
 import '../apis/barber_home_service_request_api.dart';
 import '../models/home_service_request_adjustment_model.dart';
 import '../models/home_service_request_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberHomeServiceRequestRepo implements IBarberHomeServiceRequestRepo {
   final BarberHomeServiceRequestApi _api;
@@ -19,13 +20,13 @@ class BarberHomeServiceRequestRepo implements IBarberHomeServiceRequestRepo {
     HomeServiceRequestStatus? status,
   }) async {
     final result = await _api.getRequests(status: status?.toApi());
-    return result.map(_mapMany);
+    return result.mapSafe(_mapMany);
   }
 
   @override
   Future<Either<Failure, HomeServiceRequest>> getRequest(int id) async {
     final result = await _api.getRequest(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -37,13 +38,13 @@ class BarberHomeServiceRequestRepo implements IBarberHomeServiceRequestRepo {
       id,
       adjustments.map(HomeServiceRequestAdjustmentModel.toJson).toList(),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, HomeServiceRequest>> accept(int id) async {
     final result = await _api.accept(id);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -52,7 +53,7 @@ class BarberHomeServiceRequestRepo implements IBarberHomeServiceRequestRepo {
     String reason,
   ) async {
     final result = await _api.reject(id, reason);
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -61,13 +62,16 @@ class BarberHomeServiceRequestRepo implements IBarberHomeServiceRequestRepo {
     HomeServiceRequestStatus status,
   ) async {
     final result = await _api.updateStatus(id, status.toApi());
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   List<HomeServiceRequest> _mapMany(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => HomeServiceRequestModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) =>
+              HomeServiceRequestModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 

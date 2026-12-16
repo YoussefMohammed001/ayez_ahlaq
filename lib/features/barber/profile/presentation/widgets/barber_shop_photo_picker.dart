@@ -14,7 +14,7 @@ class BarberShopPhotoPicker {
   BarberShopPhotoPicker._();
 
   static Future<void> pickAndUpload(BuildContext context) async {
-    final file = await AppImagePicker.pickSingle();
+    final file = await AppImagePicker.pickSquarePhoto(circleGuide: true);
     if (file == null || !context.mounted) return;
 
     final cubit = context.read<BarberProfileCubit>();
@@ -60,17 +60,15 @@ class _EditPhotoSheet extends StatelessWidget {
             label: S().shopPhotoReplace,
             icon: Icons.photo_camera_outlined,
             selected: false,
-            onTap: () => Navigator.of(
-              context,
-            ).pop(BarberShopPhotoAction.replace),
+            onTap: () =>
+                Navigator.of(context).pop(BarberShopPhotoAction.replace),
           ),
           OptionTile(
             label: S().shopPhotoRemove,
             icon: Icons.delete_outline,
             selected: false,
-            onTap: () => Navigator.of(
-              context,
-            ).pop(BarberShopPhotoAction.remove),
+            onTap: () =>
+                Navigator.of(context).pop(BarberShopPhotoAction.remove),
           ),
         ],
       ),

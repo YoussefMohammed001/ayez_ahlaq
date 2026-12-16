@@ -286,9 +286,7 @@ class NotificationService {
       try {
         switch (UserHelpers.userType) {
           case UserType.merchant:
-            sl<merchant.MarkNotificationClickedUseCase>().call(
-              notificationId,
-            );
+            sl<merchant.MarkNotificationClickedUseCase>().call(notificationId);
             break;
           case UserType.barber:
             sl<barber.MarkNotificationClickedUseCase>().call(notificationId);

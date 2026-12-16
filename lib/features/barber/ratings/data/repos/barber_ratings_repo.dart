@@ -4,6 +4,7 @@ import '../../domain/entities/pending_merchant_rating.dart';
 import '../../domain/repos/i_barber_ratings_repo.dart';
 import '../apis/barber_ratings_api.dart';
 import '../models/pending_merchant_rating_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberRatingsRepo implements IBarberRatingsRepo {
   final BarberRatingsApi _api;
@@ -14,7 +15,7 @@ class BarberRatingsRepo implements IBarberRatingsRepo {
   Future<Either<Failure, PendingMerchantRating?>>
   getPendingMerchantRating() async {
     final result = await _api.getPendingMerchantRating();
-    return result.map(
+    return result.mapSafe(
       (response) =>
           PendingMerchantRatingModel.fromResponseData(response['data']),
     );
@@ -31,6 +32,6 @@ class BarberRatingsRepo implements IBarberRatingsRepo {
       'stars': stars,
       if (note != null) 'note': note,
     });
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 }

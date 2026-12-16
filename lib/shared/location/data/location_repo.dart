@@ -34,6 +34,7 @@ class LocationRepo implements ILocationRepo {
   @override
   Future<DeviceLocationResult> currentLocation({
     required bool requestPermission,
+    bool precise = false,
   }) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
@@ -48,7 +49,9 @@ class LocationRepo implements ILocationRepo {
       final status = _fromPermission(permission);
       if (!status.isAvailable) return DeviceLocationResult(status);
 
-      final point = await _positionSource.resolve();
+      final point = precise
+          ? await _positionSource.resolvePrecise()
+          : await _positionSource.resolve();
       if (point == null) {
         return const DeviceLocationResult(LocationAvailability.unavailable);
       }

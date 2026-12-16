@@ -8,5 +8,6 @@ class GetStorefrontUseCase {
 
   GetStorefrontUseCase(this._repo);
 
-  Future<Either<Failure, ShopStorefront>> call(int shopId) => _repo.getStorefront(shopId);
+  Future<Either<Failure, ShopStorefront>> call(int shopId) =>
+      _repo.getStorefront(shopId);
 }

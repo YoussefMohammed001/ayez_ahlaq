@@ -46,23 +46,33 @@ class StoreFeedProductDetailsScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
         children: [
-          NetworkImageWithAppIconFallback(
-            endPoint: EndPoints.barberStoreProductImage(product.id),
-            width: double.infinity,
-            height: 220.h,
-            borderRadius: BorderRadius.circular(18.r),
+          AspectRatio(
+            aspectRatio: 1,
+            child: NetworkImageWithAppIconFallback(
+              endPoint: EndPoints.barberStoreProductImage(product.id),
+              width: double.infinity,
+              height: double.infinity,
+              borderRadius: BorderRadius.circular(18.r),
+            ),
           ),
           SizedBox(height: 14.h),
           StoreEntityChip(
             name: product.merchantName,
             onTap: merchant == null
                 ? null
-                : () => context.push(Routes.barberStoreProductsScreen, extra: merchant),
+                : () => context.push(
+                    Routes.barberStoreProductsScreen,
+                    extra: merchant,
+                  ),
           ),
           SizedBox(height: 10.h),
           Text(
             product.name,
-            style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: scheme.onSurface),
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w800,
+              color: scheme.onSurface,
+            ),
           ),
           if (product.brand != null && product.brand!.isNotEmpty) ...[
             SizedBox(height: 4.h),
@@ -76,7 +86,11 @@ class StoreFeedProductDetailsScreen extends StatelessWidget {
             children: [
               Text(
                 S().currencyEgp(product.effectivePrice),
-                style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.semantic.accentSoft,
+                ),
               ),
               if (product.isDiscounted) ...[
                 SizedBox(width: 8.w),
@@ -97,7 +111,10 @@ class StoreFeedProductDetailsScreen extends StatelessWidget {
             SizedBox(height: 8.h),
             Text(
               '${S().minOrderQty}: ${product.minOrderQty}',
-              style: TextStyle(fontSize: 12.5.sp, color: scheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: 12.5.sp,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ],
           SizedBox(height: 24.h),
@@ -122,7 +139,10 @@ class StoreFeedProductDetailsScreen extends StatelessWidget {
             label: S().viewMerchantStore(product.merchantName),
             onPressed: merchant == null
                 ? null
-                : () => context.push(Routes.barberStoreProductsScreen, extra: merchant),
+                : () => context.push(
+                    Routes.barberStoreProductsScreen,
+                    extra: merchant,
+                  ),
           ),
         ],
       ),

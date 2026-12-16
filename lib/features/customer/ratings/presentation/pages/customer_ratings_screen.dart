@@ -22,14 +22,19 @@ class CustomerRatingsScreen extends StatelessWidget {
         builder: (context, state) {
           final cubit = context.read<CustomerRatingsCubit>();
 
-          if (state.status == CustomerRatingsStatus.loading && state.ratings.isEmpty) {
+          if (state.status == CustomerRatingsStatus.loading &&
+              state.ratings.isEmpty) {
             return const ListSkeleton();
           }
 
-          if (state.status == CustomerRatingsStatus.failure && state.ratings.isEmpty) {
+          if (state.status == CustomerRatingsStatus.failure &&
+              state.ratings.isEmpty) {
             return RefreshableStateView(
               onRefresh: cubit.loadRatings,
-              child: AppErrorState(message: state.errorMessage, onRetry: cubit.loadRatings),
+              child: AppErrorState(
+                message: state.errorMessage,
+                onRetry: cubit.loadRatings,
+              ),
             );
           }
 
@@ -48,7 +53,8 @@ class CustomerRatingsScreen extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 24.h),
               children: [
-                for (final rating in state.ratings) CustomerRatingRow(rating: rating),
+                for (final rating in state.ratings)
+                  CustomerRatingRow(rating: rating),
               ],
             ),
           );

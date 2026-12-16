@@ -40,5 +40,12 @@ class MemberClientsState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, memberId, from, to, clients, errorMessage];
+  List<Object?> get props => [
+    status,
+    memberId,
+    from,
+    to,
+    clients,
+    errorMessage,
+  ];
 }

@@ -43,7 +43,9 @@ class ServicesLocator {
   Future<void> init() async {
     registerFlutterSecureStorage();
     await registerSharedPreferencesStorage();
-    await sl<SecureStorage>().migrateTokenAccessibility(sl<PreferencesStorage>());
+    await sl<SecureStorage>().migrateTokenAccessibility(
+      sl<PreferencesStorage>(),
+    );
     registerDioService();
     registerSessionManager();
     registerCrashReporting();

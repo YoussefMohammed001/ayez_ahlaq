@@ -18,7 +18,9 @@ class WalletRequestRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final isDeposit = request.type == WalletRequestType.deposit;
-    final amountColor = isDeposit ? context.semantic.success : context.semantic.warning;
+    final amountColor = isDeposit
+        ? context.semantic.success
+        : context.semantic.warning;
 
     return AppCard(
       margin: EdgeInsets.only(bottom: 10.h),
@@ -33,12 +35,19 @@ class WalletRequestRow extends StatelessWidget {
                   request.code,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   RelativeDateLabel.format(request.createdAt),
-                  style: TextStyle(fontSize: 10.5.sp, color: scheme.onSurfaceVariant),
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -48,7 +57,11 @@ class WalletRequestRow extends StatelessWidget {
             children: [
               Text(
                 MoneyFormat.signed(request.amount, positive: isDeposit),
-                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: amountColor),
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w800,
+                  color: amountColor,
+                ),
               ),
               SizedBox(height: 6.h),
               WalletRequestStatusChip(status: request.status),

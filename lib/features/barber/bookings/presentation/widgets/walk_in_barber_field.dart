@@ -27,7 +27,8 @@ class WalkInBarberField extends StatelessWidget {
       value: selected,
       hint: S().chooseTeamMember,
       onChanged: onChanged,
-      validator: (v) => Validators.validateDropdown(v, S().chooseTeamMemberRequired),
+      validator: (v) =>
+          Validators.validateDropdown(v, S().chooseTeamMemberRequired),
       items: [
         for (final barber in barbers)
           DropdownMenuItem(

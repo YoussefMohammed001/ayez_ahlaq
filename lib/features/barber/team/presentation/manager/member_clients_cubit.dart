@@ -10,13 +10,18 @@ class MemberClientsCubit extends Cubit<MemberClientsState> {
 
   Future<void> loadClients(int memberId) async {
     emit(
-      MemberClientsState(status: MemberClientsStatus.loading, memberId: memberId),
+      MemberClientsState(
+        status: MemberClientsStatus.loading,
+        memberId: memberId,
+      ),
     );
     await _fetch();
   }
 
   Future<void> setDateRange(DateTime from, DateTime to) async {
-    emit(state.copyWith(from: from, to: to, status: MemberClientsStatus.loading));
+    emit(
+      state.copyWith(from: from, to: to, status: MemberClientsStatus.loading),
+    );
     await _fetch();
   }
 

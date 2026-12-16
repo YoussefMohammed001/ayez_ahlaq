@@ -5,6 +5,7 @@ import '../../domain/entities/barber_reviews_summary.dart';
 import '../../domain/repos/i_barber_reviews_repo.dart';
 import '../apis/barber_reviews_api.dart';
 import '../models/barber_reviews_summary_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberReviewsRepo implements IBarberReviewsRepo {
   final BarberReviewsApi _api;
@@ -14,7 +15,7 @@ class BarberReviewsRepo implements IBarberReviewsRepo {
   @override
   Future<Either<Failure, BarberReviewsSummary>> getReviews() async {
     final result = await _api.getReviews();
-    return result.flatMap(_mapSummary);
+    return result.flatMapSafe(_mapSummary);
   }
 
   Either<Failure, BarberReviewsSummary> _mapSummary(dynamic response) {

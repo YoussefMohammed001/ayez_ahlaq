@@ -20,8 +20,7 @@ class CreateWalletRequestScreen extends StatefulWidget {
       _CreateWalletRequestScreenState();
 }
 
-class _CreateWalletRequestScreenState
-    extends State<CreateWalletRequestScreen> {
+class _CreateWalletRequestScreenState extends State<CreateWalletRequestScreen> {
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
   final _noteController = TextEditingController();
@@ -64,10 +63,12 @@ class _CreateWalletRequestScreenState
 
   bool _hasValidationErrors(CreateWalletRequestCubit cubit) {
     setState(() {
-      _showTransferAccountError = _isDeposit &&
+      _showTransferAccountError =
+          _isDeposit &&
           cubit.state.transferAccounts.isNotEmpty &&
           _transferAccountId == null;
-      _showWithdrawMethodError = !_isDeposit &&
+      _showWithdrawMethodError =
+          !_isDeposit &&
           cubit.state.withdrawMethods.isNotEmpty &&
           _withdrawMethodId == null;
     });
@@ -99,7 +100,9 @@ class _CreateWalletRequestScreenState
       amount: amount,
       transferAccountId: _isDeposit ? _transferAccountId : null,
       withdrawMethodId: _isDeposit ? null : _withdrawMethodId,
-      withdrawAccount: _isDeposit ? null : _withdrawAccountController.text.trim(),
+      withdrawAccount: _isDeposit
+          ? null
+          : _withdrawAccountController.text.trim(),
       note: note.isEmpty ? null : note,
       filePath: _isDeposit ? _filePath : null,
     );

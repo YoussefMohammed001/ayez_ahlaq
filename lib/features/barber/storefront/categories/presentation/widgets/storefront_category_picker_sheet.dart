@@ -62,7 +62,11 @@ class StorefrontCategoryPickerSheet extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.add_rounded, size: 18.r, color: context.semantic.accentStrong),
+                    Icon(
+                      Icons.add_rounded,
+                      size: 18.r,
+                      color: context.semantic.accentStrong,
+                    ),
                     SizedBox(width: 6.w),
                     Text(
                       S().newCategory,

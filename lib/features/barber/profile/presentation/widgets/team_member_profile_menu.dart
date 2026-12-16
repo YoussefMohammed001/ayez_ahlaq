@@ -12,7 +12,11 @@ class TeamMemberProfileMenu extends StatelessWidget {
   final BarberProfile? profile;
   final Future<void> Function() onLogout;
 
-  const TeamMemberProfileMenu({super.key, this.profile, required this.onLogout});
+  const TeamMemberProfileMenu({
+    super.key,
+    this.profile,
+    required this.onLogout,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -37,8 +37,9 @@ class EditMemberSheet extends StatefulWidget {
 class _EditMemberSheetState extends State<EditMemberSheet> {
   final _formKey = GlobalKey<FormState>();
   late final _nameController = TextEditingController(text: widget.member.name);
-  late final _taglineController =
-      TextEditingController(text: widget.member.tagline);
+  late final _taglineController = TextEditingController(
+    text: widget.member.tagline,
+  );
 
   @override
   void dispose() {
@@ -60,7 +61,9 @@ class _EditMemberSheetState extends State<EditMemberSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
         decoration: BoxDecoration(

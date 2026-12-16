@@ -1,4 +1,6 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/error/failure.dart';
 import '../../domain/entities/order_status.dart';
 import '../../domain/entities/purchase_order.dart';
 import '../../domain/use_cases/accept_order_use_case.dart';
@@ -23,29 +25,53 @@ class MerchantOrdersCubit extends Cubit<MerchantOrdersState> {
     this._advanceStatus,
   ) : super(const MerchantOrdersState());
 
-  Future<void> loadOrders() => _fetch(state.filter);
+  Future<void> loadOrders() async {
+    final filter = state.filter;
+    await Future.wait([
+      _fetch(filter, clearOrders: false),
+      if (filter != null) _refreshAll(),
+    ]);
+  }
+
+  Future<void> _refreshAll() async {
+    final result = await _getOrders();
+    result.fold((_) {}, (orders) => emit(state.copyWith(allOrders: orders)));
+  }
 
   Future<PurchaseOrder?> refreshOrder(int id) async {
     final result = await _getOrder(id);
 
     return result.fold((failure) => null, (order) {
-      emit(state.copyWith(orders: _replace(order)));
+      emit(
+        state.copyWith(
+          orders: _visibleWith(order),
+          allOrders: _upsert(state.allOrders, order),
+          updatingOrderId: state.updatingOrderId,
+          errorMessage: state.errorMessage,
+        ),
+      );
       return order;
     });
   }
 
-  Future<void> applyFilter(OrderStatus? status) => _fetch(status);
+  Future<void> applyFilter(OrderStatus? status) async {
+    if (status == state.filter) return;
+    await _fetch(status, clearOrders: true);
+  }
 
-  Future<void> _fetch(OrderStatus? status) async {
+  Future<void> _fetch(OrderStatus? status, {required bool clearOrders}) async {
     emit(
       state.copyWith(
         status: OrdersStatus.loading,
         filter: status,
         clearFilter: status == null,
+        orders: clearOrders ? const [] : null,
       ),
     );
 
     final result = await _getOrders(status: status);
+
+    if (state.filter != status) return;
 
     result.fold(
       (failure) => emit(
@@ -55,13 +81,16 @@ class MerchantOrdersCubit extends Cubit<MerchantOrdersState> {
         ),
       ),
       (orders) => emit(
-        state.copyWith(status: OrdersStatus.success, orders: orders),
+        state.copyWith(
+          status: OrdersStatus.success,
+          orders: orders,
+          allOrders: status == null ? orders : null,
+        ),
       ),
     );
   }
 
-  Future<void> acceptOrder(int id) =>
-      _mutate(id, () => _acceptOrder(id));
+  Future<void> acceptOrder(int id) => _mutate(id, () => _acceptOrder(id));
 
   Future<void> rejectOrder(int id, String reason) =>
       _mutate(id, () => _rejectOrder(id, reason));
@@ -69,20 +98,46 @@ class MerchantOrdersCubit extends Cubit<MerchantOrdersState> {
   Future<void> advanceStatus(int id, OrderStatus status) =>
       _mutate(id, () => _advanceStatus(id, status));
 
-  Future<void> _mutate(int id, Future<dynamic> Function() action) async {
+  Future<void> Function()? _lastMutation;
+
+  Future<void> retryLastMutation() => _lastMutation?.call() ?? Future.value();
+
+  Future<void> _mutate(
+    int id,
+    Future<Either<Failure, PurchaseOrder>> Function() action,
+  ) async {
+    _lastMutation = () => _mutate(id, action);
     emit(state.copyWith(updatingOrderId: id));
 
     final result = await action();
 
+    final failure = result.fold<Failure?>((f) => f, (_) => null);
+    if (failure != null) {
+      emit(state.copyWith(errorMessage: failure.message));
+      await refreshOrder(id);
+      return;
+    }
+
     result.fold(
-      (failure) => emit(state.copyWith(errorMessage: failure.message)),
-      (order) => emit(state.copyWith(orders: _replace(order))),
+      (_) {},
+      (order) => emit(
+        state.copyWith(
+          orders: _visibleWith(order),
+          allOrders: _upsert(state.allOrders, order),
+        ),
+      ),
     );
   }
 
-  List<PurchaseOrder> _replace(PurchaseOrder order) {
-    final exists = state.orders.any((o) => o.id == order.id);
-    if (!exists) return [...state.orders, order];
-    return state.orders.map((o) => o.id == order.id ? order : o).toList();
+  List<PurchaseOrder> _visibleWith(PurchaseOrder order) {
+    final filter = state.filter;
+    final withoutIt = state.orders.where((o) => o.id != order.id).toList();
+    if (filter != null && order.status != filter) return withoutIt;
+    return _upsert(state.orders, order);
+  }
+
+  List<PurchaseOrder> _upsert(List<PurchaseOrder> list, PurchaseOrder order) {
+    if (!list.any((o) => o.id == order.id)) return [...list, order];
+    return list.map((o) => o.id == order.id ? order : o).toList();
   }
 }

@@ -58,13 +58,18 @@ class StoreFeedProductCard extends StatelessWidget {
                     PositionedDirectional(
                       top: 6.h,
                       start: 6.w,
-                      child: _Badge(label: S().sponsoredLabel, color: context.semantic.accentSoft),
+                      child: _Badge(
+                        label: S().sponsoredLabel,
+                        color: context.semantic.accentSoft,
+                      ),
                     ),
                   if (product.isDiscounted)
                     PositionedDirectional(
                       top: 6.h,
                       end: 6.w,
-                      child: DiscountPercentBadge(percent: product.discountPercent),
+                      child: DiscountPercentBadge(
+                        percent: product.discountPercent,
+                      ),
                     ),
                 ],
               ),
@@ -76,20 +81,31 @@ class StoreFeedProductCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                StoreEntityChip(name: product.merchantName, onTap: onMerchantTap),
+                StoreEntityChip(
+                  name: product.merchantName,
+                  onTap: onMerchantTap,
+                ),
                 SizedBox(height: 4.h),
                 Text(
                   product.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
                 ),
                 SizedBox(height: 4.h),
                 Row(
                   children: [
                     Text(
                       S().currencyEgp(product.effectivePrice),
-                      style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: context.semantic.accentSoft),
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.semantic.accentSoft,
+                      ),
                     ),
                     if (product.isDiscounted) ...[
                       SizedBox(width: 6.w),
@@ -133,7 +149,10 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(100.r)),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(100.r),
+      ),
       child: Text(
         label,
         style: TextStyle(

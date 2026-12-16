@@ -11,6 +11,7 @@ import '../models/barber_service_model.dart';
 import '../models/own_service_model.dart';
 import '../models/service_catalog_item_model.dart';
 import '../models/shop_haircut_style_model.dart';
+import '../../../../../core/error/safe_either.dart';
 
 class BarberServicesRepo implements IBarberServicesRepo {
   final BarberServicesApi _api;
@@ -20,13 +21,13 @@ class BarberServicesRepo implements IBarberServicesRepo {
   @override
   Future<Either<Failure, List<ServiceCatalogItem>>> getCatalog() async {
     final result = await _api.getCatalog();
-    return result.map(_mapCatalog);
+    return result.mapSafe(_mapCatalog);
   }
 
   @override
   Future<Either<Failure, List<BarberService>>> getServices() async {
     final result = await _api.getServices();
-    return result.map(_mapServices);
+    return result.mapSafe(_mapServices);
   }
 
   @override
@@ -36,7 +37,7 @@ class BarberServicesRepo implements IBarberServicesRepo {
     final result = await _api.createService(
       BarberServiceModel.toCreateJson(service),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
@@ -47,19 +48,19 @@ class BarberServicesRepo implements IBarberServicesRepo {
       service.id,
       BarberServiceModel.toUpdateJson(service),
     );
-    return result.flatMap(_mapOne);
+    return result.flatMapSafe(_mapOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteService(int id) async {
     final result = await _api.deleteService(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, List<OwnService>>> getOwnServices() async {
     final result = await _api.getOwnServices();
-    return result.map(_mapOwnServices);
+    return result.mapSafe(_mapOwnServices);
   }
 
   @override
@@ -70,19 +71,19 @@ class BarberServicesRepo implements IBarberServicesRepo {
     final result = await _api.createOwnService(
       OwnServiceModel.toCreateJson(name, description),
     );
-    return result.flatMap(_mapOwnOne);
+    return result.flatMapSafe(_mapOwnOne);
   }
 
   @override
   Future<Either<Failure, Unit>> deleteOwnService(int id) async {
     final result = await _api.deleteOwnService(id);
-    return result.map((_) => unit);
+    return result.mapSafe((_) => unit);
   }
 
   @override
   Future<Either<Failure, List<ShopHaircutStyle>>> getHaircutStyles() async {
     final result = await _api.getHaircutStyles();
-    return result.map(_mapHaircutStyles);
+    return result.mapSafe(_mapHaircutStyles);
   }
 
   @override
@@ -95,7 +96,7 @@ class BarberServicesRepo implements IBarberServicesRepo {
       'priceDelta': priceDelta,
       'active': active,
     });
-    return result.flatMap(_mapHaircutStyle);
+    return result.flatMapSafe(_mapHaircutStyle);
   }
 
   List<ShopHaircutStyle> _mapHaircutStyles(dynamic response) {
@@ -126,14 +127,19 @@ class BarberServicesRepo implements IBarberServicesRepo {
   List<ServiceCatalogItem> _mapCatalog(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => ServiceCatalogItemModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) =>
+              ServiceCatalogItemModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 
   List<BarberService> _mapServices(dynamic response) {
     final data = response['data'] as List? ?? const [];
     return data
-        .map((json) => BarberServiceModel.fromJson(json as Map<String, dynamic>))
+        .map(
+          (json) => BarberServiceModel.fromJson(json as Map<String, dynamic>),
+        )
         .toList();
   }
 

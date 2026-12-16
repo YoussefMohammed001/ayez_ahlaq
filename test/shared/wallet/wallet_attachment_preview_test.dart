@@ -35,9 +35,7 @@ void main() {
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
           ],
-          home: Scaffold(
-            body: WalletAttachmentPreview(filePath: image.path),
-          ),
+          home: Scaffold(body: WalletAttachmentPreview(filePath: image.path)),
         ),
       ),
     );

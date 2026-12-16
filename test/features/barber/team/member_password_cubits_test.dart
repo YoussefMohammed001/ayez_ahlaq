@@ -110,7 +110,9 @@ void main() {
   });
 
   test('a rejected reset keeps the message and stops the busy state', () async {
-    repo.resetResult = Left(Failure('فقط مالك الصالون يمكنه إدارة الفريق', 403, const {}));
+    repo.resetResult = Left(
+      Failure('فقط مالك الصالون يمكنه إدارة الفريق', 403, const {}),
+    );
     final cubit = detailCubit();
     await cubit.loadMember(7);
 

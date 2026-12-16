@@ -15,15 +15,17 @@ void main() {
     expect(owner, hasLength(4));
     expect(member, hasLength(3));
     expect(
-      owner.map((e) => e.question).toSet().intersection(
-        member.map((e) => e.question).toSet(),
-      ),
+      owner
+          .map((e) => e.question)
+          .toSet()
+          .intersection(member.map((e) => e.question).toSet()),
       isEmpty,
     );
     expect(
-      [...owner, ...member].every(
-        (e) => e.question.isNotEmpty && e.answer.isNotEmpty,
-      ),
+      [
+        ...owner,
+        ...member,
+      ].every((e) => e.question.isNotEmpty && e.answer.isNotEmpty),
       isTrue,
     );
   });

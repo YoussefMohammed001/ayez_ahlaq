@@ -10,6 +10,7 @@ class BookingsState extends Equatable {
   final List<Booking> pending;
   final List<Booking> queue;
   final List<Booking> history;
+  final Map<int, Booking> fresh;
   final String? errorMessage;
   final int? updatingBookingId;
   final bool isSubmittingWalkIn;
@@ -21,6 +22,7 @@ class BookingsState extends Equatable {
     this.pending = const [],
     this.queue = const [],
     this.history = const [],
+    this.fresh = const {},
     this.errorMessage,
     this.updatingBookingId,
     this.isSubmittingWalkIn = false,
@@ -36,6 +38,15 @@ class BookingsState extends Equatable {
       (queueStatus == BookingsStatus.initial ||
           queueStatus == BookingsStatus.loading);
 
+  Booking? bookingById(int id) {
+    for (final list in [pending, queue, history]) {
+      for (final booking in list) {
+        if (booking.id == id) return booking;
+      }
+    }
+    return fresh[id];
+  }
+
   BookingsState copyWith({
     BookingsStatus? pendingStatus,
     BookingsStatus? queueStatus,
@@ -43,6 +54,7 @@ class BookingsState extends Equatable {
     List<Booking>? pending,
     List<Booking>? queue,
     List<Booking>? history,
+    Map<int, Booking>? fresh,
     String? errorMessage,
     int? updatingBookingId,
     bool clearUpdatingBookingId = false,
@@ -55,6 +67,7 @@ class BookingsState extends Equatable {
       pending: pending ?? this.pending,
       queue: queue ?? this.queue,
       history: history ?? this.history,
+      fresh: fresh ?? this.fresh,
       errorMessage: errorMessage,
       updatingBookingId: clearUpdatingBookingId
           ? null
@@ -71,6 +84,7 @@ class BookingsState extends Equatable {
     pending,
     queue,
     history,
+    fresh,
     errorMessage,
     updatingBookingId,
     isSubmittingWalkIn,

@@ -51,14 +51,19 @@ class BarberStoreOrdersScreen extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<BarberStoreOrdersCubit>();
 
-        if (state.status == BarberStoreOrdersStatus.loading && state.orders.isEmpty) {
+        if (state.status == BarberStoreOrdersStatus.loading &&
+            state.orders.isEmpty) {
           return const ListSkeleton();
         }
 
-        if (state.status == BarberStoreOrdersStatus.failure && state.orders.isEmpty) {
+        if (state.status == BarberStoreOrdersStatus.failure &&
+            state.orders.isEmpty) {
           return RefreshableStateView(
             onRefresh: cubit.loadOrders,
-            child: AppErrorState(message: state.errorMessage, onRetry: cubit.loadOrders),
+            child: AppErrorState(
+              message: state.errorMessage,
+              onRetry: cubit.loadOrders,
+            ),
           );
         }
 
@@ -83,7 +88,10 @@ class BarberStoreOrdersScreen extends StatelessWidget {
               return StoreOrderRow(
                 order: order,
                 dateLabel: RelativeDateLabel.format(order.orderDate),
-                onTap: () => context.push(Routes.barberStoreOrderDetailsScreen, extra: order),
+                onTap: () => context.push(
+                  Routes.barberStoreOrderDetailsScreen,
+                  extra: order,
+                ),
               );
             },
           ),

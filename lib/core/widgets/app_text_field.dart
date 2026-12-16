@@ -32,8 +32,9 @@ class AppTextField extends StatelessWidget {
       obscureText: obscure,
       readOnly: readOnly,
       keyboardType: isNumber ? TextInputType.phone : TextInputType.text,
-      inputFormatters:
-          isNumber ? [FilteringTextInputFormatter.digitsOnly] : null,
+      inputFormatters: isNumber
+          ? [FilteringTextInputFormatter.digitsOnly]
+          : null,
       style: TextStyle(
         color: readOnly
             ? context.colorScheme.onSurfaceVariant

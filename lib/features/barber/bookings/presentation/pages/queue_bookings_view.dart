@@ -21,11 +21,13 @@ class QueueBookingsView extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<BookingsCubit>();
 
-        if (state.queueStatus == BookingsStatus.loading && state.queue.isEmpty) {
+        if (state.queueStatus == BookingsStatus.loading &&
+            state.queue.isEmpty) {
           return const ListSkeleton(showLeading: false);
         }
 
-        if (state.queueStatus == BookingsStatus.failure && state.queue.isEmpty) {
+        if (state.queueStatus == BookingsStatus.failure &&
+            state.queue.isEmpty) {
           return RefreshableStateView(
             onRefresh: cubit.loadQueue,
             child: AppErrorState(

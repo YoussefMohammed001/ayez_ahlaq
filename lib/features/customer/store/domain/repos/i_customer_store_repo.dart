@@ -10,7 +10,9 @@ abstract class ICustomerStoreRepo {
 
   Future<Either<Failure, StoreCart>> getCart();
 
-  Future<Either<Failure, StoreCart>> putCart(Map<int, int> quantitiesByProductId);
+  Future<Either<Failure, StoreCart>> putCart(
+    Map<int, int> quantitiesByProductId,
+  );
 
   Future<Either<Failure, (StoreOrder, String)>> checkout({
     required StoreFulfillmentType? fulfillmentType,

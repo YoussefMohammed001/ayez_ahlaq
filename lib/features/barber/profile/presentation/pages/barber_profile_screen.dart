@@ -46,7 +46,10 @@ class BarberProfileScreen extends StatelessWidget {
                 ],
                 SizedBox(height: 18.h),
                 if (state.profile?.isTeamMember ?? false)
-                  TeamMemberProfileMenu(profile: state.profile, onLogout: onLogout)
+                  TeamMemberProfileMenu(
+                    profile: state.profile,
+                    onLogout: onLogout,
+                  )
                 else
                   BarberProfileMenu(profile: state.profile, onLogout: onLogout),
                 SizedBox(height: 24.h),
