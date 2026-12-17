@@ -11,11 +11,18 @@ import '../../../features/customer/auth/domain/use_cases/verify_customer_passwor
 import '../../../features/customer/auth/domain/use_cases/reset_customer_password_use_case.dart';
 import '../../../features/customer/auth/presentation/manager/customer_auth_cubit.dart';
 import '../../../shared/auth/data/local/auth_local_data_source.dart';
+import '../../notifications/notification_service.dart';
 import '../sl.dart';
 
 void registerCustomerAuth() {
   sl.registerLazySingleton(() => CustomerAuthApi(sl()));
-  sl.registerLazySingleton(() => AuthLocalDataSource(sl(), sl()));
+  sl.registerLazySingleton(
+    () => AuthLocalDataSource(
+      sl(),
+      sl(),
+      onSessionSaved: () => sl<NotificationService>().registerDeviceToken(),
+    ),
+  );
   sl.registerLazySingleton<ICustomerAuthRepo>(
     () => CustomerAuthRepo(sl(), sl()),
   );

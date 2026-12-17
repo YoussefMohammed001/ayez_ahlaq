@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -10,16 +9,15 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:ayez_ahlaq/core/helpers/safe_print.dart';
 import 'package:ayez_ahlaq/core/helpers/user_helpers.dart';
 import 'package:ayez_ahlaq/core/di/services_locator.dart';
+import 'package:ayez_ahlaq/core/notifications/background_notification_presenter.dart';
+import 'package:ayez_ahlaq/core/notifications/fcm_token_registrar.dart';
 import 'package:ayez_ahlaq/core/notifications/notification_payload.dart';
 import 'package:ayez_ahlaq/core/notifications/notification_router.dart';
-import 'package:ayez_ahlaq/features/merchant/device_token/presentation/services/merchant_device_token_sync_service.dart';
 import 'package:ayez_ahlaq/features/merchant/notifications/domain/use_cases/mark_notification_clicked_use_case.dart'
     as merchant;
 import 'package:ayez_ahlaq/features/merchant/notifications/presentation/manager/merchant_notifications_cubit.dart';
-import 'package:ayez_ahlaq/features/barber/device_token/presentation/services/barber_device_token_sync_service.dart';
 import 'package:ayez_ahlaq/features/barber/notifications/domain/use_cases/mark_notification_clicked_use_case.dart'
     as barber;
-import 'package:ayez_ahlaq/features/customer/device_token/presentation/services/customer_device_token_sync_service.dart';
 import 'package:ayez_ahlaq/features/customer/notifications/domain/use_cases/mark_customer_notification_clicked_use_case.dart';
 import 'package:ayez_ahlaq/features/customer/notifications/presentation/manager/customer_notifications_cubit.dart';
 import 'package:ayez_ahlaq/features/barber/notifications/presentation/manager/barber_notifications_cubit.dart';
@@ -33,6 +31,9 @@ Future<void> backgroundHandler(RemoteMessage message) async {
     await Firebase.initializeApp();
   }
   log('📥 Background Message: ${message.data}');
+  if (BackgroundNotificationPresenter.shouldPresent(message)) {
+    await BackgroundNotificationPresenter.present(message);
+  }
 }
 
 class NotificationNavigator {
@@ -59,8 +60,7 @@ class NotificationNavigator {
 }
 
 class NotificationService {
-  static const int _apnsMaxAttempts = 25;
-  static const Duration _apnsRetryDelay = Duration(milliseconds: 200);
+  final FcmTokenRegistrar _tokenRegistrar = FcmTokenRegistrar();
 
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
@@ -78,6 +78,8 @@ class NotificationService {
 
   NotificationService();
 
+  Future<void> registerDeviceToken() => _tokenRegistrar.register();
+
   void setContext(BuildContext context) {
     _context = context;
   }
@@ -88,7 +90,8 @@ class NotificationService {
 
   Future<void> setupNotifications() async {
     await _requestPermissions();
-    await _saveFcmToken();
+    await _tokenRegistrar.register();
+    _tokenRegistrar.listenToRefresh();
     await _setForegroundNotificationOptions();
     await _createAndroidChannel();
     await _initLocalNotification();
@@ -103,44 +106,6 @@ class NotificationService {
       sound: true,
     );
     log('🔔 Notification permission: ${settings.authorizationStatus}');
-  }
-
-  Future<String?> _waitForApnsToken() async {
-    for (var attempt = 0; attempt < _apnsMaxAttempts; attempt++) {
-      final token = await FirebaseMessaging.instance.getAPNSToken();
-      if (token != null) return token;
-      await Future.delayed(_apnsRetryDelay);
-    }
-    return null;
-  }
-
-  Future<void> _saveFcmToken() async {
-    if (Platform.isIOS) {
-      final apnsToken = await _waitForApnsToken();
-      if (apnsToken == null) return;
-      log('🍎 APNs token: $apnsToken');
-    }
-
-    final fcmToken = await FirebaseMessaging.instance.getToken();
-    log('✅ FCM Token: $fcmToken');
-
-    if (fcmToken == null || await UserHelpers.isGuest()) return;
-
-    try {
-      switch (UserHelpers.userType) {
-        case UserType.merchant:
-          await sl<MerchantDeviceTokenSyncService>().syncToken(fcmToken);
-          break;
-        case UserType.barber:
-          await sl<BarberDeviceTokenSyncService>().syncToken(fcmToken);
-          break;
-        case UserType.customer:
-          await sl<CustomerDeviceTokenSyncService>().syncToken(fcmToken);
-          break;
-      }
-    } catch (e, st) {
-      log('Error syncing device token: $e\n$st');
-    }
   }
 
   Future<void> _setForegroundNotificationOptions() async {

@@ -9,7 +9,13 @@ class AuthLocalDataSource {
   final SecureStorage _secureStorage;
   final PreferencesStorage _preferencesStorage;
 
-  AuthLocalDataSource(this._secureStorage, this._preferencesStorage);
+  final void Function()? _onSessionSaved;
+
+  AuthLocalDataSource(
+    this._secureStorage,
+    this._preferencesStorage, {
+    void Function()? onSessionSaved,
+  }) : _onSessionSaved = onSessionSaved;
 
   Future<void> saveSession(
     AuthSession session,
@@ -34,6 +40,11 @@ class AuthLocalDataSource {
       key: PreferencesKeys.userType,
       value: userType.name,
     );
+    await _preferencesStorage.putString(
+      key: PreferencesKeys.fcmToken,
+      value: '',
+    );
+    _onSessionSaved?.call();
   }
 
   Future<void> _saveRefreshToken(String refreshToken) {
